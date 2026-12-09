@@ -20,6 +20,8 @@ export interface Episode {
   short_title: string;
   avatar_look_id?: string;
   voice_id?: string;
+  voice_speed?: number;      // HeyGen voice speed; standard is 0.9
+  heygen_video_id?: string;  // the HeyGen render avatar.mp4 came from
   project_type?: string;
   cta?: string;
   caption_rewrites?: Record<string, string>;

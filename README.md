@@ -59,9 +59,11 @@ segments:
 Render the **full narration as one take** (all segments, in order, exact approved wording) with:
 
 - Avatar look **Kevin James -- 2** (`8aee702324624c1b81972a05290034bf`), voice **Kevin James -- 2** (`16728196a4b54cd98a578cb9b1f83a77`, engine `heygen_voice`, model `heygen-voice-1`)
+- **Voice speed 0.9** (`voice_settings.speed`). Kevin's pick: at 1.0 the twin runs ~211 words/min and sounds rushed; 0.9 is ~190 words/min
 - 16:9, 1080p, background solid `#00B140`
 - **Captions turned on** so HeyGen returns a subtitle file. Save it as `avatar.srt`. The Dec 8 test had none; the pipeline falls back to a local speech model, which works fine (it's actually more precise).
 - Numbers spelled the way they're spoken ("two hundred amp")
+- Script length: at 0.9 speed, 2–3 minutes needs roughly **380–560 words** of narration
 
 Note: the "Kevin James -- 2" look stands in his own room (teal wall, whiteboard). The green only fills the sides, so the bubble shows his room behind him, which looks good. Keying stays on in case a future look has a full green background.
 

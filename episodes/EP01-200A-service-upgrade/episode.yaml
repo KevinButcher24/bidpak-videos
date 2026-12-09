@@ -1,12 +1,13 @@
 # DRAFT for Kevin's approval: narration only.
 # Click paths, focus rectangles and `protect` get filled in after running discover on the demo company.
-# Length: 318 words. The HeyGen twin speaks ~195 words/min, so this runs about 1:45 with intro/outro.
-# For 2-3 minutes, aim for ~400-550 words (or slow the HeyGen voice to ~0.9x).
+# Approved Dec 9, 2026. 318 words; at voice_speed 0.9 (~190 words/min) about 1:47 with intro/outro.
 id: EP01-200A-service-upgrade
 title: "How To Bid That? 200 Amp Service Upgrade"
 short_title: "200A Service Upgrade"
 avatar_look_id: 8aee702324624c1b81972a05290034bf   # Kevin James -- 2
 voice_id: 16728196a4b54cd98a578cb9b1f83a77         # Kevin James -- 2 voice
+voice_speed: 0.9                                   # Kevin's pick (1.0 sounded rushed)
+heygen_video_id: 5fb3018425f8e125a22b98e4ebc387e4  # render used for avatar.mp4
 project_type: Service
 highlight_words: ["permit,", "inspection,", "profit."]
 
