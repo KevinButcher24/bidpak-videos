@@ -1,0 +1,106 @@
+// HTML templates for every graphic the compositor overlays. Rendered to PNG by lib/render.ts.
+import { BRAND } from "../lib/brand.js";
+import { esc } from "../lib/render.js";
+import { Caption } from "./captions.js";
+
+const B = BRAND;
+
+/** Episode subtitle without the show name ("How To Bid That? 200 Amp…" -> "200 Amp…"). */
+export function episodeLine(title: string) {
+  return title.replace(/^\s*how to bid that\??\s*[:\-–—]?\s*/i, "").trim() || title;
+}
+
+function logo(src: string | null, height: number) {
+  return src
+    ? `<img src="${src}" style="height:${height}px;display:block">`
+    : `<div style="height:${height}px;padding:0 ${height * 0.4}px;border:3px dashed rgba(255,255,255,.55);border-radius:12px;display:flex;align-items:center;font-size:${height * 0.22}px;color:rgba(255,255,255,.8)">assets/bidpak-logo.png goes here</div>`;
+}
+
+const glows = `background:
+  radial-gradient(ellipse 55% 60% at 18% 22%, rgba(40,120,255,.55), transparent 70%),
+  radial-gradient(ellipse 50% 55% at 85% 80%, rgba(0,170,255,.40), transparent 70%),
+  radial-gradient(ellipse 40% 40% at 60% 10%, rgba(80,90,255,.30), transparent 70%),
+  ${B.navy};`;
+
+export function introHtml(w: number, h: number, title: string, logoSrc: string | null) {
+  const s = Math.min(w, h) / 1080;
+  return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${44 * s}px;text-align:center;padding:0 ${80 * s}px">
+    ${logo(logoSrc, 150 * s)}
+    <div style="font-size:${Math.min(118 * s, w * 0.088)}px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1;white-space:nowrap">How To Bid That?</div>
+    <div style="font-size:${64 * s}px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.15">${esc(episodeLine(title))}</div>
+    <div style="width:${200 * s}px;height:${8 * s}px;border-radius:4px;background:${B.red}"></div>
+  </div>`;
+}
+
+export function outroHtml(w: number, h: number, cta: string, logoSrc: string | null) {
+  const s = Math.min(w, h) / 1080;
+  return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${56 * s}px;text-align:center;padding:0 ${80 * s}px">
+    ${logo(logoSrc, 190 * s)}
+    <div style="font-size:${76 * s}px;font-weight:800;color:#fff;line-height:1.15">${esc(cta).replace(/bidpak\.com/i, `<span style="color:${B.yellow}">bidpak.com</span>`)}</div>
+  </div>`;
+}
+
+/** Full-frame transparent PNG with one caption card. bottomY = bottom edge of card. */
+export function captionHtml(w: number, h: number, c: Caption | null, o: { fontSize: number; centerY?: number; bottomY?: number }) {
+  if (!c) return `<div style="width:${w}px;height:${h}px"></div>`;
+  const hl = new Set(c.highlights.map(x => x.toLowerCase()));
+  const line = (l: string) => l.split(" ").map(word => {
+    const bare = word.replace(/[.,!?;:]+$/, "").toLowerCase();
+    return hl.has(bare) ? `<span style="color:${B.yellow}">${esc(word)}</span>` : esc(word);
+  }).join(" ");
+  const pos = o.bottomY != null ? `top:auto;bottom:${h - o.bottomY}px` : `top:${o.centerY}px;transform:translate(-50%,-50%)`;
+  const tx = o.bottomY != null ? "transform:translateX(-50%);" : "";
+  return `<div style="position:relative;width:${w}px;height:${h}px">
+    <div style="position:absolute;left:50%;${pos};${tx}background:rgba(11,26,69,.85);border-radius:${o.fontSize * 0.45}px;padding:${o.fontSize * 0.28}px ${o.fontSize * 0.6}px;font-size:${o.fontSize}px;font-weight:800;line-height:1.22;text-align:center;white-space:nowrap;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)">
+      ${c.lines.map(line).join("<br>")}
+    </div></div>`;
+}
+
+/** White circle on black: alpha mask for the bubble. */
+export function maskHtml(d: number) {
+  return `<div style="width:${d}px;height:${d}px;background:#000"><div style="width:${d}px;height:${d}px;border-radius:50%;background:#fff"></div></div>`;
+}
+
+/** Ring + soft drop shadow, transparent centre. pad = extra space around the circle. */
+export function ringHtml(d: number, pad: number, ring = 6) {
+  return `<div style="width:${d + 2 * pad}px;height:${d + 2 * pad}px;padding:${pad}px">
+    <div style="width:${d}px;height:${d}px;border-radius:50%;border:${ring}px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.08)"></div></div>`;
+}
+
+export function verticalBgHtml(shortTitle: string, logoSrc: string | null) {
+  return `<div style="width:1080px;height:1920px;background:${B.navy};position:relative">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 25% at 50% 100%, rgba(40,120,255,.28), transparent 70%)"></div>
+    <div style="height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-bottom:6px solid ${B.red};position:relative">
+      <div style="font-size:62px;font-weight:800;color:#fff;line-height:1">How To Bid That?</div>
+      <div style="font-size:50px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.1;text-align:center;padding:0 40px">${esc(shortTitle)}</div>
+    </div>
+    ${logoSrc ? `<img src="${logoSrc}" style="position:absolute;right:28px;bottom:28px;height:70px;opacity:.9">` : ""}
+  </div>`;
+}
+
+export function thumbnailHtml(frameSrc: string, title: string, faceSrc: string | null) {
+  return `<div style="width:1280px;height:720px;position:relative;background:url(${frameSrc}) center/cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,69,0) 30%,rgba(11,26,69,.35))"></div>
+    ${faceSrc ? `<img src="${faceSrc}" style="position:absolute;right:48px;top:40px;width:330px;height:330px;border-radius:50%;border:9px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.45);object-fit:cover">` : ""}
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:30px 56px 38px;background:${B.navy};border-top:10px solid ${B.red}">
+      <div style="font-size:36px;font-weight:800;color:${B.yellow};margin-bottom:4px">How To Bid That?</div>
+      <div style="font-size:80px;font-weight:900;color:#fff;line-height:1.02;letter-spacing:-1px">${esc(episodeLine(title))}</div>
+    </div></div>`;
+}
+
+/** Stand-in BidPak screen for compositor tests before real recordings exist. */
+export function standInScreenHtml() {
+  const row = (a: string, b: string) => `<div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #e5e8ef"><span>${a}</span><span style="color:#556">${b}</span></div>`;
+  return `<div style="width:1920px;height:1080px;background:#f3f5f9;color:#1d2433;font-size:22px;position:relative">
+    <div style="height:70px;background:${B.navy};color:#fff;display:flex;align-items:center;padding:0 30px;font-weight:700;font-size:24px">Stand-in screen (real BidPak recording goes here)</div>
+    <div style="position:absolute;left:300px;top:150px;width:1200px;height:800px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08)">
+      <div style="padding:22px 18px;font-weight:800;font-size:28px">Assemblies: Service</div>
+      ${row("Meter base", "1 ea")}${row("Main panel", "1 ea")}${row("Breakers", "12 ea")}${row("Grounding", "1 lot")}
+      ${row("Service entrance run", "40 ft")}${row("Meter relocation (work package)", "1 ea")}${row("Permit and inspection", "1 lot")}
+      ${row("Utility coordination", "1 lot")}${row("Surge protector (option)", "1 ea")}
+    </div>
+    <div style="position:absolute;left:1180px;top:640px;width:690px;height:380px;background:#fff;border:3px solid ${B.red};border-radius:10px;padding:26px;font-size:30px">
+      <div style="font-weight:800;margin-bottom:18px">Totals area</div>
+      <div>Material ........ $0,000</div><div>Labor ............ $0,000</div><div style="font-weight:800;margin-top:14px">Total ............ $0,000</div>
+    </div></div>`;
+}

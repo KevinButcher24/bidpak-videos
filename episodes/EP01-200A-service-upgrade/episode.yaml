@@ -1,0 +1,63 @@
+# DRAFT for Kevin's approval: narration only.
+# Click paths, focus rectangles and `protect` get filled in after running discover on the demo company.
+# Length: 318 words. The HeyGen twin speaks ~195 words/min, so this runs about 1:45 with intro/outro.
+# For 2-3 minutes, aim for ~400-550 words (or slow the HeyGen voice to ~0.9x).
+id: EP01-200A-service-upgrade
+title: "How To Bid That? 200 Amp Service Upgrade"
+short_title: "200A Service Upgrade"
+avatar_look_id: 8aee702324624c1b81972a05290034bf   # Kevin James -- 2
+voice_id: 16728196a4b54cd98a578cb9b1f83a77         # Kevin James -- 2 voice
+project_type: Service
+highlight_words: ["permit,", "inspection,", "profit."]
+
+segments:
+  - id: s1
+    narration: >
+      Hey everybody, it's Kevin with BidPak. Today we're bidding one of the most
+      common jobs out there: a two hundred amp overhead service upgrade. And I'll
+      show you the three spots where most electricians leave money on the table.
+    actions: []   # TODO after discover: goto /projects, highlight New Project
+  - id: s2
+    narration: >
+      First, I start a new Service project and give it a name. Then I go to the
+      catalog and pull in the two hundred amp overhead service assembly.
+    actions: []   # TODO: New Project, name, type Service, Create, Assemblies, search, add
+  - id: s3
+    narration: >
+      Look at everything that comes with it. The meter base, the main panel, the
+      mast and weatherhead, the service entrance cable, the grounding electrode
+      system and the bonding. Every part already has its labor built in, so I'm
+      not guessing at hours.
+    actions: []   # TODO: scroll/highlight the assembly parts
+  - id: s4
+    narration: >
+      Now I adjust it for this house. The service run is longer than standard, so
+      I bump up the cable length. The breakers in the old panel are tired, so I
+      swap in new ones. Changes like these take a few seconds, and the price
+      updates right away.
+    actions: []   # TODO: edit quantities, show total updating
+  - id: s5
+    narration: >
+      Here's money spot number one. The utility wants the meter moved to the
+      corner of the house. That's not part of a standard upgrade, so I bid it as
+      its own work package. That way the customer sees it, and I get paid for it.
+    actions: []   # TODO: add work package
+  - id: s6
+    narration: >
+      Money spot number two is the stuff guys forget: permit, inspection, and
+      utility coordination for the disconnect and reconnect. That's real time on
+      the phone and real time on site. If you miss those, they come right out of
+      your profit.
+    actions: []   # TODO: add permit, inspection, utility coordination items
+  - id: s7
+    narration: >
+      Money spot number three is options. I add a whole-house surge protector as an
+      option on the proposal. The homeowner can toggle it on, see the new total, and
+      sign right on screen. A lot of them say yes.
+    actions: []   # TODO: add option, open proposal, show toggle
+  - id: s8
+    narration: >
+      So that's a two hundred amp service upgrade, bid complete, with nothing left
+      on the table. Try it on your next service job. That's how you bid it with
+      BidPak. See you on the next one.
+    actions: []   # TODO: back to the proposal total

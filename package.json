@@ -1,0 +1,26 @@
+{
+  "name": "bidpak-videos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "How To Bid That? automated video pipeline for BidPak",
+  "scripts": {
+    "discover": "tsx src/recorder/discover.ts",
+    "login": "tsx src/recorder/login.ts",
+    "record": "tsx src/recorder/record.ts",
+    "timing": "tsx src/timing/timing.ts",
+    "compose": "tsx src/compositor/compose.ts",
+    "qa": "tsx src/qa/qa.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "1.63.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

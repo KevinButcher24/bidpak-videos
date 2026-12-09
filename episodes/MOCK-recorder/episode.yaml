@@ -1,0 +1,121 @@
+# Recorder test against the local mock app (test/mock-app). Uses the Dec 8 voice.
+id: MOCK-recorder
+title: "How To Bid That? 200 Amp Service Upgrade"
+short_title: "200A Service Upgrade"
+protect:
+  - { x: 1240, y: 900, w: 640, h: 140 }   # mock totals box
+
+segments:
+- id: s1
+  narration: 'Hey everybody, it''s Kevin with BidPak. Today we''re bidding one of the most common jobs
+    out there: a two hundred amp service upgrade.
+
+    '
+  focus:
+    x: 0
+    y: 0
+    w: 1920
+    h: 1080
+  actions:
+  - goto: /projects
+  - highlight:
+      role: button
+      name: New Project
+- id: s2
+  narration: 'First, I start a new Service project and pull the two hundred amp service assembly from
+    the catalog.
+
+    '
+  focus:
+    x: 300
+    y: 150
+    w: 1200
+    h: 800
+  actions:
+  - click:
+      role: button
+      name: New Project
+  - fill:
+      label: Project Name
+      value: Demo Residence 200A Upgrade
+  - select:
+      label: Project Type
+      value: Service
+  - click:
+      role: button
+      name: Create
+  - click:
+      text: Assemblies
+  - fill:
+      placeholder: Search
+      value: 200A service
+  - click:
+      text: 200A Overhead Service Upgrade
+- id: s3
+  narration: 'Every component is already in there: the meter base, the panel, the breakers, the grounding,
+    with labor built into each part.
+
+    '
+  focus:
+    x: 360
+    y: 200
+    w: 1100
+    h: 700
+  actions:
+  - highlight:
+      text: Added
+  - hover:
+      text: 200A Overhead Service Upgrade
+      within:
+        css: '#added'
+- id: s4
+  narration: 'Next, I adjust for this house. Longer service entrance run, add the perflet kit. Utility
+    wants the meter relocated, that''s its own work package.
+
+    '
+  focus:
+    x: 360
+    y: 200
+    w: 1100
+    h: 700
+  actions:
+  - wait: 1
+- id: s5
+  narration: 'Then the stuff guys forget: permit, inspection, utility coordination. If you miss those,
+    they come right out of your profit.
+
+    '
+  focus:
+    x: 1180
+    y: 560
+    w: 700
+    h: 480
+  actions:
+  - zoom:
+      text: Totals
+  - highlight:
+      text: Totals
+- id: s6
+  narration: 'Last, I add a surge protector as an option on the proposal. The homeowner can toggle it
+    on and sign right on screen.
+
+    '
+  focus:
+    x: 300
+    y: 150
+    w: 1200
+    h: 800
+  actions:
+  - hover:
+      text: Overview
+- id: s7
+  narration: 'That''s how you bid a service upgrade with BidPak. See you on the next one.
+
+    '
+  focus:
+    x: 0
+    y: 0
+    w: 1920
+    h: 1080
+  actions:
+  - goto: /projects

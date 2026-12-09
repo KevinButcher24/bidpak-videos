@@ -1,0 +1,48 @@
+# Phase 1 test, built from the Dec 8, 2026 HeyGen test render.
+# No BidPak recording yet: screen.mp4 is a labelled stand-in.
+id: TEST-dec8
+title: "How To Bid That? 200 Amp Service Upgrade"
+short_title: "200A Service Upgrade"
+avatar_look_id: 8aee702324624c1b81972a05290034bf
+voice_id: 16728196a4b54cd98a578cb9b1f83a77
+project_type: Service
+# Where the totals sit on screen: the face bubble never covers these.
+protect:
+  - { x: 1180, y: 640, w: 690, h: 380 }
+highlight_words: ["200A", "permit,", "inspection,", "profit."]
+
+segments:
+  - id: s1
+    narration: >
+      Hey everybody, it's Kevin with BidPak. Today we're bidding one of the most
+      common jobs out there: a two hundred amp service upgrade.
+    focus: { x: 0, y: 0, w: 1920, h: 1080 }
+  - id: s2
+    narration: >
+      First, I start a new Service project and pull the two hundred amp service
+      assembly from the catalog.
+    focus: { x: 300, y: 150, w: 1200, h: 800 }
+  - id: s3
+    narration: >
+      Every component is already in there: the meter base, the panel, the
+      breakers, the grounding, with labor built into each part.
+    focus: { x: 360, y: 200, w: 1100, h: 700 }
+  - id: s4
+    narration: >
+      Next, I adjust for this house. Longer service entrance run, add the perflet
+      kit. Utility wants the meter relocated, that's its own work package.
+    focus: { x: 360, y: 200, w: 1100, h: 700 }
+  - id: s5
+    narration: >
+      Then the stuff guys forget: permit, inspection, utility coordination. If you
+      miss those, they come right out of your profit.
+    focus: { x: 1180, y: 560, w: 700, h: 480 }   # totals area, bottom-right
+  - id: s6
+    narration: >
+      Last, I add a surge protector as an option on the proposal. The homeowner
+      can toggle it on and sign right on screen.
+    focus: { x: 300, y: 150, w: 1200, h: 800 }
+  - id: s7
+    narration: >
+      That's how you bid a service upgrade with BidPak. See you on the next one.
+    focus: { x: 0, y: 0, w: 1920, h: 1080 }

@@ -1,0 +1,10 @@
+.env
+.venv/
+node_modules/
+.auth/
+discover/
+output/
+episodes/*/avatar.mp4
+episodes/*/screen.mp4
+episodes/*/work/
+*.log
