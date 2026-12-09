@@ -1,7 +1,9 @@
 # Video series plan (Dec 9, 2026)
 
 All series use the same pipeline (HeyGen twin in the bubble, live BidPak screen, captions, landscape + vertical).
-**On hold until the new BidPak UI is released to app.bidpak.com** (see STATUS.md).
+**Map and record on web.bidpak.com** (testing server, always has the latest release; same login). Sources:
+- `docs/source/demo-outline-canva.md`: Kevin's live kickoff demo outline (Canva), the basis for the Demo video.
+- `docs/source/release-notes-2026-12-08.md`: Schedule, Work Orders, Field Dashboard, Timesheets, Roles.
 
 | Series | Purpose | Audience | Typical length |
 |---|---|---|---|
@@ -15,7 +17,18 @@ All series use the same pipeline (HeyGen twin in the bubble, live BidPak screen,
 | How to build an assembly | Assemblies page; "Create Assembly"; the 4-step wizard (Info → Symbol → Tags → Components) seen when copying one; components get − / + counts | the blank "Create Assembly" path; adding components in the wizard; where it shows up afterwards (My Assemblies) |
 | Schedule | project has a **Schedule** tab; sidebar **Company Calendar** | everything inside |
 | Purchase Order | project has a **Purchase Order** tab; sidebar **Purchase Orders** | everything inside |
-| Work Order | not seen yet in the project tabs (Details, Design, Proposal, Schedule, Purchase Order, Invoice) | where it lives; may be part of the new UI |
+| Work Order | on web.bidpak.com: sidebar **Work Orders** (`/work-orders`), Field Dashboard (`/dashboard/field`), Time Cards (`/time-cards`); see release notes | needs an approved project with stages and crew assigned |
+
+## Demo video (from the Canva outline)
+The live call is 15–20 min; a video demo should be ~3 min and follow slide 2's flow, one beat per step:
+Home morning check (6 cards) → New Project → Take-off (count change, totals move) → Option work package →
+Proposal (toggle option, sign) → "One signature unlocks the rest" → Schedule (Gantt) → Work order on the phone →
+Purchase order → Invoice / pay online → Budget vs Actual. Each step 10–20 s of narration.
+
+## web.bidpak.com, what's new (Dec 9, 2026)
+Sidebar: Home, **Field Dashboard**, Projects, Company Calendar, **Work Orders**, **Time Card**, Purchase Orders, Invoices,
+Customers, Assemblies, Components, Templates. Home has the six At A Glance cards, Today On The Schedule and Recent Projects.
+Signed in as JayDreaming Electrical: almost no data (one project "Test #2"). The data on app.bidpak.com and on web.bidpak.com are separate.
 
 ## Pipeline changes needed
 - **Series name on the title cards.** "How To Bid That?" is hard-coded in `src/compositor/assets.ts` (intro card, vertical header, outro) and `src/lib/brand.ts`. Add `series:` to episode.yaml (default "How To Bid That?").
