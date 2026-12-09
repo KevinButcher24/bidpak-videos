@@ -19,7 +19,9 @@ export async function login(browser: Browser) {
     const emailBox = page.getByLabel(/e-?mail|user/i).or(page.locator('input[type="email"], input[name*="email" i], input[autocomplete="username"]')).first();
     await emailBox.fill(email);
     await page.locator('input[type="password"]').first().fill(password);
-    const submit = page.getByRole("button", { name: /log ?in|sign ?in|continue|submit/i }).first();
+    // Exact names first, so "Continue with Google" is never picked.
+    let submit = page.getByRole("button", { name: /^(continue|log ?in|sign ?in|submit)$/i }).first();
+    if (!(await submit.count())) submit = page.getByRole("button", { name: /log ?in|sign ?in|continue|submit/i }).first();
     if (await submit.count()) await submit.click(); else await page.keyboard.press("Enter");
     try {
       await page.waitForFunction(() => !document.querySelector('input[type="password"]'), null, { timeout: 20000 });
