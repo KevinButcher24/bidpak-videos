@@ -153,7 +153,14 @@ export async function runAction(ctx: RunCtx, a: Action) {
       const { ms = 1500, ...target } = arg;
       const loc = await find(ctx, target);
       await loc.scrollIntoViewIfNeeded().catch(() => {});
-      const box = await loc.boundingBox();
+      // Wait until the target stops moving (scrolling dialogs), so the box lands on it.
+      let box = await loc.boundingBox();
+      for (let i = 0; i < 10; i++) {
+        await sleep(60);
+        const b2 = await loc.boundingBox();
+        if (box && b2 && Math.abs(b2.y - box.y) < 1 && Math.abs(b2.x - box.x) < 1) break;
+        box = b2;
+      }
       if (box) await page.evaluate(([b, m]) => (window as any).__bp?.highlight(b, m), [box, ms] as const);
       if (!ctx.fast) await sleep(ms + 250);
       break;

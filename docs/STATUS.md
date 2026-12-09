@@ -11,6 +11,13 @@ _Last updated: Dec 9, 2026_
 - Voice speed standard: **0.9** (Kevin's pick). EP01 re-rendered at 0.9: HeyGen video id `5fb3018425f8e125a22b98e4ebc387e4`.
 - Cloud environment **bidpak-videos**: allows app.bidpak.com, login.bidpak.com, files2.heygen.ai, huggingface.co, us.aws.cdn.hf.co. Kevin added `BIDPAK_EMAIL` / `BIDPAK_PASSWORD` as environment variables there.
 
+- EP01 screens mapped (`docs/EP01-screen-map.md`). Kevin picked **option c**: demo assembly **"200A Overhead Service Upgrade"**
+  (copy of "Service Upgrade — 100/125A to 200A, Overhead" without the surge and permit lines) is under My Assemblies.
+  "Replace Meter Base — 200A" and "Whole-House Surge Protector — Type 2, 2-Pole, Panel Mount, Generic" are starred (Favorites)
+  so no slow catalog searches happen on camera. Kevin OK'd showing demo pricing.
+- EP01 click paths written; recorder runs clean (all segments ≤ 1.13x) and cleanup deletes the demo project and customer.
+- First landscape cut built: `output/EP01-200A-service-upgrade/EP01_16x9.mp4` (107 s). Sent to Kevin for the Phase 2/3/4 check.
+
 ## Next steps (Phase 2 onward, on app.bidpak.com demo company)
 1. If `episodes/EP01-200A-service-upgrade/avatar.mp4` is missing (it is gitignored), download the 0.9 render from HeyGen
    (video id above, `get_video` → `video_url`, plus `subtitle_url` → `avatar.srt`), then `npm run timing -- EP01-200A-service-upgrade`.
@@ -22,8 +29,9 @@ _Last updated: Dec 9, 2026_
 7. Check Playwright video sharpness on BidPak's small text. If soft, switch to a higher-quality capture.
 
 ## Open questions for Kevin
+- Feedback on the first EP01 landscape cut.
+- s4 says "swap in new breakers" but the screen shows only the extra cable (breakers are already inside the assembly).
 - Outro text: default "Try it free at bidpak.com" (not yet confirmed).
-- Demo pricing: labor rate / markup Kevin is OK showing publicly. Confirm the demo company is set up.
 - Auth0 app name shows "Bidpak" on the sign-in page (not in videos). Kevin may want to fix it.
 
 ## Notes

@@ -84,7 +84,7 @@ segments:
       - highlight: { role: row, name: "Triplex, URD", exact: false, ms: 1100 }
       - highlight: { role: row, name: "Ground Rod, Copper", exact: false, ms: 1100 }
       - highlight: { role: row, name: "Intersystem Bonding", exact: false, ms: 1100 }
-      - highlight: { role: cell, name: "Time", exact: false, ms: 1500 }
+      - highlight: { role: cell, name: "Time :", exact: false, within: { role: dialog }, ms: 1500 }
   - id: s4
     narration: >
       Now I adjust it for this house. The service run is longer than standard, so
