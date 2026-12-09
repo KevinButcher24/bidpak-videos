@@ -2,41 +2,41 @@
   {
     "segment": "s1",
     "start": 0,
-    "end": 11.04
+    "end": 12.24
   },
   {
     "segment": "s2",
-    "start": 11.04,
-    "end": 18.3
+    "start": 12.24,
+    "end": 20.3
   },
   {
     "segment": "s3",
-    "start": 18.3,
-    "end": 31.8
+    "start": 20.3,
+    "end": 35.24
   },
   {
     "segment": "s4",
-    "start": 31.8,
-    "end": 44.72
+    "start": 35.24,
+    "end": 49.64
   },
   {
     "segment": "s5",
-    "start": 44.72,
-    "end": 56.18
+    "start": 49.64,
+    "end": 62.58
   },
   {
     "segment": "s6",
-    "start": 56.18,
-    "end": 70.1
+    "start": 62.58,
+    "end": 77.62
   },
   {
     "segment": "s7",
-    "start": 70.1,
-    "end": 80.84
+    "start": 77.62,
+    "end": 89.92
   },
   {
     "segment": "s8",
-    "start": 80.84,
-    "end": 90.26
+    "start": 89.92,
+    "end": 100.4
   }
 ]
