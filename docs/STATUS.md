@@ -11,6 +11,12 @@ _Last updated: Dec 9, 2026_
 - Voice speed standard: **0.9** (Kevin's pick). EP01 re-rendered at 0.9: HeyGen video id `5fb3018425f8e125a22b98e4ebc387e4`.
 - Cloud environment **bidpak-videos**: allows app.bidpak.com, login.bidpak.com, files2.heygen.ai, huggingface.co, us.aws.cdn.hf.co. Kevin added `BIDPAK_EMAIL` / `BIDPAK_PASSWORD` as environment variables there.
 
+## Blocked (Dec 9, 08:45 UTC session)
+- **Demo login rejected.** Auth0 at login.bidpak.com answers "Wrong email or password" (HTTP 400) for the `BIDPAK_EMAIL` / `BIDPAK_PASSWORD` set in the bidpak-videos environment. The full password reached the form; the values have no stray spaces or quotes. Stopped after 2 tries to avoid an Auth0 lockout. Likely causes: wrong password saved, or that address signs in with "Continue with Google" (no Auth0 password). Fix: Kevin saves a working email/password for the demo company (ideally a dedicated demo user, not his own Google login) in the environment settings, then start a new session.
+- `cdn.auth0.com` is blocked (sign-in page looks unstyled). Harmless for the pipeline: the sign-in is never filmed.
+- HeyGen render `5fb3018425f8e125a22b98e4ebc387e4` was still `processing` at 08:43 UTC (created 08:38). Step 1 below still applies once it's done.
+- Fixed: `npm run login` pointed at a missing file; it now runs `src/recorder/session.ts`.
+
 ## Next steps (Phase 2 onward, on app.bidpak.com demo company)
 1. If `episodes/EP01-200A-service-upgrade/avatar.mp4` is missing (it is gitignored), download the 0.9 render from HeyGen
    (video id above, `get_video` → `video_url`, plus `subtitle_url` → `avatar.srt`), then `npm run timing -- EP01-200A-service-upgrade`.
