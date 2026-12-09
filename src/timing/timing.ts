@@ -9,18 +9,27 @@ export function buildTiming(id: string, opts: { source?: "srt" | "speech" } = {}
   const { ep, p } = loadEpisode(id);
   if (!fs.existsSync(p.avatar)) throw new Error(`avatar.mp4 is missing from episodes/${id}. Render it in HeyGen first.`);
   const audioEnd = duration(p.avatar);
-  const source = opts.source ?? (fs.existsSync(p.srt) ? "srt" : "speech");
+  // Default: the local speech model (word-level, measured ~0.2-0.4 s more precise than
+  // HeyGen's line-level SRT). Falls back to avatar.srt if the model can't run.
+  let source = opts.source ?? "speech";
   let heard: TimedWord[];
   if (source === "srt") {
+    if (!fs.existsSync(p.srt)) throw new Error("avatar.srt not found");
     heard = cuesToWords(parseSrt(fs.readFileSync(p.srt, "utf8")));
     console.log(`Timing from avatar.srt (${heard.length} words)`);
   } else {
     const wf = `${p.work}/heard-words.json`;
-    if (!fs.existsSync(wf) || fs.statSync(wf).mtimeMs < fs.statSync(p.avatar).mtimeMs) {
-      console.log("No avatar.srt — timing the voice with the local speech model…");
-      run(python(), ["src/timing/transcribe.py", p.avatar, wf]);
+    try {
+      if (!fs.existsSync(wf) || fs.statSync(wf).mtimeMs < fs.statSync(p.avatar).mtimeMs) {
+        console.log("Timing the voice with the local speech model…");
+        run(python(), ["src/timing/transcribe.py", p.avatar, wf]);
+      }
+      heard = JSON.parse(fs.readFileSync(wf, "utf8"));
+    } catch (e: any) {
+      if (opts.source === "speech" || !fs.existsSync(p.srt)) throw e;
+      console.log("Speech model unavailable; using avatar.srt instead.");
+      heard = cuesToWords(parseSrt(fs.readFileSync(p.srt, "utf8")));
     }
-    heard = JSON.parse(fs.readFileSync(wf, "utf8"));
   }
   const words = align(ep.segments, heard);
 
@@ -48,7 +57,7 @@ export function buildTiming(id: string, opts: { source?: "srt" | "speech" } = {}
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [id, flag] = process.argv.slice(2);
-  if (!id) { console.error("Usage: npm run timing -- <episode-id> [--speech]"); process.exit(1); }
-  try { buildTiming(id, { source: flag === "--speech" ? "speech" : undefined }); }
+  if (!id) { console.error("Usage: npm run timing -- <episode-id> [--srt|--speech]"); process.exit(1); }
+  try { buildTiming(id, { source: flag === "--srt" ? "srt" : flag === "--speech" ? "speech" : undefined }); }
   catch (e: any) { console.error(e.message); process.exit(1); }
 }

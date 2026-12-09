@@ -1,0 +1,211 @@
+1
+00:00:00,300 --> 00:00:02,200
+Hey everybody, it's Kevin with BidPak.
+
+2
+00:00:02,390 --> 00:00:03,500
+Today we're bidding one of the most
+
+3
+00:00:03,630 --> 00:00:05,760
+common jobs out there: a two hundred amp
+
+4
+00:00:05,840 --> 00:00:07,080
+overhead service upgrade.
+
+5
+00:00:07,210 --> 00:00:08,700
+And I'll show you the three spots where
+
+6
+00:00:08,750 --> 00:00:10,200
+most electricians leave money on the
+
+7
+00:00:10,240 --> 00:00:10,620
+table.
+
+8
+00:00:10,830 --> 00:00:12,880
+First, I start a new Service project and
+
+9
+00:00:12,920 --> 00:00:13,660
+give it a name.
+
+10
+00:00:13,980 --> 00:00:15,900
+Then I go to the catalog and pull in the
+
+11
+00:00:15,950 --> 00:00:17,180
+two hundred amp overhead service
+
+12
+00:00:17,360 --> 00:00:17,950
+assembly.
+
+13
+00:00:18,210 --> 00:00:19,840
+Look at everything that comes with it.
+
+14
+00:00:20,070 --> 00:00:22,460
+The meter base, the main panel, the mast
+
+15
+00:00:22,580 --> 00:00:24,200
+and weatherhead, the service entrance
+
+16
+00:00:24,250 --> 00:00:26,040
+cable, the grounding electrode system
+
+17
+00:00:26,300 --> 00:00:27,150
+and the bonding.
+
+18
+00:00:27,410 --> 00:00:29,240
+Every part already has its labor built
+
+19
+00:00:29,320 --> 00:00:31,150
+in, so I'm not guessing at hours.
+
+20
+00:00:31,480 --> 00:00:33,060
+Now I adjust it for this house.
+
+21
+00:00:33,360 --> 00:00:35,020
+The service run is longer than standard,
+
+22
+00:00:35,240 --> 00:00:36,690
+so I bump up the cable length.
+
+23
+00:00:36,990 --> 00:00:38,800
+The breakers in the old panel are tired,
+
+24
+00:00:38,990 --> 00:00:40,220
+so I swap in new ones.
+
+25
+00:00:40,510 --> 00:00:42,170
+Changes like these take a few seconds,
+
+26
+00:00:42,390 --> 00:00:44,160
+and the price updates right away.
+
+27
+00:00:44,480 --> 00:00:45,930
+Here's money spot number one.
+
+28
+00:00:46,230 --> 00:00:47,930
+The utility wants the meter moved to the
+
+29
+00:00:47,980 --> 00:00:48,950
+corner of the house.
+
+30
+00:00:49,280 --> 00:00:50,900
+That's not part of a standard upgrade,
+
+31
+00:00:51,070 --> 00:00:52,890
+so I bid it as its own work package.
+
+32
+00:00:53,080 --> 00:00:54,910
+That way the customer sees it, and I get
+
+33
+00:00:54,960 --> 00:00:55,650
+paid for it.
+
+34
+00:00:55,880 --> 00:00:57,760
+Money spot number two is the stuff guys
+
+35
+00:00:57,890 --> 00:01:00,620
+forget: permit, inspection, and utility
+
+36
+00:01:00,740 --> 00:01:02,750
+coordination for the disconnect and
+
+37
+00:01:02,790 --> 00:01:03,430
+reconnect.
+
+38
+00:01:03,690 --> 00:01:05,390
+That's real time on the phone and real
+
+39
+00:01:05,480 --> 00:01:06,360
+time on site.
+
+40
+00:01:06,650 --> 00:01:08,360
+If you miss those, they come right out
+
+41
+00:01:08,400 --> 00:01:09,320
+of your profit.
+
+42
+00:01:09,720 --> 00:01:11,560
+Money spot number three is options.
+
+43
+00:01:11,900 --> 00:01:13,780
+I add a whole-house surge protector as
+
+44
+00:01:13,820 --> 00:01:15,010
+an option on the proposal.
+
+45
+00:01:15,230 --> 00:01:17,190
+The homeowner can toggle it on, see the
+
+46
+00:01:17,230 --> 00:01:19,220
+new total, and sign right on screen.
+
+47
+00:01:19,500 --> 00:01:20,610
+A lot of them say yes.
+
+48
+00:01:20,830 --> 00:01:22,150
+So that's a two hundred amp service
+
+49
+00:01:22,320 --> 00:01:24,620
+upgrade, bid complete, with nothing left
+
+50
+00:01:24,710 --> 00:01:25,350
+on the table.
+
+51
+00:01:25,650 --> 00:01:27,100
+Try it on your next service job.
+
+52
+00:01:27,270 --> 00:01:28,760
+That's how you bid it with BidPak.
+
+53
+00:01:29,020 --> 00:01:30,020
+See you on the next one.
