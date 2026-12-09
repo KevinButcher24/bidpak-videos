@@ -28,6 +28,7 @@ export interface Episode {
   highlight_words?: string[];
   protect?: Rect[];          // areas the bubble must never cover (e.g. BidPak totals panel)
   segments: Segment[];
+  setup?: Action[];          // run before filming starts (not filmed): e.g. the plain screens of New Project
   cleanup?: Action[];        // run after recording (not filmed): delete/archive the demo project
 }
 

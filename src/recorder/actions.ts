@@ -19,7 +19,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
-const VERBS = ["goto", "click", "fill", "select", "hover", "highlight", "scroll_to", "wait", "zoom"] as const;
+const VERBS = ["goto", "click", "fill", "select", "hover", "highlight", "scroll_to", "wait", "zoom", "press"] as const;
 type Verb = typeof VERBS[number];
 
 export function parseAction(a: Action): { verb: Verb; arg: any } {
@@ -63,12 +63,12 @@ async function pageName(page: Page) {
 async function find(ctx: RunCtx, t: any): Promise<Locator> {
   const loc = locate(ctx.page, t, ctx.log);
   try {
-    await loc.waitFor({ state: "visible", timeout: FIND_TIMEOUT });
+    await loc.waitFor({ state: "visible", timeout: t.timeout ? t.timeout * 1000 : FIND_TIMEOUT });
     return loc;
   } catch {
     const where = await pageName(ctx.page);
     const shot = await ctx.failShot(`not-found`);
-    throw new ActionError(`Couldn't find ${describe(t)} on the ${where} screen within ${FIND_TIMEOUT / 1000} s. Screenshot saved: ${shot}`);
+    throw new ActionError(`Couldn't find ${describe(t)} on the ${where} screen within ${t.timeout ?? FIND_TIMEOUT / 1000} s. Screenshot saved: ${shot}`);
   }
 }
 
@@ -164,6 +164,9 @@ export async function runAction(ctx: RunCtx, a: Action) {
       await sleep(ctx.fast ? 100 : 700);
       break;
     }
+    case "press":
+      await page.keyboard.press(String(arg));
+      break;
     case "wait":
       if (!ctx.fast) await sleep(Number(arg) * 1000);
       break;

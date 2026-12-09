@@ -39,7 +39,12 @@ export async function record(id: string) {
     // Pre-roll (trimmed away later): open the first page before the clock starts.
     const s1 = ep.segments[0].actions ?? [];
     let startIdx = 0;
-    if (s1[0] && parseAction(s1[0]).verb === "goto") { await runAction({ page, baseUrl: base, fast: true, log, failShot }, s1[0]); startIdx = 1; }
+    if (ep.setup?.length) {
+      for (const a of ep.setup) {
+        try { await runAction({ page, baseUrl: base, fast: true, log, failShot }, a); }
+        catch (e: any) { throw new ActionError(`Setup (before filming) failed: ${e.message?.split("\n")[0]}`); }
+      }
+    } else if (s1[0] && parseAction(s1[0]).verb === "goto") { await runAction({ page, baseUrl: base, fast: true, log, failShot }, s1[0]); startIdx = 1; }
     else await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
     if (await page.locator('input[type="password"]').count()) throw new ActionError("The login screen appeared in the recording. The saved session didn't work; run `npm run login`.");
@@ -96,7 +101,8 @@ export async function record(id: string) {
   const vd = duration(webmPath);
   const videoStartWall = tCloseCall - vd * 1000;            // calibrated from the real video length
   const toVid = (w: number) => +((w - videoStartWall) / 1000).toFixed(3);
-  const endWall = clockStart + timing.at(-1)!.end * 1000;
+  // If the clicks ran past the end of the voice, the last segment runs until the browser closed.
+  const endWall = Math.max(clockStart + timing.at(-1)!.end * 1000, tCloseCall);
   const screenTiming = {
     leadIn: LEAD_IN,
     segments: wall.map((w, i) => ({ id: w.id, start: toVid(w.start), end: toVid(i + 1 < wall.length ? wall[i + 1].start : endWall), zooms: w.zooms.map(z => ({ at: toVid(z.at), rect: z.rect })) })),
@@ -110,7 +116,17 @@ async function cleanup(actions: any[], base: string) {
   try {
     const ctx = await browser.newContext({ viewport: VIEW, storageState: authFile() });
     const page = await ctx.newPage();
-    for (const a of actions) await runAction({ page, baseUrl: base, fast: true, log: () => {}, failShot: async () => "" }, a);
+    // Each `goto` starts a block; a failure skips the rest of that block only, so one
+    // missing record (e.g. the project never got created) doesn't leave the customer behind.
+    const errors: string[] = [];
+    let skipping = false;
+    for (const a of actions) {
+      if (parseAction(a).verb === "goto") skipping = false;
+      if (skipping) continue;
+      try { await runAction({ page, baseUrl: base, fast: true, log: () => {}, failShot: async () => "" }, a); }
+      catch (e: any) { errors.push(e.message?.split("\n")[0]); skipping = true; }
+    }
+    if (errors.length) throw new Error(errors.join(" | "));
     await ctx.close();
   } finally { await browser.close(); }
 }

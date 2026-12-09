@@ -29,6 +29,8 @@ try {
   if (epId) {
     const { ep } = loadEpisode(epId);
     const log = (l: string) => console.log("  " + l);
+    const fs0 = async (n: string) => { const f = path.join(outDir, `${epId}-setup-${n}.png`); await page.screenshot({ path: f }); return path.relative(ROOT, f); };
+    for (const a of ep.setup ?? []) { console.log(`  setup: ${JSON.stringify(a)}`); await runAction({ page, baseUrl: base, fast: true, log, failShot: fs0 }, a); }
     for (const s of ep.segments) {
       for (const a of s.actions ?? []) {
         console.log(`  ${s.id}: ${JSON.stringify(a)}`);
