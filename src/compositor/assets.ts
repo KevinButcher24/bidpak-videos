@@ -24,8 +24,8 @@ const glows = `background:
 
 export function introHtml(w: number, h: number, title: string, logoSrc: string | null) {
   const s = Math.min(w, h) / 1080;
-  return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${44 * s}px;text-align:center;padding:0 ${80 * s}px">
-    ${logo(logoSrc, 150 * s)}
+  return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${36 * s}px;text-align:center;padding:0 ${80 * s}px">
+    ${logo(logoSrc, 230 * s)}
     <div style="font-size:${Math.min(118 * s, w * 0.088)}px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1;white-space:nowrap">How To Bid That?</div>
     <div style="font-size:${64 * s}px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.15">${esc(episodeLine(title))}</div>
     <div style="width:${200 * s}px;height:${8 * s}px;border-radius:4px;background:${B.red}"></div>
@@ -35,7 +35,7 @@ export function introHtml(w: number, h: number, title: string, logoSrc: string |
 export function outroHtml(w: number, h: number, cta: string, logoSrc: string | null) {
   const s = Math.min(w, h) / 1080;
   return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${56 * s}px;text-align:center;padding:0 ${80 * s}px">
-    ${logo(logoSrc, 190 * s)}
+    ${logo(logoSrc, 300 * s)}
     <div style="font-size:${76 * s}px;font-weight:800;color:#fff;line-height:1.15">${esc(cta).replace(/bidpak\.com/i, `<span style="color:${B.yellow}">bidpak.com</span>`)}</div>
   </div>`;
 }
@@ -74,7 +74,7 @@ export function verticalBgHtml(shortTitle: string, logoSrc: string | null) {
       <div style="font-size:62px;font-weight:800;color:#fff;line-height:1">How To Bid That?</div>
       <div style="font-size:50px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.1;text-align:center;padding:0 40px">${esc(shortTitle)}</div>
     </div>
-    ${logoSrc ? `<img src="${logoSrc}" style="position:absolute;right:28px;bottom:28px;height:70px;opacity:.9">` : ""}
+    ${logoSrc ? `<img src="${logoSrc}" style="position:absolute;right:28px;bottom:28px;height:96px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))">` : ""}
   </div>`;
 }
 

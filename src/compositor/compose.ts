@@ -148,8 +148,9 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const warnings: string[] = [];
   const assets = path.join(p.work, "assets");
   fs.mkdirSync(assets, { recursive: true });
-  const logo = imgData(path.join(p.root, "assets", "bidpak-logo.png"));
-  if (!logo) warnings.push("assets/bidpak-logo.png not found: intro/outro show a placeholder where the logo goes.");
+  // Round badge reads best on the navy cards; fall back to the wide logo.
+  const logo = imgData(path.join(p.root, "assets", "bidpak-badge.png")) ?? imgData(path.join(p.root, "assets", "bidpak-logo.png"));
+  if (!logo) warnings.push("No logo in assets/ (bidpak-badge.png or bidpak-logo.png): intro/outro show a placeholder.");
 
   // Face crop (once, cached)
   const faceFile = path.join(p.work, "face.json");
