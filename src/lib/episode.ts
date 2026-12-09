@@ -16,6 +16,7 @@ export interface Segment {
 
 export interface Episode {
   id: string;
+  series?: string;          // series name on the title cards (default "How To Bid That?")
   title: string;
   short_title: string;
   avatar_look_id?: string;

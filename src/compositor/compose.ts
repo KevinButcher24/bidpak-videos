@@ -168,15 +168,16 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const jobs: RenderJob[] = [];
   const png = (name: string) => path.join(assets, name);
   const cta = ep.cta ?? BRAND.defaultCta;
-  jobs.push({ html: A.introHtml(1920, 1080, ep.title, logo), width: 1920, height: 1080, out: png("intro_16x9.png") });
+  const series = ep.series ?? BRAND.showName;
+  jobs.push({ html: A.introHtml(1920, 1080, ep.title, logo, series), width: 1920, height: 1080, out: png("intro_16x9.png") });
   jobs.push({ html: A.outroHtml(1920, 1080, cta, logo), width: 1920, height: 1080, out: png("outro_16x9.png") });
-  jobs.push({ html: A.introHtml(1080, 1920, ep.title, logo), width: 1080, height: 1920, out: png("intro_9x16.png") });
+  jobs.push({ html: A.introHtml(1080, 1920, ep.title, logo, series), width: 1080, height: 1920, out: png("intro_9x16.png") });
   jobs.push({ html: A.outroHtml(1080, 1920, cta, logo), width: 1080, height: 1920, out: png("outro_9x16.png") });
   jobs.push({ html: A.maskHtml(L.bubble), width: L.bubble, height: L.bubble, out: png("mask_l.png") });
   jobs.push({ html: A.ringHtml(L.bubble, L.ringPad), width: L.bubble + 2 * L.ringPad, height: L.bubble + 2 * L.ringPad, out: png("ring_l.png") });
   jobs.push({ html: A.maskHtml(V.bubble), width: V.bubble, height: V.bubble, out: png("mask_v.png") });
   jobs.push({ html: A.ringHtml(V.bubble, V.ringPad, 7), width: V.bubble + 2 * V.ringPad, height: V.bubble + 2 * V.ringPad, out: png("ring_v.png") });
-  jobs.push({ html: A.verticalBgHtml(ep.short_title, logo), width: 1080, height: 1920, out: png("vertical_bg.png") });
+  jobs.push({ html: A.verticalBgHtml(ep.short_title, logo, series), width: 1080, height: 1920, out: png("vertical_bg.png") });
   const capL = captionTrack(path.join(assets, "cap_l"), caps, D, jobs, 1920, 1080, { fontSize: L.capFont, bottomY: L.capBottom });
   const capV = captionTrack(path.join(assets, "cap_v"), caps, D, jobs, 1080, 1920, { fontSize: V.capFont, centerY: V.capCenter });
   console.log(`Rendering ${jobs.length} graphics…`);
@@ -232,7 +233,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     ffmpeg(["-ss", f3(st0 + D / 2), "-i", p.screen, "-frames:v", "1", "-vf", "scale=1280:720", frame]);
     ffmpeg(["-ss", f3(Math.min(2, D / 2)), "-i", p.avatar, "-frames:v", "1", "-vf", `crop=${face.size}:${face.size}:${face.x}:${face.y},scale=400:400`, faceImg]);
     const thumbPng = path.join(assets, "thumbnail.png");
-    await renderPngs([{ html: A.thumbnailHtml(imgData(frame)!, ep.title, imgData(faceImg)), width: 1280, height: 720, out: thumbPng }]);
+    await renderPngs([{ html: A.thumbnailHtml(imgData(frame)!, ep.title, imgData(faceImg), ep.series ?? BRAND.showName), width: 1280, height: 720, out: thumbPng }]);
     ffmpeg(["-i", thumbPng, "-q:v", "2", path.join(p.out, "thumbnail.jpg")]);
   }
 

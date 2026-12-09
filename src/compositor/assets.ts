@@ -5,9 +5,10 @@ import { Caption } from "./captions.js";
 
 const B = BRAND;
 
-/** Episode subtitle without the show name ("How To Bid That? 200 Amp…" -> "200 Amp…"). */
-export function episodeLine(title: string) {
-  return title.replace(/^\s*how to bid that\??\s*[:\-–—]?\s*/i, "").trim() || title;
+/** Episode subtitle without the series name ("How To Bid That? 200 Amp…" -> "200 Amp…"). */
+export function episodeLine(title: string, series: string = B.showName) {
+  const name = series.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return title.replace(new RegExp(`^\\s*${name}\\s*[:\\-–—]?\\s*`, "i"), "").trim() || title;
 }
 
 function logo(src: string | null, height: number) {
@@ -22,12 +23,12 @@ const glows = `background:
   radial-gradient(ellipse 40% 40% at 60% 10%, rgba(80,90,255,.30), transparent 70%),
   ${B.navy};`;
 
-export function introHtml(w: number, h: number, title: string, logoSrc: string | null) {
+export function introHtml(w: number, h: number, title: string, logoSrc: string | null, series: string = B.showName) {
   const s = Math.min(w, h) / 1080;
   return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${36 * s}px;text-align:center;padding:0 ${80 * s}px">
     ${logo(logoSrc, 230 * s)}
-    <div style="font-size:${Math.min(118 * s, w * 0.088)}px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1;white-space:nowrap">How To Bid That?</div>
-    <div style="font-size:${64 * s}px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.15">${esc(episodeLine(title))}</div>
+    <div style="font-size:${Math.min(118 * s, w * 0.088)}px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1;white-space:nowrap">${esc(series)}</div>
+    <div style="font-size:${64 * s}px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.15">${esc(episodeLine(title, series))}</div>
     <div style="width:${200 * s}px;height:${8 * s}px;border-radius:4px;background:${B.red}"></div>
   </div>`;
 }
@@ -67,24 +68,24 @@ export function ringHtml(d: number, pad: number, ring = 6) {
     <div style="width:${d}px;height:${d}px;border-radius:50%;border:${ring}px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.08)"></div></div>`;
 }
 
-export function verticalBgHtml(shortTitle: string, logoSrc: string | null) {
+export function verticalBgHtml(shortTitle: string, logoSrc: string | null, series: string = B.showName) {
   return `<div style="width:1080px;height:1920px;background:${B.navy};position:relative">
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 25% at 50% 100%, rgba(40,120,255,.28), transparent 70%)"></div>
     <div style="height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-bottom:6px solid ${B.red};position:relative">
-      <div style="font-size:62px;font-weight:800;color:#fff;line-height:1">How To Bid That?</div>
+      <div style="font-size:62px;font-weight:800;color:#fff;line-height:1">${esc(series)}</div>
       <div style="font-size:50px;font-weight:700;font-style:italic;color:${B.yellow};line-height:1.1;text-align:center;padding:0 40px">${esc(shortTitle)}</div>
     </div>
     ${logoSrc ? `<img src="${logoSrc}" style="position:absolute;right:28px;bottom:28px;height:96px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))">` : ""}
   </div>`;
 }
 
-export function thumbnailHtml(frameSrc: string, title: string, faceSrc: string | null) {
+export function thumbnailHtml(frameSrc: string, title: string, faceSrc: string | null, series: string = B.showName) {
   return `<div style="width:1280px;height:720px;position:relative;background:url(${frameSrc}) center/cover">
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,69,0) 30%,rgba(11,26,69,.35))"></div>
     ${faceSrc ? `<img src="${faceSrc}" style="position:absolute;right:48px;top:40px;width:330px;height:330px;border-radius:50%;border:9px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.45);object-fit:cover">` : ""}
     <div style="position:absolute;left:0;right:0;bottom:0;padding:30px 56px 38px;background:${B.navy};border-top:10px solid ${B.red}">
-      <div style="font-size:36px;font-weight:800;color:${B.yellow};margin-bottom:4px">How To Bid That?</div>
-      <div style="font-size:80px;font-weight:900;color:#fff;line-height:1.02;letter-spacing:-1px">${esc(episodeLine(title))}</div>
+      <div style="font-size:36px;font-weight:800;color:${B.yellow};margin-bottom:4px">${esc(series)}</div>
+      <div style="font-size:80px;font-weight:900;color:#fff;line-height:1.02;letter-spacing:-1px">${esc(episodeLine(title, series))}</div>
     </div></div>`;
 }
 

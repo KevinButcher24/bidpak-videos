@@ -1,0 +1,42 @@
+# Teaser: Schedule + Work Orders. Script approved by Kevin, Dec 9, 2026 (draft 3, docs/TEASER-schedule-work-orders-script.md).
+# Record on web.bidpak.com in Kevin's account (Google sign-in: `BIDPAK_URL=https://web.bidpak.com npm run login:google`
+# on Kevin's computer). Click paths still to be mapped: Week view, Smart Schedule, stages, crew, work order.
+# ~92 words; at voice_speed 0.9 about 35 s plus intro/outro.
+id: TEASER-schedule-work-orders
+series: "New In BidPak"
+title: "New In BidPak: Schedule + Work Orders"
+short_title: "Schedule + Work Orders"
+avatar_look_id: 8aee702324624c1b81972a05290034bf   # Kevin James -- 2
+voice_id: 16728196a4b54cd98a578cb9b1f83a77         # Kevin James -- 2 voice
+voice_speed: 0.9
+heygen_video_id: 16c3e06b552c9a45deddd2fa65c9b3de  # render of the approved script (Dec 9, 2026)
+project_type: Service
+
+segments:
+  - id: s1
+    narration: >
+      Your proposal just got signed. Now what?
+    actions: []        # Week view, approved project waiting to be scheduled
+  - id: s2
+    narration: >
+      BidPak's Smart Schedule finds your next available date, using the hours
+      from the approved proposal.
+    actions: []        # Smart Schedule suggests the next date
+  - id: s3
+    narration: >
+      Bigger job? Set up stages like rough-in, trim and final.
+    actions: []        # add stages Rough-In, Trim, Final
+  - id: s4
+    narration: >
+      Assign a crew, and the work order is created automatically.
+    actions: []        # assign crew; work order appears
+  - id: s5
+    narration: >
+      Your crew gets it on their phone. They clock in, clock out and add
+      receipts, for real-time pricing on every job.
+    actions: []        # work order at phone size: Clock In, Clock Out, Snap Receipt
+  - id: s6
+    narration: >
+      Schedule and Work Orders, included for every BidPak customer.
+      Try it at bidpak.com.
+    actions: []        # end card
