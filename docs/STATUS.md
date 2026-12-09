@@ -18,6 +18,14 @@ _Last updated: Dec 9, 2026_
 - EP01 click paths written; recorder runs clean (all segments ≤ 1.13x) and cleanup deletes the demo project and customer.
 - EP01 landscape + vertical cuts built (`output/EP01-200A-service-upgrade/EP01_16x9.mp4`, `EP01_9x16.mp4`, 107 s). Vertical uses per-segment focus + zoom steps. s4 plays at ~1.7x (Kevin OK with it).
 
+## ON HOLD (Dec 9, 2026)
+Kevin is waiting for recent BidPak UI work (several PRs) to be released to app.bidpak.com before making more videos,
+because he wants the new UI in them. When it's live:
+1. `npm run login`, then re-run `npm run record -- EP01-200A-service-upgrade`. The click paths and zoom areas were mapped on the
+   old UI and may break or land in the wrong place. Fix them (`npm run discover`), then rebuild EP01 if Kevin wants it on the new UI.
+2. Update `docs/EP01-screen-map.md` for anything that moved.
+3. Next episode: draft the script with a screen check first (about 5 s of narration per catalog item added, plus about 3 s for a count change).
+
 ## Next steps (Phase 2 onward, on app.bidpak.com demo company)
 1. If `episodes/EP01-200A-service-upgrade/avatar.mp4` is missing (it is gitignored), download the 0.9 render from HeyGen
    (video id above, `get_video` → `video_url`, plus `subtitle_url` → `avatar.srt`), then `npm run timing -- EP01-200A-service-upgrade`.
