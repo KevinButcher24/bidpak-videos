@@ -93,9 +93,11 @@ async function moveTo(ctx: RunCtx, loc: Locator) {
   return box;
 }
 
-async function settle(ctx: RunCtx) {
+async function settle(ctx: RunCtx, navigated = true) {
   await ctx.page.waitForLoadState("domcontentloaded").catch(() => {});
-  await ctx.page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
+  // A click that stays on the same page (opening a pop-up, ticking a box) only gets a short wait:
+  // the next action already waits for its own target to appear.
+  await ctx.page.waitForLoadState("networkidle", { timeout: navigated ? 4000 : 1000 }).catch(() => {});
   await sleep(ctx.fast ? 100 : 300);
 }
 
@@ -190,5 +192,6 @@ export async function runAction(ctx: RunCtx, a: Action) {
       break;
     }
   }
-  if (page.url() !== urlBefore || verb === "goto" || verb === "click") await settle(ctx);
+  const navigated = page.url() !== urlBefore || verb === "goto";
+  if (navigated || verb === "click") await settle(ctx, navigated);
 }
