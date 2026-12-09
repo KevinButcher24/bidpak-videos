@@ -16,7 +16,7 @@ _Last updated: Dec 9, 2026_
   "Replace Meter Base — 200A" and "Whole-House Surge Protector — Type 2, 2-Pole, Panel Mount, Generic" are starred (Favorites)
   so no slow catalog searches happen on camera. Kevin OK'd showing demo pricing.
 - EP01 click paths written; recorder runs clean (all segments ≤ 1.13x) and cleanup deletes the demo project and customer.
-- First landscape cut built: `output/EP01-200A-service-upgrade/EP01_16x9.mp4` (107 s). Sent to Kevin for the Phase 2/3/4 check.
+- EP01 landscape + vertical cuts built (`output/EP01-200A-service-upgrade/EP01_16x9.mp4`, `EP01_9x16.mp4`, 107 s). Vertical uses per-segment focus + zoom steps. s4 plays at ~1.7x (Kevin OK with it).
 
 ## Next steps (Phase 2 onward, on app.bidpak.com demo company)
 1. If `episodes/EP01-200A-service-upgrade/avatar.mp4` is missing (it is gitignored), download the 0.9 render from HeyGen

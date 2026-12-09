@@ -11,6 +11,7 @@ voice_id: 16728196a4b54cd98a578cb9b1f83a77         # Kevin James -- 2 voice
 voice_speed: 0.9                                   # Kevin's pick (1.0 sounded rushed)
 heygen_video_id: 5fb3018425f8e125a22b98e4ebc387e4  # render used for avatar.mp4
 project_type: Service
+# Vertical cut: focus = where each segment starts; zoom steps follow the action (they take no time on screen).
 protect:
   - { x: 1600, y: 240, w: 310, h: 70 }   # take-off totals (Labor / Project Cost / Sales Price)
 highlight_words: ["permit,", "inspection,", "profit."]
@@ -50,7 +51,7 @@ segments:
       Hey everybody, it's Kevin with BidPak. Today we're bidding one of the most
       common jobs out there: a two hundred amp overhead service upgrade. And I'll
       show you the three spots where most electricians leave money on the table.
-    focus: { x: 0, y: 0, w: 1920, h: 1080 }
+    focus: { x: 420, y: 60, w: 1140, h: 720 }   # Project Info form
     actions:            # setup has already opened the Project Info form (customer Smith Residence)
       - highlight: { role: textbox, name: "Project Name", ms: 1200 }
       - wait: 1
@@ -58,25 +59,33 @@ segments:
       - click: { role: button, name: "Submit" }
       - click: { role: tab, name: "Design" }
       - click: { role: tab, name: "Take-off" }
+      - zoom: { x: 0, y: 0, w: 1920, h: 1080 }
   - id: s2
     narration: >
       First, I start a new Service project and give it a name. Then I go to the
       catalog and pull in the two hundred amp overhead service assembly.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:
       - click: { role: button, name: "plus Add Work Package" }
+      - zoom: { x: 520, y: 10, w: 880, h: 240 }
       - fill: { role: textbox, name: "Work Package", exact: false, value: "Service Upgrade" }
       - click: { role: button, name: "Submit" }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
       - click: { role: button, name: "plus Add Assembly" }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - click: { text: "My Assemblies", within: { role: dialog } }
       - click: { role: button, name: "plus Add", within: { role: row, name: "200A Overhead Service Upgrade", exact: false }, timeout: 15 }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
   - id: s3
     narration: >
       Look at everything that comes with it. The meter base, the main panel, the
       mast and weatherhead, the service entrance cable, the grounding electrode
       system and the bonding. Every part already has its labor built in, so I'm
       not guessing at hours.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:            # parts dialog; highlights follow the narration order
       - click: { role: button, name: "200A Overhead Service Upgrade" }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - highlight: { role: row, name: "Meter Main — Standard, 200A", exact: false, ms: 1100 }
       - highlight: { role: row, name: "Panel — Standard, 200A", exact: false, ms: 1100 }
       - highlight: { role: row, name: "Rigid Conduit — 2 Inch", exact: false, ms: 900 }
@@ -86,24 +95,30 @@ segments:
       - highlight: { role: row, name: "Intersystem Bonding", exact: false, ms: 1100 }
       - highlight: { role: cell, name: "Time :", exact: false, within: { role: dialog }, ms: 1500 }
       - click: { role: button, name: "Close", within: { role: dialog } }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
   - id: s4
     narration: >
       Now I adjust it for this house. The service run is longer than standard, so
       I bump up the cable length. The breakers in the old panel are tired, so I
       swap in new ones. Changes like these take a few seconds, and the price
       updates right away.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:            # assembly quantities are read-only in a project, so extra cable and breakers are added as their own lines
       - click: { role: button, name: "plus Add Component" }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - fill: { css: ".ant-modal-body input.ant-input", value: "Triplex 4/0" }
       - press: Enter
       - click: { role: button, name: "plus Add", within: { role: row, name: "Triplex, URD — (2) 4/0 (1) 2/0 AWG AL, Per Ft, Sweetbriar", exact: false }, timeout: 15 }
+      - zoom: { x: 900, y: 180, w: 1020, h: 750 }
       - fill: { role: spinbutton, within: { role: row, name: "Triplex, URD — (2) 4/0", exact: false }, value: "15" }
       - press: Tab
       # breaker swap: same breaker the assembly uses, added as its own line so it shows on screen
       - click: { role: button, name: "plus Add Component", nth: 0 }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - fill: { css: ".ant-modal-body input.ant-input", value: "Circuit Breaker Standard 20A 1-Pole" }
       - press: Enter
       - click: { role: button, name: "plus Add", within: { role: row, name: "Circuit Breaker — Standard, 20A, 1-Pole, 120/240V, 10kAIC", exact: false }, timeout: 15 }
+      - zoom: { x: 900, y: 180, w: 1020, h: 750 }
       - fill: { role: spinbutton, within: { role: row, name: "Circuit Breaker — Standard, 20A, 1-Pole", exact: false }, value: "4" }
       - press: Tab
       - highlight: { text: "Sales Price", exact: false, ms: 1200 }
@@ -112,46 +127,61 @@ segments:
       Here's money spot number one. The utility wants the meter moved to the
       corner of the house. That's not part of a standard upgrade, so I bid it as
       its own work package. That way the customer sees it, and I get paid for it.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:
       - click: { role: button, name: "plus Add Work Package" }
+      - zoom: { x: 520, y: 10, w: 880, h: 240 }
       - fill: { role: textbox, name: "Work Package", exact: false, value: "Relocate Meter to Corner" }
       - click: { role: button, name: "Submit" }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
       - click: { role: button, name: "plus Add Assembly", nth: 1 }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - click: { text: "Favorites", within: { role: dialog } }
       - click: { role: button, name: "plus Add", within: { role: row, name: "Replace Meter Base — 200A", exact: false }, timeout: 15 }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
   - id: s6
     narration: >
       Money spot number two is the stuff guys forget: permit, inspection, and
       utility coordination for the disconnect and reconnect. That's real time on
       the phone and real time on site. If you miss those, they come right out of
       your profit.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:            # one component covers all three (the line removed from the demo assembly)
       - click: { role: button, name: "plus Add Component", nth: 0 }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - fill: { css: ".ant-modal-body input.ant-input", value: "Permit, Inspection + Utility" }
       - press: Enter
       - click: { role: button, name: "plus Add", within: { role: row, name: "Labor — Permit, Inspection + Utility", exact: false }, timeout: 15 }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
       - highlight: { role: row, name: "Labor — Permit, Inspection + Utility", exact: false, ms: 2000 }
   - id: s7
     narration: >
       Money spot number three is options. I add a whole-house surge protector as an
       option on the proposal. The homeowner can toggle it on, see the new total, and
       sign right on screen. A lot of them say yes.
+    focus: { x: 0, y: 180, w: 1020, h: 750 }
     actions:
       - click: { role: button, name: "plus Add Work Package" }
+      - zoom: { x: 520, y: 10, w: 880, h: 240 }
       - fill: { role: textbox, name: "Work Package", exact: false, value: "Whole-House Surge Protector" }
       - click: { role: button, name: "Submit" }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
       - click: { role: button, name: "plus Add Assembly", nth: 2 }
+      - zoom: { x: 520, y: 16, w: 880, h: 972 }
       - click: { text: "Favorites", within: { role: dialog } }
       - click: { role: button, name: "plus Add", within: { role: row, name: "Whole-House Surge Protector — Type 2", exact: false }, timeout: 15 }
+      - zoom: { x: 0, y: 180, w: 1020, h: 750 }
       - click: { role: checkbox, name: "Option", nth: 2 }
   - id: s8
     narration: >
       So that's a two hundred amp service upgrade, bid complete, with nothing left
       on the table. Try it on your next service job. That's how you bid it with
       BidPak. See you on the next one.
+    focus: { x: 0, y: 0, w: 1920, h: 1080 }
     actions:
       - click: { role: tab, name: "Proposal" }
       - click: { role: button, name: "edit" }
+      - zoom: { x: 540, y: 60, w: 900, h: 760 }
       - scroll_to: { text: "Optional — Work Packages" }
       - click: { text: "Click to add" }
       - highlight: { text: "Grand Total", exact: false, ms: 2500 }
