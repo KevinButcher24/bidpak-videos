@@ -1,0 +1,67 @@
+1
+00:00:00,280 --> 00:00:01,940
+Your proposal just got signed.
+
+2
+00:00:02,090 --> 00:00:02,800
+Now what?
+
+3
+00:00:03,080 --> 00:00:05,170
+BidPak's Smart Schedule finds your next
+
+4
+00:00:05,360 --> 00:00:07,490
+available date, using the hours from the
+
+5
+00:00:07,590 --> 00:00:08,600
+approved proposal.
+
+6
+00:00:08,870 --> 00:00:09,620
+Bigger job?
+
+7
+00:00:09,860 --> 00:00:12,180
+Set up stages like rough-in, trim and
+
+8
+00:00:12,230 --> 00:00:12,700
+final.
+
+9
+00:00:12,880 --> 00:00:14,960
+Assign a crew, and the work order is
+
+10
+00:00:15,010 --> 00:00:16,150
+created automatically.
+
+11
+00:00:16,430 --> 00:00:17,850
+Your crew gets it on their phone.
+
+12
+00:00:18,000 --> 00:00:19,890
+They clock in, clock out and add
+
+13
+00:00:19,990 --> 00:00:22,070
+receipts, for real-time pricing on every
+
+14
+00:00:22,120 --> 00:00:22,680
+job.
+
+15
+00:00:23,000 --> 00:00:25,280
+Schedule and Work Orders, included for
+
+16
+00:00:25,330 --> 00:00:26,940
+every BidPak customer.
+
+17
+00:00:27,180 --> 00:00:29,170
+Try it at bidpak.com.
