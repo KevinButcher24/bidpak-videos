@@ -46,3 +46,10 @@ because he wants the new UI in them. When it's live:
 - Kevin is a non-coder: give plain-English summaries and one video to watch per phase.
 - Never use the `"` symbol for inch; always "BidPak". The pipeline enforces this and QA checks it.
 - HeyGen renders use plan credits (~40 per EP01-length render). Don't switch to the HeyGen API without Kevin's OK.
+
+## Schedule + Work Order teaser (Dec 9, 2026)
+- Kevin asked for a short teaser (~40 s) of Schedule and Work Orders. Draft script is in the chat (not yet approved).
+- Kevin's account (with demo data) signs in with **Google**, which can't be done from the cloud container.
+  Plan: run from Kevin's computer (Claude desktop app / Remote Control), `BIDPAK_URL=https://web.bidpak.com npm run login:google`,
+  Kevin signs in in the Chrome window, then record there.
+- Needs an approved project with stages and crew assigned (no new users: invites send emails).

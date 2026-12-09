@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
-import { authFile, VIEW, env } from "./config.js";
+import { authFile, VIEW, baseUrl } from "./config.js";
 import { ensureSession } from "./session.js";
 import { OVERLAY_SCRIPT } from "./overlay.js";
 import { runAction } from "./actions.js";
@@ -24,7 +24,7 @@ try {
   const ctx = await browser.newContext({ viewport: VIEW, storageState: authFile() });
   await ctx.addInitScript(OVERLAY_SCRIPT);
   const page = await ctx.newPage();
-  const base = env().url;
+  const base = baseUrl();
   let name: string;
   if (epId) {
     const { ep } = loadEpisode(epId);

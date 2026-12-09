@@ -27,6 +27,7 @@ Add `--skip-record` to reuse an existing `screen.mp4` (for example, after a capt
 | D. QA | `npm run qa -- <id>` | `qa-report.md`, contact sheet |
 | Discover | `npm run discover -- --url /projects` or `-- --episode <id> --upto s2` | `discover/*.png` + `*.aria.yaml` (roles and names to click) |
 | Login | `npm run login` | saved session in `.auth/` |
+| Login with Google (own computer) | `npm run login:google` | opens Chrome; you sign in; saved session in `.auth/` |
 
 ## Key design decisions
 

@@ -7,6 +7,7 @@
   "scripts": {
     "discover": "tsx src/recorder/discover.ts",
     "login": "tsx src/recorder/session.ts",
+    "login:google": "tsx src/recorder/session.ts --google",
     "record": "tsx src/recorder/record.ts",
     "timing": "tsx src/timing/timing.ts",
     "compose": "tsx src/compositor/compose.ts",

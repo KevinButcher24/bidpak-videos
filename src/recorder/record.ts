@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
-import { authFile, VIEW, env } from "./config.js";
+import { authFile, VIEW, baseUrl } from "./config.js";
 import { ensureSession } from "./session.js";
 import { OVERLAY_SCRIPT } from "./overlay.js";
 import { runAction, ActionError, parseAction, describe } from "./actions.js";
@@ -19,7 +19,7 @@ export async function record(id: string) {
   const timing = readJson<{ segment: string; start: number; end: number }[]>(p.timing);
   if (timing.length !== ep.segments.length || timing.some((t, i) => t.segment !== ep.segments[i].id))
     throw new Error("timing.json doesn't match the segments in episode.yaml. Re-run `npm run timing`.");
-  const base = env().url;
+  const base = baseUrl();
   const vidDir = path.join(p.work, "video");
   fs.rmSync(vidDir, { recursive: true, force: true });
 
