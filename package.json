@@ -6,7 +6,7 @@
   "description": "How To Bid That? automated video pipeline for BidPak",
   "scripts": {
     "discover": "tsx src/recorder/discover.ts",
-    "login": "tsx src/recorder/login.ts",
+    "login": "tsx src/recorder/session.ts",
     "record": "tsx src/recorder/record.ts",
     "timing": "tsx src/timing/timing.ts",
     "compose": "tsx src/compositor/compose.ts",
