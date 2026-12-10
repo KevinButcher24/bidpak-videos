@@ -72,7 +72,7 @@ def main():
         if q_s is not None and sframe is not None:
             sh, sw = sframe.shape[:2]
             c = q_s.mean(0)
-            dst = (c + (q_s - c) * 1.02).astype(np.float32)  # grow a touch so no green edge shows
+            dst = (c + (q_s - c) * 1.03).astype(np.float32)  # grow a touch so no green edge shows
             M = cv2.getPerspectiveTransform(np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]), dst)
             warped = cv2.warpPerspective(sframe, M, (w, h), flags=cv2.INTER_AREA)
             region = np.zeros((h, w), np.uint8)
