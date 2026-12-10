@@ -1,4 +1,4 @@
-# Training Script (DRAFT v2): The Two-Visit Service Call — Your Flat-Rate Price Book Is Already Built
+# Training Script (DRAFT v3): The Two-Visit Service Call — Your Flat-Rate Price Book Is Already Built
 
 **Source:** Kevin's "BidPak Service Call Masterclass" deck (Google Doc) and the two BidPak templates:
 - **Residential Service Request** (type: Service): Phase 1, today's visit
@@ -46,7 +46,7 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > $ And the material prices are live. BidPak keeps them at current list price, so when copper goes up, your prices follow, automatically. No more price book that's six months out of date. If you buy from a supported distributor, you can connect your account and price with your own costs.
 
 ### 5. Correction, Protection, Modernization (avatar + three-block graphic)
-> Now let's use it. Forget "good, better, best." Good sounds like a cheap repair. We build every visit from three blocks. The **Correction**: a first-class fix for what's broken, and that's always the base. **Protection**: keeping the home safe and up to code, like a whole-home surge protector. And **Modernization**: bringing the home up to date, like USB-C outlets or a smart switch.
+> Now let's use it. Forget "good, better, best." We build every visit from three blocks. The **Correction**: a first-class fix for what's broken, and that's always the base. **Protection**: keeping the home safe and up to code, like a whole-home surge protector. And **Modernization**: bringing the home up to date, like USB-C outlets or a smart switch.
 
 ### 6. Never blow up the board (avatar + split-screen graphic)
 > The golden rule: don't try to sell and install a five-thousand-dollar panel on a Tuesday afternoon when you've got three more calls. That's how dispatch boards fall apart. So we split it into two phases. Phase one is today: the fix plus quick add-ons, no more than an hour to an hour and a half extra. Phase two is a scheduled project for a return visit.
@@ -79,27 +79,32 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > "I've got the immediate problem fixed. But the rest of your outlets are the original builder-grade devices, and that's why this one failed. I don't have time to replace all forty-five today, so I built you a project proposal. Let's look at the numbers and get you on the schedule for next Thursday."
 
 ### 13. Match the project to the house (avatar + graphic)
-> What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years: safety, like panels and flickering lights. That's a duty to warn.
+> What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years: safety, like panels and flickering lights. In an older home, it's your duty to warn the homeowner about those risks, so they can make an informed choice.
 
 ### 14. Open the second project (screen)
 *[New Project → Residential → same customer → template **Residential Enhancements**]*
 > Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements template. ⚙ A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak keeps today's ticket clean and gives the big job its own project, with its own schedule, its own material list and its own invoices.
 
-### 15. The audit: report everything (screen, scroll the packages)
-*[Scroll all 12 work packages: Panel & Service Equipment, Grounding & Bonding, Wiring & Devices, Surge & Arc Protection, Life Safety Detection, Environmental Defense, Heavy Power & E-Mobility, Smart Home & Device Charging, Interior Lighting, Exterior & Security Lighting, Portable & Manual Backup, Standby & Battery Systems]*
-> The Enhancements template gives you a work package for each system in the house: panel and service equipment, grounding, wiring and devices, surge and arc protection, life safety, EV charging and heavy power, smart home and device charging, lighting inside and out, and backup power, from an interlock kit to a standby generator. $ Same price book, same flat prices, from a single outlet to a full panel swap. Report everything you saw, and let the customer decide what they can afford.
+### 15. The audit: report everything, as five options (avatar + five-icon graphic)
+*[Graphic: five icons — Infrastructure Refresh · Life Safety Shield · Modern Convenience · Illumination · Emergency Backup Power]*
+> Report everything you saw, but keep the proposal clean. Instead of a long list, we group it into five core work packages. **Infrastructure Refresh**: the panel and the devices. **Life Safety Shield**: surge, arc-fault and smoke protection. **Modern Convenience**: EV charging, USB-C and smart controls. **Illumination**: lighting inside and out. And **Emergency Backup Power**, for when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
 
-### 16. Build the packages (screen)
-*[Quantities: 45 × "Replace Outlet — 15A, 120V, TR, Duplex"; "Panel Replacement — 200A Main Breaker, 42 Space"; smoke/CO detectors; "Generator Interlock Kit — Eaton, BR, 150-200A"]*
-> Forty-five outlets in wiring and devices. A two-hundred-amp panel replacement. Hardwired smoke and CO detectors. And a generator interlock kit. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ No callback, no "I'll email you a quote." The price is right there.
+### 16. Build the five packages (screen)
+*[From the Enhancements template, add five work packages, each marked **Optional**:
+ Infrastructure Refresh: "Panel Replacement — 200A Main Breaker, 42 Space" + 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
+ Life Safety Shield: "Install Whole-Home Surge Protector (Panel Mounted)" + AFCI/GFCI breakers + "Replace Smoke/CO Detector — Hardwired, 10 Year Battery" ·
+ Modern Convenience: USB-C outlets + smart switches (+ EV charger once that package is filled) ·
+ Illumination: "Replace Light Fixture — 6 Inch, Recessed Can Trim" + "Replace Lamp — Flood Light" ·
+ Emergency Backup Power: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
+> I add the five packages and mark each one optional. A new panel and forty-five outlets in Infrastructure Refresh. Surge, arc-fault and smoke and CO detectors in the Life Safety Shield. USB-C and smart switches in Modern Convenience. New lighting. And a generator interlock kit for backup power. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
 
-### 17. Hand over the tablet (avatar + screen)
-*[Proposal view by work package]*
-> Now hand the tablet to the homeowner. They don't see wire nuts and breakers. They see outcomes: a safer panel, protected appliances, power when the grid goes down. It stops being a sales pitch and becomes shopping together.
+### 17. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
+*[Proposal on the iPad: five optional packages, each with its price and a select box; total at the bottom]*
+> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five outcomes, each with one price: a safer panel, protected appliances, modern convenience, better lighting, and power when the grid goes down. Each one is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
 
-### 18. Over budget? Toggle, don't discount (screen)
-*[Turn a work package off → the total updates]*
-> If the total's more than they want to spend, don't discount. Turn a package off and the price updates on the spot. Maybe the generator waits until spring. The rest goes ahead at full price. $ That's the beauty of flat rate. You're changing the scope, not your margin.
+### 18. They control the cost (screen)
+*[Homeowner selects four packages and leaves Emergency Backup Power unselected → the total updates]*
+> They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave it off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin. And the package they skipped stays on the proposal, ready for next time.
 
 ### 19. Lock it in: the whole job runs itself (screen montage, left menu)
 *[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit) → **Field Dashboard**]*
@@ -115,12 +120,12 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Work packages being filled:** Kevin is filling in *Environmental Defense*, *Heavy Power & E-Mobility* and *Smart Home & Device Charging* in Residential Enhancements. Record scene 15 after that. The narration may need a word for Environmental Defense once we see what's in it.
-2. **5 packages vs. 12 groups:** the deck names 5 core packages. The template has 12 groups. The script follows the template.
+1. **Five core packages (Kevin, Dec 10):** Part 2 adds only the 5 core work packages, each marked optional. The template's 12 groups are the source of the assemblies. Check in BidPak: (a) can a work package be marked optional, (b) can the homeowner select options on the proposal on the iPad, and does the total update? (c) Should the Residential Enhancements template itself be cut down to these 5 packages, so the tech adds them in one click? Kevin is filling the empty groups (EV charging lives in *Heavy Power & E-Mobility*).
+2. **"The package they skipped stays on the proposal":** scene 18 claims this. Confirm that BidPak keeps unselected options on the project for a later visit.
 3. **Price claims to confirm with Kevin:**
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
    - Confirmed (Kevin): material prices are live at current MSRP. Distributor integration (own account pricing) is only City Electric and Electrical Wholesalers for now, so the script says "a supported distributor" and names neither, so the video doesn't date.
    - Find the business-settings screen for the rates shot in scene 4.
-4. **Click path:** scenes 11, 17, 18 and 19 assume the customer approves options, toggles a package off, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
+4. **Click path:** scenes 11, 17, 18 and 19 assume the customer selects and approves options on the proposal, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
 5. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
 6. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
