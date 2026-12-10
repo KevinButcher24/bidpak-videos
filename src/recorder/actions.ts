@@ -51,6 +51,8 @@ export function locate(page: Page, t: any, log: (l: string) => void): Locator {
   else if (t.css) { log(`WARNING: using raw CSS selector ${t.css} (fragile; prefer role+name)`); loc = page.locator(t.css); }
   else throw new ActionError(`Don't know how to find ${JSON.stringify(t)}`);
   if (t.within) loc = locate(page, t.within, log).locator(loc);
+  // Pages often hold hidden copies (e.g. a phone layout); only count what's on screen.
+  loc = loc.filter({ visible: true });
   return t.nth != null ? loc.nth(t.nth) : loc.first();
 }
 
@@ -131,7 +133,15 @@ export async function runAction(ctx: RunCtx, a: Action) {
       await loc.click();
       await loc.fill("");
       if (ctx.fast) await loc.fill(String(value));
-      else for (const ch of String(value)) { await page.keyboard.type(ch); await sleep(rand(25, 40)); }
+      else {
+        await sleep(150); // let the app re-render after clearing, or the first key can be lost
+        for (const ch of String(value)) { await page.keyboard.type(ch); await sleep(rand(25, 40)); }
+      }
+      // Safety net: if a keystroke was dropped, set the exact text.
+      if ((await loc.inputValue().catch(() => String(value))) !== String(value)) {
+        ctx.log(`  note: typed text didn't match, setting it directly`);
+        await loc.fill(String(value));
+      }
       break;
     }
     case "select": {
