@@ -10,6 +10,7 @@ series: "New In BidPak"
 title: "New In BidPak: Schedule + Work Orders"
 short_title: "Schedule + Work Orders"
 avatar_look_id: c2c4967829c948548fe8e0de421ef08a   # Kevin James in grey cap (photo avatar, Kevin's pick Dec 10)
+face_zoom: 0.85          # zoom the bubble out a little
 voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df         # Kevin James voice (the "Kevin James -- 2" voice is gone from HeyGen)
 voice_speed: 0.9
 heygen_video_id: 5ac40220dc5d35c90edbd0e3bc3d85ae  # grey cap render, 9:16 (first render 16c3e06b… used Kevin James -- 2)

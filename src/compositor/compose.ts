@@ -122,9 +122,35 @@ function captionTrack(dir: string, caps: Caption[], D: number, jobs: RenderJob[]
   return list;
 }
 
-function bubbleChain(input: string, face: { x: number; y: number; size: number }, d: number, maskIn: string, label: string) {
+interface Crop { x: number; y: number; size: number; pad: number; padColor?: string }
+
+/** Square crop around the face; zoom < 1 widens it, filling any area past the frame with the background colour. */
+function faceCrop(face: { x: number; y: number; size: number; face?: number[] }, zoom: number, w: number, h: number): Crop {
+  if (!zoom || zoom >= 1) return { x: face.x, y: face.y, size: face.size, pad: 0 };
+  const size = Math.round(face.size / zoom / 2) * 2;
+  const [cx, cy] = face.face ?? [face.x + face.size / 2, face.y + face.size / 2];
+  const ry = (cy - face.y) / face.size;                      // keep the face at the same height in the bubble
+  const pad = Math.max(0, Math.ceil((size - w) / 2 / 2) * 2);
+  const x = Math.min(Math.max(Math.round(cx - size / 2) + pad, 0), w + 2 * pad - size);
+  const y = Math.min(Math.max(Math.round(cy - ry * size), 0), Math.max(h - size, 0));
+  return { x, y, size: Math.min(size, h), pad };
+}
+
+/** Colour of the avatar's top-left corner (its backdrop), as 0xRRGGBB. */
+function backgroundColour(avatar: string, tmp: string) {
+  ffmpeg(["-ss", "1", "-i", avatar, "-frames:v", "1", "-vf", "crop=16:16:8:8,scale=1:1:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", tmp]);
+  const [r, g, b] = fs.readFileSync(tmp);
+  return "0x" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+}
+
+function cropFilter(c: Crop) {
+  const pad = c.pad ? `pad=iw+${2 * c.pad}:ih:${c.pad}:0:color=${c.padColor ?? BRAND.keyGreen},` : "";
+  return `${pad}crop=${c.size}:${c.size}:${c.x}:${c.y}`;
+}
+
+function bubbleChain(input: string, face: Crop, d: number, maskIn: string, label: string) {
   return `color=c=${BRAND.navy}:s=${d}x${d}:r=${FPS}[bg_${label}];` +
-    `${input}fps=${FPS},crop=${face.size}:${face.size}:${face.x}:${face.y},scale=${d}:${d}:flags=lanczos,chromakey=${BRAND.keyGreen}:0.10:0.06[fk_${label}];` +
+    `${input}fps=${FPS},${cropFilter(face)},scale=${d}:${d}:flags=lanczos,chromakey=${BRAND.keyGreen}:0.10:0.06[fk_${label}];` +
     `[bg_${label}][fk_${label}]overlay=shortest=1,format=yuva420p[fb_${label}];` +
     `${maskIn}format=gray,scale=${d}:${d}[m_${label}];[fb_${label}][m_${label}]alphamerge[${label}]`;
 }
@@ -156,8 +182,11 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const faceFile = path.join(p.work, "face.json");
   if (!fs.existsSync(faceFile) || fs.statSync(faceFile).mtimeMs < fs.statSync(p.avatar).mtimeMs)
     console.log(run(python(), ["src/compositor/detect_face.py", p.avatar, faceFile]).trim());
-  const face = readJson<{ x: number; y: number; size: number; frames_with_face: number }>(faceFile);
-  if (face.frames_with_face < 10) warnings.push(`Face found in only ${face.frames_with_face}/30 frames: check the bubble framing.`);
+  const faceRaw = readJson<{ x: number; y: number; size: number; face?: number[]; frames_with_face: number }>(faceFile);
+  const [avW, avH] = run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p.avatar]).trim().split(",").map(Number);
+  const face = faceCrop(faceRaw, ep.face_zoom ?? 1, avW, avH);
+  if (face.pad) face.padColor = backgroundColour(p.avatar, path.join(p.work, "bg-sample.rgb"));
+  if (faceRaw.frames_with_face < 10) warnings.push(`Face found in only ${faceRaw.frames_with_face}/30 frames: check the bubble framing.`);
 
   // Captions
   const caps = buildCaptions(words, { rewrites: ep.caption_rewrites, highlight: ep.highlight_words });
@@ -231,7 +260,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     const frame = path.join(assets, "thumb_frame.png"), faceImg = path.join(assets, "thumb_face.png");
     const st0 = scr.st ? scr.st.segments[0].start : 0;
     ffmpeg(["-ss", f3(st0 + D / 2), "-i", p.screen, "-frames:v", "1", "-vf", "scale=1280:720", frame]);
-    ffmpeg(["-ss", f3(Math.min(2, D / 2)), "-i", p.avatar, "-frames:v", "1", "-vf", `crop=${face.size}:${face.size}:${face.x}:${face.y},scale=400:400`, faceImg]);
+    ffmpeg(["-ss", f3(Math.min(2, D / 2)), "-i", p.avatar, "-frames:v", "1", "-vf", `${cropFilter(face)},scale=400:400`, faceImg]);
     const thumbPng = path.join(assets, "thumbnail.png");
     await renderPngs([{ html: A.thumbnailHtml(imgData(frame)!, ep.title, imgData(faceImg), ep.series ?? BRAND.showName), width: 1280, height: 720, out: thumbPng }]);
     ffmpeg(["-i", thumbPng, "-q:v", "2", path.join(p.out, "thumbnail.jpg")]);

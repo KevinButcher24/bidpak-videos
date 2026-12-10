@@ -17,6 +17,7 @@ export interface Segment {
 export interface Episode {
   id: string;
   series?: string;          // series name on the title cards (default "How To Bid That?")
+  face_zoom?: number;       // bubble framing: 1 = auto crop, 0.8 = zoom out 20% (shows more shoulders)
   title: string;
   short_title: string;
   avatar_look_id?: string;
