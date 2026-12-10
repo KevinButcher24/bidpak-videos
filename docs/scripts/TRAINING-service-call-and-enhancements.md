@@ -109,13 +109,12 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Wrong link:** the first link in Kevin's message was a Seahawks book page. Was there a second presentation?
-2. **Empty work packages:** in Residential Enhancements, *Environmental Defense*, *Heavy Power & E-Mobility* and *Smart Home & Device Charging* have no assemblies yet. Fill them in or hide them before we film scene 15.
-3. **5 packages vs. 12 groups:** the deck names 5 core packages. The template has 12 groups. The script follows the template.
-4. **Price claims to confirm with Kevin:**
+1. **Empty work packages:** in Residential Enhancements, *Environmental Defense*, *Heavy Power & E-Mobility* and *Smart Home & Device Charging* have no assemblies yet. Fill them in or hide them before we film scene 15.
+2. **5 packages vs. 12 groups:** the deck names 5 core packages. The template has 12 groups. The script follows the template.
+3. **Price claims to confirm with Kevin:**
    - Scene 4 says "change your rate or your markup, and every price follows". Confirm where the labor rate and markup are set.
    - Do material prices update from the distributor feeds (Distributors / CES Bulk Pricing in Admin)? If yes, add the line: "When copper goes up, your prices follow, automatically."
    - Scene 15 says "two-dollar device". Change it to a real low-end price from the book.
-5. **Click path:** scenes 11, 17, 18 and 19 assume the customer approves options, toggles a package off, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
-6. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
-7. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
+4. **Click path:** scenes 11, 17, 18 and 19 assume the customer approves options, toggles a package off, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
+5. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
+6. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
