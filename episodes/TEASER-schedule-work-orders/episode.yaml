@@ -50,7 +50,7 @@ segments:
     actions:
       - click: { role: button, name: "Aaron" }      # Smart Schedule picked Aaron; switch to Kevin
       - click: { role: button, name: "Kevin", exact: false, within: { role: dialog } }   # Kevin's button also shows his initials
-      - fill: { role: textbox, name: "What the crew is there to do — shows on the job card and the work order", value: "Diagnose tripping kitchen circuit" }
+      - fill: { role: textbox, name: "What the crew is there to do — shows on the job card and the work order", value: "Diagnose tripping kitchen circuit", instant: true }
       - click: { role: checkbox, name: "Tell the Customer (Sarah Mitchell) — email with a confirm link" }   # untick: no customer email
       - click: { role: button, name: "Schedule & Notify" }
   - id: s5

@@ -126,13 +126,13 @@ export async function runAction(ctx: RunCtx, a: Action) {
       break;
     }
     case "fill": {
-      const { value, ...target } = arg;
+      const { value, instant, ...target } = arg; // instant: true pastes the text in one go instead of typing it
       if (value == null) throw new ActionError(`fill needs a value (${JSON.stringify(arg)})`);
       const loc = await find(ctx, target);
       await moveTo(ctx, loc);
       await loc.click();
       await loc.fill("");
-      if (ctx.fast) await loc.fill(String(value));
+      if (ctx.fast || instant) await loc.fill(String(value));
       else {
         await sleep(150); // let the app re-render after clearing, or the first key can be lost
         for (const ch of String(value)) { await page.keyboard.type(ch); await sleep(rand(25, 40)); }
