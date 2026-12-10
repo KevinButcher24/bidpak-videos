@@ -17,6 +17,8 @@
 
 Screen notes in *[brackets]* are what the recording shows. They still need checking in BidPak before we record.
 
+**Where to record:** web.bidpak.com, in Kevin's account (`BIDPAK_URL=https://web.bidpak.com`). Schedule (Company Calendar) and Work Orders are only on web.bidpak.com until they're released to app.bidpak.com (Kevin, Dec 10). That affects scenes 11 and 19.
+
 ---
 
 ## PART 1 — The Service Call With Optional Upgrades
