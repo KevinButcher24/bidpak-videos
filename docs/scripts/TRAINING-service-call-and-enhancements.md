@@ -90,21 +90,21 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > Report everything you saw, but keep the proposal clean. Instead of a long list, we group it into five core work packages. **Infrastructure Refresh**: the panel and the devices. **Life Safety Shield**: surge, arc-fault and smoke protection. **Modern Convenience**: EV charging, USB-C and smart controls. **Illumination**: lighting inside and out. And **Emergency Backup Power**, for when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
 
 ### 16. Build the five packages (screen)
-*[From the Enhancements template, add five work packages, each marked **Optional**:
+*[From the Enhancements template, select only the five core packages and mark each **Optional**. Unselected packages don't appear on the proposal:
  Infrastructure Refresh: "Panel Replacement — 200A Main Breaker, 42 Space" + 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
  Life Safety Shield: "Install Whole-Home Surge Protector (Panel Mounted)" + AFCI/GFCI breakers + "Replace Smoke/CO Detector — Hardwired, 10 Year Battery" ·
  Modern Convenience: USB-C outlets + smart switches (+ EV charger once that package is filled) ·
  Illumination: "Replace Light Fixture — 6 Inch, Recessed Can Trim" + "Replace Lamp — Flood Light" ·
  Emergency Backup Power: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
-> I add the five packages and mark each one optional. A new panel and forty-five outlets in Infrastructure Refresh. Surge, arc-fault and smoke and CO detectors in the Life Safety Shield. USB-C and smart switches in Modern Convenience. New lighting. And a generator interlock kit for backup power. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
+> From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. A new panel and forty-five outlets in Infrastructure Refresh. Surge, arc-fault and smoke and CO detectors in the Life Safety Shield. USB-C and smart switches in Modern Convenience. New lighting. And a generator interlock kit for backup power. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
 
 ### 17. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
 *[Proposal on the iPad: five optional packages, each with its price and a select box; total at the bottom]*
-> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five outcomes, each with one price: a safer panel, protected appliances, modern convenience, better lighting, and power when the grid goes down. Each one is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
+> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five outcomes, each with one price: a safer panel, protected appliances, modern convenience, better lighting, and power when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
 
 ### 18. They control the cost (screen)
 *[Homeowner selects four packages and leaves Emergency Backup Power unselected → the total updates]*
-> They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave it off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin. And the package they skipped stays on the proposal, ready for next time.
+> They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave it off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin.
 
 ### 19. Lock it in: the whole job runs itself (screen montage, left menu)
 *[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit) → **Field Dashboard**]*
@@ -120,8 +120,8 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Five core packages (Kevin, Dec 10):** Part 2 adds only the 5 core work packages, each marked optional. The template's 12 groups are the source of the assemblies. Check in BidPak: (a) can a work package be marked optional, (b) can the homeowner select options on the proposal on the iPad, and does the total update? (c) Should the Residential Enhancements template itself be cut down to these 5 packages, so the tech adds them in one click? Kevin is filling the empty groups (EV charging lives in *Heavy Power & E-Mobility*).
-2. **"The package they skipped stays on the proposal":** scene 18 claims this. Confirm that BidPak keeps unselected options on the project for a later visit.
+1. **Five core packages, confirmed (Kevin, Dec 10):** optional pricing is a key BidPak feature: packages are marked optional and the homeowner selects them on the proposal. The template stays as it is. The tech selects just the 5 packages, and unselected ones don't show on the proposal. Still open: the template's packages are named differently (Panel & Service Equipment, Wiring & Devices…). Which template packages become the 5 on screen, or will Kevin add packages with the 5 core names?
+2. **Skipped options later:** the line saying a skipped package stays on the proposal for next time was removed (not confirmed).
 3. **Price claims to confirm with Kevin:**
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
    - Confirmed (Kevin): material prices are live at current MSRP. Distributor integration (own account pricing) is only City Electric and Electrical Wholesalers for now, so the script says "a supported distributor" and names neither, so the video doesn't date.
