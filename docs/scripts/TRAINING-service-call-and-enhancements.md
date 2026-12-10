@@ -1,14 +1,17 @@
-# Training Script (DRAFT v3): The Two-Visit Service Call — Your Flat-Rate Price Book Is Already Built
+# Training Scripts (DRAFT v4): The Two-Visit Service Call — Two Videos
+
+Video 1: **The Service Call With Optional Upgrades**
+Video 2: **The Enhancement Project: Schedule the Next Visit**
 
 **Source:** Kevin's "BidPak Service Call Masterclass" deck (Google Doc) and the two BidPak templates:
 - **Residential Service Request** (type: Service): Phase 1, today's visit
 - **Residential Enhancements** (type: Residential): Phase 2, the scheduled return visit
 
-**Goal (Kevin, Dec 10):** use this video to sell BidPak as a **flat-rate price book that's built in**, and as the **one place to run the whole business**. It's positioned against the big field-service apps. **No competitor is named in the script.** We say "most field service apps" or "other software" and keep the claims general and fair.
+**Goal (Kevin, Dec 10):** use these videos to sell BidPak as a **flat-rate price book that's built in**, and as the **one place to run the whole business**. It's positioned against the big field-service apps. **No competitor is named in the script.** We say "most field service apps" or "other software" and keep the claims general and fair.
 
-**Format:** training video, avatar + screen recording. Two parts, about 4.5 min each. They can ship as two videos or as one (about 9 min).
-- Part 1: The Service Call With Optional Upgrades, priced from the built-in flat-rate book
-- Part 2: The Enhancement Project, and running the whole job from one app
+**Format:** two separate training videos (Kevin, Dec 10), avatar + screen recording, about 5 min each. Each has its own title card, opening and wrap-up, so it works on its own.
+- Video 1: The Service Call With Optional Upgrades, priced from the built-in flat-rate book (scenes 1–12)
+- Video 2: The Enhancement Project: Schedule the Next Visit, and running the whole job from one app (scenes 1–11)
 
 **Marks used below:**
 - ★ marks a series sales point: how fast the take-off is built · how easy BidPak is · once it's built, everything else is done for you.
@@ -17,14 +20,15 @@
 
 Screen notes in *[brackets]* are what the recording shows. They still need checking in BidPak before we record.
 
-**Where to record:** web.bidpak.com, in Kevin's account (`BIDPAK_URL=https://web.bidpak.com`). Schedule (Company Calendar) and Work Orders are only on web.bidpak.com until they're released to app.bidpak.com (Kevin, Dec 10). That affects scenes 11 and 19.
+**Where to record:** web.bidpak.com, in Kevin's account (`BIDPAK_URL=https://web.bidpak.com`). Schedule (Company Calendar) and Work Orders are only on web.bidpak.com until they're released to app.bidpak.com (Kevin, Dec 10). That affects Video 1 scene 11 and Video 2 scene 9.
 
 ---
 
-## PART 1 — The Service Call With Optional Upgrades
+## VIDEO 1 — The Service Call With Optional Upgrades
+*[Title card: "The Service Call With Optional Upgrades"]*
 
 ### 1. Hook (avatar, title card)
-> The average homeowner calls an electrician once every three to four years. So when you're in that house, that's your one shot. Today I'll show you how to fix the problem, offer the right upgrades at a flat price, and leave with the next job on the calendar. And you'll do it with a price book you didn't have to build, because it comes with BidPak.
+> The average homeowner calls an electrician once every three to four years. So when you're in that house, that's your one shot. Today I'll show you how to fix the problem and offer the right upgrades at a flat price, with a price book you didn't have to build, because it comes with BidPak. And in the next video, we'll turn everything else you noticed into the next job on the calendar.
 
 ### 2. The one-shot economy (avatar + graphic)
 *[Graphic: electrician every 3–4 years vs. plumber; "27% vs 52%"]*
@@ -72,26 +76,33 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 *[Customer approves options → work order → invoice → payment]*
 > The customer picks what they want and you do the work. ★ The invoice is already built from the same ticket, so there's nothing to retype. ⚙ Collect payment right there. Phase one is done, and you're still on schedule.
 
+### 12. Wrap-up (avatar, end card: "Next: The Enhancement Project")
+> So that's phase one. The problem's fixed right, protection and modernization were offered at a flat price, and you got paid before you left, still on schedule. To get started, open the Residential Service Request template in BidPak. Your price book is already there. Then practice O-R-S with your techs. In the next video, we'll take everything else you noticed in that house and turn it into an Enhancement Project, scheduled for the next visit.
+
 ---
 
-## PART 2 — The Enhancement Project, and Running the Whole Job From One App
+## VIDEO 2 — The Enhancement Project: Schedule the Next Visit
+*[Title card: "The Enhancement Project: Schedule the Next Visit"]*
 
-### 12. The pivot (avatar)
+### 1. Intro and recap (avatar + two-phase graphic)
+> This is part two of the two-visit service call. In part one, we fixed the problem on the first visit, offered upgrades at a flat price, and got paid. Now we'll take everything else you noticed in that house and turn it into an Enhancement Project, booked for the next visit. $ And it's all priced from BidPak's built-in flat-rate price book, with your labor rates and live material prices already in it. Nothing to look up, nothing to build.
+
+### 2. The pivot (avatar)
 > While you were working, you saw more. Builder-grade outlets throughout, and a panel that's past its prime. Here's the line that turns that into phase two:
 > "I've got the immediate problem fixed. But the rest of your outlets are the original builder-grade devices, and that's why this one failed. I don't have time to replace all forty-five today, so I built you a project proposal. Let's look at the numbers and get you on the schedule for next Thursday."
 
-### 13. Match the project to the house (avatar + graphic)
+### 3. Match the project to the house (avatar + graphic)
 > What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years: safety, like panels and flickering lights. In an older home, it's your duty to warn the homeowner about those risks, so they can make an informed choice.
 
-### 14. Open the second project (screen)
+### 4. Open the second project (screen)
 *[New Project → Residential → same customer → template **Residential Enhancements**]*
 > Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements template. ⚙ A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak keeps today's ticket clean and gives the big job its own project, with its own schedule, its own material list and its own invoices.
 
-### 15. The audit: report everything, as five options (avatar + five-icon graphic)
+### 5. The audit: report everything, as five options (avatar + five-icon graphic)
 *[Graphic: five icons with the template's package names: Panel & Service Equipment · Wiring & Devices · Surge & Arc Protection · Smart Home & Device Charging · Portable & Manual Backup]*
 > Report everything you saw, but keep the proposal clean. The Enhancements template has a work package for every system in the house, and for this home I pick five. **Panel and Service Equipment**, to replace that aging panel. **Wiring and Devices**, to replace those worn-out outlets. **Surge and Arc Protection**, to protect the home and everything plugged into it. **Smart Home and Device Charging**, for USB-C and smart controls. And **Portable and Manual Backup**, for power when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
 
-### 16. Build the five packages (screen)
+### 6. Build the five packages (screen)
 *[From the Residential Enhancements template, select only these five packages and mark each **Optional**. Unselected packages don't appear on the proposal:
  Panel & Service Equipment: "Panel Replacement — 200A Main Breaker, 42 Space" ·
  Wiring & Devices: 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
@@ -100,24 +111,24 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
  Portable & Manual Backup: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
 > From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and Service Equipment. Forty-five outlets in Wiring and Devices. A whole-home surge protector in Surge and Arc Protection. USB-C and smart switches in Smart Home and Device Charging. And a generator interlock kit in Portable and Manual Backup. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
 
-### 17. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
+### 7. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
 *[Proposal on the iPad: the five optional packages, each with its price and a select box; total at the bottom]*
 > Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five packages, each with one price: a new panel, new wiring and devices, surge and arc protection, smart home and device charging, and backup power for when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
 
-### 18. They control the cost (screen)
+### 8. They control the cost (screen)
 *[Homeowner selects four packages and leaves Portable & Manual Backup unselected → the total updates]*
 > They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin.
 
-### 19. Lock it in: the whole job runs itself (screen montage, left menu)
+### 9. Lock it in: the whole job runs itself (screen montage, left menu)
 *[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit) → **Field Dashboard**]*
 > Once they're happy, they approve it, and you book the return visit for next Thursday. ★ From here, everything's done for you, because it all comes from the project you just priced.
 > ⚙ The visit lands on the company calendar. The work order goes to the crew. The material list turns into a purchase order. Your techs clock their time against the job. And the deposit invoice goes out, then the final invoice. Collect the deposit before you leave the kitchen.
 
-### 20. One app, not five (avatar + graphic: price book → proposal → schedule → work order → PO → time card → invoice)
+### 10. One app, not five (avatar + graphic: price book → proposal → schedule → work order → PO → time card → invoice)
 > ⚙ Think about how most shops run today. One app for scheduling. A price book add-on, or a spreadsheet. Something else for estimating bigger jobs. Then purchasing, time cards and invoicing somewhere else again. BidPak is all of it, in one place, built for electricians, with the price book already filled in. From a dead outlet to a new panel, it's one app, one customer record and one set of prices.
 
-### 21. Wrap-up (avatar, end card)
-> So that's the two-visit service call. Fix it right today at a flat price, offer protection and modernization, and leave with the next project signed and scheduled. To get started, open the Service Request and Enhancements templates in BidPak. Your price book is already there. Then practice O-R-S with your techs. See you on the next one.
+### 11. Wrap-up (avatar, end card)
+> So that's the Enhancement Project. Turn what you saw into a few optional packages, let the homeowner choose, and leave with the job approved, on the calendar, and the deposit collected. All from one app, with your price book already built. To get started, open the Residential Enhancements template in BidPak, and practice the pivot line with your techs. See you on the next one.
 
 ---
 
@@ -127,7 +138,7 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 3. **Price claims to confirm with Kevin:**
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
    - Confirmed (Kevin): material prices are live at current MSRP. Distributor integration (own account pricing) is only City Electric and Electrical Wholesalers for now, so the script says "a supported distributor" and names neither, so the video doesn't date.
-   - Find the business-settings screen for the rates shot in scene 4.
-4. **Click path:** scenes 11, 17, 18 and 19 assume the customer selects and approves options on the proposal, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
+   - Find the business-settings screen for the rates shot in Video 1 scene 4.
+4. **Click path:** Video 1 scene 11 and Video 2 scenes 7, 8 and 9 assume the customer selects and approves options on the proposal, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
 5. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
 6. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
