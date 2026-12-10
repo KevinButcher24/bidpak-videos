@@ -60,7 +60,7 @@ segments:
       - goto: /work-orders
       - fill: { placeholder: "Search WO #, project, person", value: "Kitchen Circuit Tripping" }
       - click: { text: "WO26Dec", exact: false, timeout: 15 }
-      - highlight: { text: "Snap Receipt", ms: 1500 }
+      - highlight: { role: button, name: "Snap Receipt", ms: 1500 }
       - highlight: { text: "Job Done", exact: false, ms: 1200 }
   - id: s6
     narration: >
