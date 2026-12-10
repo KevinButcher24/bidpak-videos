@@ -2,13 +2,13 @@
 //   npm run record -- <episode-id>
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
 import { authFile, VIEW, baseUrl } from "./config.js";
 import { ensureSession } from "./session.js";
 import { OVERLAY_SCRIPT } from "./overlay.js";
 import { runAction, ActionError, parseAction, describe } from "./actions.js";
 import { loadEpisode, readJson, writeJson, Rect, ROOT } from "../lib/episode.js";
 import { ffmpeg, duration } from "../lib/proc.js";
+import { launchBrowser } from "../lib/browser.js";
 
 const LEAD_IN = 0.5;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -25,7 +25,7 @@ export async function record(id: string) {
 
   const logLines: string[] = [];
   const log = (l: string) => { logLines.push(l); console.log("  " + l); };
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   let failed: string | null = null;
   const wall: { id: string; start: number; zooms: { at: number; rect: Rect }[] }[] = [];
   let tCloseCall = 0, clockStart = 0;
@@ -112,7 +112,7 @@ export async function record(id: string) {
 }
 
 async function cleanup(actions: any[], base: string) {
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   try {
     const ctx = await browser.newContext({ viewport: VIEW, storageState: authFile() });
     const page = await ctx.newPage();

@@ -4,6 +4,7 @@ import path from "node:path";
 import { chromium, Browser, Page } from "playwright";
 import { authFile, VIEW, env, baseUrl } from "./config.js";
 import { ROOT } from "../lib/episode.js";
+import { launchBrowser } from "../lib/browser.js";
 
 async function onLoginScreen(page: Page) {
   return (await page.locator('input[type="password"]').count()) > 0;
@@ -88,7 +89,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv.includes("--google")) {
     try { await manualLogin(); } catch (e: any) { console.error(e.message); process.exitCode = 1; }
   } else {
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   try { await login(browser); } catch (e: any) { console.error(e.message); process.exitCode = 1; } finally { await browser.close(); }
   }
 }

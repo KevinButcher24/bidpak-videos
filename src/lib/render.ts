@@ -1,13 +1,13 @@
 // Renders HTML snippets to PNG (transparent where the page is transparent) with Chromium.
-import { chromium } from "playwright";
 import fs from "node:fs";
 import { BRAND } from "./brand.js";
+import { launchBrowser } from "./browser.js";
 
 export interface RenderJob { html: string; width: number; height: number; out: string }
 
 export async function renderPngs(jobs: RenderJob[]) {
   if (!jobs.length) return;
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   try {
     for (const j of jobs) {
