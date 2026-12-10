@@ -86,25 +86,25 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements template. ⚙ A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak keeps today's ticket clean and gives the big job its own project, with its own schedule, its own material list and its own invoices.
 
 ### 15. The audit: report everything, as five options (avatar + five-icon graphic)
-*[Graphic: five icons — Infrastructure Refresh · Life Safety Shield · Modern Convenience · Illumination · Emergency Backup Power]*
-> Report everything you saw, but keep the proposal clean. Instead of a long list, we group it into five core work packages. **Infrastructure Refresh**: the panel and the devices. **Life Safety Shield**: surge, arc-fault and smoke protection. **Modern Convenience**: EV charging, USB-C and smart controls. **Illumination**: lighting inside and out. And **Emergency Backup Power**, for when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
+*[Graphic: five icons with the template's package names: Wiring & Devices · Surge & Arc Protection · Smart Home & Device Charging · Interior Lighting · Portable & Manual Backup]*
+> Report everything you saw, but keep the proposal clean. The Enhancements template has a work package for every system in the house, and for this home I pick five. **Wiring and Devices**, to replace those worn-out outlets. **Surge and Arc Protection**, to protect the home and everything plugged into it. **Smart Home and Device Charging**, for USB-C and smart controls. **Interior Lighting**, for better light inside. And **Portable and Manual Backup**, for power when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
 
 ### 16. Build the five packages (screen)
-*[From the Enhancements template, select only the five core packages and mark each **Optional**. Unselected packages don't appear on the proposal:
- Infrastructure Refresh: "Panel Replacement — 200A Main Breaker, 42 Space" + 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
- Life Safety Shield: "Install Whole-Home Surge Protector (Panel Mounted)" + AFCI/GFCI breakers + "Replace Smoke/CO Detector — Hardwired, 10 Year Battery" ·
- Modern Convenience: USB-C outlets + smart switches (+ EV charger once that package is filled) ·
- Illumination: "Replace Light Fixture — 6 Inch, Recessed Can Trim" + "Replace Lamp — Flood Light" ·
- Emergency Backup Power: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
-> From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. A new panel and forty-five outlets in Infrastructure Refresh. Surge, arc-fault and smoke and CO detectors in the Life Safety Shield. USB-C and smart switches in Modern Convenience. New lighting. And a generator interlock kit for backup power. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
+*[From the Residential Enhancements template, select only these five packages and mark each **Optional**. Unselected packages don't appear on the proposal:
+ Wiring & Devices: 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
+ Surge & Arc Protection: "Install Whole-Home Surge Protector (Panel Mounted)" ·
+ Smart Home & Device Charging: USB-C outlets + smart switches (Kevin is filling this package) ·
+ Interior Lighting: "Replace Light Fixture — 6 Inch, Recessed Can Trim" ·
+ Portable & Manual Backup: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
+> From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. Forty-five outlets in Wiring and Devices. A whole-home surge protector in Surge and Arc Protection. USB-C and smart switches in Smart Home and Device Charging. New recessed lighting in Interior Lighting. And a generator interlock kit in Portable and Manual Backup. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
 
 ### 17. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
-*[Proposal on the iPad: five optional packages, each with its price and a select box; total at the bottom]*
-> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five outcomes, each with one price: a safer panel, protected appliances, modern convenience, better lighting, and power when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
+*[Proposal on the iPad: the five optional packages, each with its price and a select box; total at the bottom]*
+> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five packages, each with one price: new wiring and devices, surge and arc protection, smart home and device charging, interior lighting, and backup power for when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
 
 ### 18. They control the cost (screen)
-*[Homeowner selects four packages and leaves Emergency Backup Power unselected → the total updates]*
-> They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave it off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin.
+*[Homeowner selects four packages and leaves Portable & Manual Backup unselected → the total updates]*
+> They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin.
 
 ### 19. Lock it in: the whole job runs itself (screen montage, left menu)
 *[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit) → **Field Dashboard**]*
@@ -120,7 +120,7 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Five core packages, confirmed (Kevin, Dec 10):** optional pricing is a key BidPak feature: packages are marked optional and the homeowner selects them on the proposal. The template stays as it is. The tech selects just the 5 packages, and unselected ones don't show on the proposal. Still open: the template's packages are named differently (Panel & Service Equipment, Wiring & Devices…). Which template packages become the 5 on screen, or will Kevin add packages with the 5 core names?
+1. **Five core packages, confirmed (Kevin, Dec 10):** optional pricing is a key BidPak feature: packages are marked optional and the homeowner selects them on the proposal. The template stays as it is. The tech selects just the 5 packages, and unselected ones don't show on the proposal. Names: the script uses the template's own package names (Kevin: they're accurate). The five picked for this home are Wiring & Devices, Surge & Arc Protection, Smart Home & Device Charging, Interior Lighting and Portable & Manual Backup. Panel & Service Equipment is left out, so the panel in the scene 12 pivot line is only an observation. Kevin, swap a package in if you'd rather show the panel.
 2. **Skipped options later:** the line saying a skipped package stays on the proposal for next time was removed (not confirmed).
 3. **Price claims to confirm with Kevin:**
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
