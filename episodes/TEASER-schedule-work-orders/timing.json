@@ -2,31 +2,31 @@
   {
     "segment": "s1",
     "start": 0,
-    "end": 3
+    "end": 3.32
   },
   {
     "segment": "s2",
-    "start": 3,
-    "end": 10.24
+    "start": 3.32,
+    "end": 8.94
   },
   {
     "segment": "s3",
-    "start": 10.24,
-    "end": 14.86
+    "start": 8.94,
+    "end": 13.06
   },
   {
     "segment": "s4",
-    "start": 14.86,
-    "end": 18.72
+    "start": 13.06,
+    "end": 16.4
   },
   {
     "segment": "s5",
-    "start": 18.72,
-    "end": 26.68
+    "start": 16.4,
+    "end": 23.38
   },
   {
     "segment": "s6",
-    "start": 26.68,
-    "end": 33.36
+    "start": 23.38,
+    "end": 29.42
   }
 ]
