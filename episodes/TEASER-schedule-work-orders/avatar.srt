@@ -1,99 +1,67 @@
 1
-00:00:00,380 --> 00:00:01,420
-Your proposal just got
+00:00:00,280 --> 00:00:01,940
+Your proposal just got signed.
 
 2
-00:00:01,470 --> 00:00:02,160
-signed.
-
-3
-00:00:02,470 --> 00:00:03,320
+00:00:02,090 --> 00:00:02,800
 Now what?
 
+3
+00:00:03,080 --> 00:00:05,170
+BidPak's Smart Schedule finds your next
+
 4
-00:00:03,700 --> 00:00:05,120
-BidPak's Smart Schedule
+00:00:05,360 --> 00:00:07,490
+available date, using the hours from the
 
 5
-00:00:05,170 --> 00:00:05,830
-finds your next
-
-6
-00:00:06,020 --> 00:00:07,350
-available date, using
-
-7
-00:00:07,540 --> 00:00:08,440
-the hours from the
-
-8
-00:00:08,490 --> 00:00:09,790
+00:00:07,590 --> 00:00:08,600
 approved proposal.
 
-9
-00:00:10,150 --> 00:00:11,090
+6
+00:00:08,870 --> 00:00:09,620
 Bigger job?
 
-10
-00:00:11,470 --> 00:00:12,610
-Set up stages like
+7
+00:00:09,860 --> 00:00:12,180
+Set up stages like rough-in, trim and
 
-11
-00:00:12,710 --> 00:00:13,990
-rough-in, trim and
-
-12
-00:00:14,080 --> 00:00:14,480
+8
+00:00:12,230 --> 00:00:12,700
 final.
 
+9
+00:00:12,880 --> 00:00:14,960
+Assign a crew, and the work order is
+
+10
+00:00:15,010 --> 00:00:16,150
+created automatically.
+
+11
+00:00:16,430 --> 00:00:17,850
+Your crew gets it on their phone.
+
+12
+00:00:18,000 --> 00:00:19,890
+They clock in, clock out and add
+
 13
-00:00:14,640 --> 00:00:16,110
-Assign a crew, and the
+00:00:19,990 --> 00:00:22,070
+receipts, for real-time pricing on every
 
 14
-00:00:16,150 --> 00:00:17,050
-work order is created
+00:00:22,120 --> 00:00:22,680
+job.
 
 15
-00:00:17,200 --> 00:00:18,260
-automatically.
+00:00:23,000 --> 00:00:25,280
+Schedule and Work Orders, included for
 
 16
-00:00:18,670 --> 00:00:19,610
-Your crew gets it on
-
-17
-00:00:19,660 --> 00:00:20,370
-their phone.
-
-18
-00:00:20,700 --> 00:00:22,510
-They clock in, clock out
-
-19
-00:00:22,740 --> 00:00:24,070
-and add receipts, for
-
-20
-00:00:24,120 --> 00:00:25,210
-real-time pricing on
-
-21
-00:00:25,300 --> 00:00:26,220
-every job.
-
-22
-00:00:26,510 --> 00:00:27,460
-Schedule and Work
-
-23
-00:00:27,560 --> 00:00:28,930
-Orders, included for
-
-24
-00:00:28,980 --> 00:00:30,470
+00:00:25,330 --> 00:00:26,940
 every BidPak customer.
 
-25
-00:00:30,730 --> 00:00:33,000
+17
+00:00:27,180 --> 00:00:29,170
 Try it at bidpak.com.
