@@ -11,6 +11,22 @@ All series use the same pipeline (HeyGen twin in the bubble, live BidPak screen,
 | BidPak Demo | the whole flow in one pass: project → take-off → proposal → schedule → PO/work order → invoice | prospects (website, sales follow-up) | 2–3 min |
 | BidPak How-To (feature tutorials) | one feature, step by step | new and current customers (help center, onboarding) | 1–3 min each |
 
+## How To Bid That? script rules: the sales points (Kevin, Dec 10, 2026)
+Every How To Bid That? script works these three points in, wherever they fit naturally. They are part of BidPak's sales strategy:
+1. **Speed:** how quickly the take-off got built, with a real time where we have one (e.g. "that whole take-off took me about X minutes").
+2. **Ease:** how efficient BidPak is to use (a few clicks, labor already built in, changes take seconds).
+3. **Done for you:** once the design or take-off is in, everything else is done for you: pricing, labor, the proposal, and after that the schedule, work order and purchase orders.
+
+How to place them:
+- One short line each, dropped in where the screen already shows it. No separate sales section.
+- Speed fits right after the take-off is built. Ease fits during the edits. Done-for-you fits at the wrap-up, before the call to action.
+- Keep the money spots as the main story; these lines support it. Mention a time only if it's true for the take we record.
+
+Example lines (EP01-style):
+- "That's the whole service take-off, built in about two minutes."
+- "Changes like these take a few seconds, and the price updates as I go."
+- "And once the take-off's done, BidPak does the rest: the labor, the pricing and the proposal are already built."
+
 ## How-To episodes, first list
 | Episode | What's mapped already | Still to map |
 |---|---|---|
