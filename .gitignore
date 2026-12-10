@@ -11,3 +11,4 @@ episodes/*/work/
 *.log
 episodes/*/greycap/
 episodes/*/ep01look/
+__pycache__/
