@@ -1,4 +1,4 @@
-# Training Scripts (DRAFT v4): The Two-Visit Service Call — Two Videos
+# Training Scripts (APPROVED by Kevin, Dec 10): The Two-Visit Service Call — Two Videos
 
 Video 1: **The Service Call With Optional Upgrades**
 Video 2: **The Enhancement Project: Schedule the Next Visit**
@@ -99,21 +99,21 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements template. ⚙ A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak keeps today's ticket clean and gives the big job its own project, with its own schedule, its own material list and its own invoices.
 
 ### 5. The audit: report everything, as five options (avatar + five-icon graphic)
-*[Graphic: five icons with the template's package names: Panel & Service Equipment · Wiring & Devices · Surge & Arc Protection · Smart Home & Device Charging · Portable & Manual Backup]*
-> Report everything you saw, but keep the proposal clean. The Enhancements template has a work package for every system in the house, and for this home I pick five. **Panel and Service Equipment**, to replace that aging panel. **Wiring and Devices**, to replace those worn-out outlets. **Surge and Arc Protection**, to protect the home and everything plugged into it. **Smart Home and Device Charging**, for USB-C and smart controls. And **Portable and Manual Backup**, for power when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
+*[Graphic: five icons with the template's package names: Panel & Service Equipment · Wiring & Devices · Surge & Arc Protection · Life Safety Detection · Portable & Manual Backup]*
+> Report everything you saw, but keep the proposal clean. The Enhancements template has a work package for every system in the house, and for this home I pick five. **Panel and Service Equipment**, to replace that aging panel. **Wiring and Devices**, to replace those worn-out outlets. **Surge and Arc Protection**, to protect the home and everything plugged into it. **Life Safety Detection**, for smoke and carbon monoxide alarms that warn the family early. And **Portable and Manual Backup**, for power when the grid goes down. And every one of them is an option. Don't decide what the customer can afford. Let them decide.
 
 ### 6. Build the five packages (screen)
 *[From the Residential Enhancements template, select only these five packages and mark each **Optional**. Unselected packages don't appear on the proposal:
  Panel & Service Equipment: "Panel Replacement — 200A Main Breaker, 42 Space" ·
  Wiring & Devices: 45 × "Replace Outlet — 15A, 120V, TR, Duplex" ·
  Surge & Arc Protection: "Install Whole-Home Surge Protector (Panel Mounted)" ·
- Smart Home & Device Charging: USB-C outlets + smart switches (Kevin is filling this package) ·
+ Life Safety Detection: "Replace Smoke/CO Detector — Hardwired, 10 Year Battery" ·
  Portable & Manual Backup: "Generator Interlock Kit — Eaton, BR, 150-200A"]*
-> From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and Service Equipment. Forty-five outlets in Wiring and Devices. A whole-home surge protector in Surge and Arc Protection. USB-C and smart switches in Smart Home and Device Charging. And a generator interlock kit in Portable and Manual Backup. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
+> From the template, I select just the five packages I need and mark each one optional. Everything I don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and Service Equipment. Forty-five outlets in Wiring and Devices. A whole-home surge protector in Surge and Arc Protection. Hardwired smoke and CO detectors in Life Safety Detection. And a generator interlock kit in Portable and Manual Backup. ★ The whole take-off was built in a couple of minutes at the kitchen table. $ Every package has its own flat price. No callback, no "I'll email you a quote."
 
 ### 7. Hand over the tablet: the homeowner builds their own project (screen, iPad over the shoulder)
 *[Proposal on the iPad: the five optional packages, each with its price and a select box; total at the bottom]*
-> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five packages, each with one price: a new panel, new wiring and devices, surge and arc protection, smart home and device charging, and backup power for when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
+> Now hand the iPad to the homeowner. They don't see wire nuts and breakers. They see five packages, each with one price: a new panel, new wiring and devices, surge and arc protection, smoke and CO detection, and backup power for when the grid goes down. $ This is one of the best parts of BidPak: optional pricing. Every package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch and becomes shopping together.
 
 ### 8. They control the cost (screen)
 *[Homeowner selects four packages and leaves Portable & Manual Backup unselected → the total updates]*
@@ -133,7 +133,7 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Five core packages, confirmed (Kevin, Dec 10):** optional pricing is a key BidPak feature: packages are marked optional and the homeowner selects them on the proposal. The template stays as it is. The tech selects just the 5 packages, and unselected ones don't show on the proposal. Names: the script uses the template's own package names (Kevin: they're accurate). The five picked for this home (Kevin, Dec 10) are Panel & Service Equipment, Wiring & Devices, Surge & Arc Protection, Smart Home & Device Charging and Portable & Manual Backup.
+1. **Five core packages, confirmed (Kevin, Dec 10):** optional pricing is a key BidPak feature: packages are marked optional and the homeowner selects them on the proposal. The template stays as it is. The tech selects just the 5 packages, and unselected ones don't show on the proposal. Names: the script uses the template's own package names (Kevin: they're accurate). The five picked for this home (Kevin, Dec 10) are Panel & Service Equipment, Wiring & Devices, Surge & Arc Protection, Life Safety Detection and Portable & Manual Backup. All five already have assemblies in the template (Kevin, Dec 10: no packages need filling for this video).
 2. **Skipped options later:** the line saying a skipped package stays on the proposal for next time was removed (not confirmed).
 3. **Price claims to confirm with Kevin:**
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
