@@ -37,7 +37,13 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > $ In BidPak, it's already built. These are assemblies: every repair and install an electrician does, already priced. Each one has the labor time, the material cost and a flat price.
 
 *[Click "Bathroom Outlet — 20A, 120V, TR, NMB, Duplex" → detail shows Material $33.79 · Time 56.10 minutes · Labor $102.85, and the component list]*
-> $ Open one and you can see exactly where the price comes from. The real parts, the real labor time, and your labor rate. No guessing. Change your rate or your markup, and every price follows. ★ You set it up once, and you're done.
+> $ Open one and you can see exactly where the price comes from. The real parts, the real labor time, and your labor rate. No guessing.
+
+*[Business settings → the three labor rates: Service · Residential · Commercial]*
+> $ You set your labor rates once in your business settings: one for service, one for residential, one for commercial. Service calls price at your service rate and project work at your project rate, automatically. Change a rate, and every price follows. ★ You set it up once, and you're done.
+
+*[Back on the assembly: material line]*
+> $ And the material prices are live. BidPak keeps them at current list price, so when copper goes up, your prices follow, automatically. No more price book that's six months out of date. If you buy from a supported distributor, you can connect your account and price with your own costs.
 
 ### 5. Correction, Protection, Modernization (avatar + three-block graphic)
 > Now let's use it. Forget "good, better, best." Good sounds like a cheap repair. We build every visit from three blocks. The **Correction**: a first-class fix for what's broken, and that's always the base. **Protection**: keeping the home safe and up to code, like a whole-home surge protector. And **Modernization**: bringing the home up to date, like USB-C outlets or a smart switch.
@@ -80,8 +86,8 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements template. ⚙ A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak keeps today's ticket clean and gives the big job its own project, with its own schedule, its own material list and its own invoices.
 
 ### 15. The audit: report everything (screen, scroll the packages)
-*[Scroll: Panel & Service Equipment, Grounding & Bonding, Wiring & Devices, Surge & Arc Protection, Life Safety Detection, Interior Lighting, Exterior & Security Lighting, Portable & Manual Backup, Standby & Battery Systems]*
-> The Enhancements template gives you a work package for each system in the house: panel and service equipment, grounding, wiring and devices, surge and arc protection, life safety, lighting inside and out, and backup power, from an interlock kit to a standby generator. $ Same price book, same flat prices, from a two-dollar device to a full panel swap. Report everything you saw, and let the customer decide what they can afford.
+*[Scroll all 12 work packages: Panel & Service Equipment, Grounding & Bonding, Wiring & Devices, Surge & Arc Protection, Life Safety Detection, Environmental Defense, Heavy Power & E-Mobility, Smart Home & Device Charging, Interior Lighting, Exterior & Security Lighting, Portable & Manual Backup, Standby & Battery Systems]*
+> The Enhancements template gives you a work package for each system in the house: panel and service equipment, grounding, wiring and devices, surge and arc protection, life safety, EV charging and heavy power, smart home and device charging, lighting inside and out, and backup power, from an interlock kit to a standby generator. $ Same price book, same flat prices, from a single outlet to a full panel swap. Report everything you saw, and let the customer decide what they can afford.
 
 ### 16. Build the packages (screen)
 *[Quantities: 45 × "Replace Outlet — 15A, 120V, TR, Duplex"; "Panel Replacement — 200A Main Breaker, 42 Space"; smoke/CO detectors; "Generator Interlock Kit — Eaton, BR, 150-200A"]*
@@ -109,12 +115,12 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 ---
 
 ## To check before recording
-1. **Empty work packages:** in Residential Enhancements, *Environmental Defense*, *Heavy Power & E-Mobility* and *Smart Home & Device Charging* have no assemblies yet. Fill them in or hide them before we film scene 15.
+1. **Work packages being filled:** Kevin is filling in *Environmental Defense*, *Heavy Power & E-Mobility* and *Smart Home & Device Charging* in Residential Enhancements. Record scene 15 after that. The narration may need a word for Environmental Defense once we see what's in it.
 2. **5 packages vs. 12 groups:** the deck names 5 core packages. The template has 12 groups. The script follows the template.
 3. **Price claims to confirm with Kevin:**
-   - Scene 4 says "change your rate or your markup, and every price follows". Confirm where the labor rate and markup are set.
-   - Do material prices update from the distributor feeds (Distributors / CES Bulk Pricing in Admin)? If yes, add the line: "When copper goes up, your prices follow, automatically."
-   - Scene 15 says "two-dollar device". Change it to a real low-end price from the book.
+   - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
+   - Confirmed (Kevin): material prices are live at current MSRP. Distributor integration (own account pricing) is only City Electric and Electrical Wholesalers for now, so the script says "a supported distributor" and names neither, so the video doesn't date.
+   - Find the business-settings screen for the rates shot in scene 4.
 4. **Click path:** scenes 11, 17, 18 and 19 assume the customer approves options, toggles a package off, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
 5. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
 6. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
