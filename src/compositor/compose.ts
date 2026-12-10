@@ -125,11 +125,12 @@ function captionTrack(dir: string, caps: Caption[], D: number, jobs: RenderJob[]
 interface Crop { x: number; y: number; size: number; pad: number; padColor?: string }
 
 /** Square crop around the face; zoom < 1 widens it, filling any area past the frame with the background colour. */
-function faceCrop(face: { x: number; y: number; size: number; face?: number[] }, zoom: number, w: number, h: number): Crop {
+function faceCrop(face: { x: number; y: number; size: number; face?: number[] }, zoom: number, w: number, h: number, faceY?: number): Crop {
   if (!zoom || zoom >= 1) return { x: face.x, y: face.y, size: face.size, pad: 0 };
   const size = Math.round(face.size / zoom / 2) * 2;
   const [cx, cy] = face.face ?? [face.x + face.size / 2, face.y + face.size / 2];
-  const ry = (cy - face.y) / face.size;                      // keep the face at the same height in the bubble
+  // Face centre height in the bubble (0 top, 1 bottom); default keeps it where the unzoomed crop had it.
+  const ry = faceY ?? (cy - face.y) / face.size;
   const pad = Math.max(0, Math.ceil((size - w) / 2 / 2) * 2);
   const x = Math.min(Math.max(Math.round(cx - size / 2) + pad, 0), w + 2 * pad - size);
   const y = Math.min(Math.max(Math.round(cy - ry * size), 0), Math.max(h - size, 0));
@@ -184,7 +185,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     console.log(run(python(), ["src/compositor/detect_face.py", p.avatar, faceFile]).trim());
   const faceRaw = readJson<{ x: number; y: number; size: number; face?: number[]; frames_with_face: number }>(faceFile);
   const [avW, avH] = run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p.avatar]).trim().split(",").map(Number);
-  const face = faceCrop(faceRaw, ep.face_zoom ?? 1, avW, avH);
+  const face = faceCrop(faceRaw, ep.face_zoom ?? 1, avW, avH, ep.face_y);
   if (face.pad) face.padColor = backgroundColour(p.avatar, path.join(p.work, "bg-sample.rgb"));
   if (faceRaw.frames_with_face < 10) warnings.push(`Face found in only ${faceRaw.frames_with_face}/30 frames: check the bubble framing.`);
 
@@ -232,7 +233,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     sides.forEach((side, i) => side === "left" && console.log(`  bubble bottom-left during ${ep.segments[i].id} (keeps the corner clear)`));
     const xKeys = timing.map((t, i) => ({ t: t.start, v: sides[i] === "left" ? leftX : bx }));
     const xExpr = easedExpr(xKeys, "t", 0.25);
-    const intro = cardIn(png("intro_16x9.png"), INTRO, true, false, 1920, 1080, "intro", 5);
+    const intro = cardIn(png("intro_16x9.png"), INTRO, false, false, 1920, 1080, "intro", 5);
     const outro = cardIn(png("outro_16x9.png"), OUTRO, true, true, 1920, 1080, "outro", 6);
     const filter = [
       scr.filter,
@@ -285,7 +286,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     const cyE = easedExpr(keys.map(k => ({ t: k.t, v: k.cy })), "it", 0.4, 2);
     const zp = `zoompan=z='${PW}/(${cwE})':x='clip(${cxE}-iw/zoom/2,0,iw-iw/zoom)':y='clip(${cyE}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=${V.w}x${V.screenH}:fps=${FPS}`;
     const bx = (V.w - V.bubble) / 2, by = V.h - V.bubbleBottom - V.bubble;
-    const intro = cardIn(png("intro_9x16.png"), INTRO, true, false, 1080, 1920, "intro", 6);
+    const intro = cardIn(png("intro_9x16.png"), INTRO, false, false, 1080, 1920, "intro", 6);
     const outro = cardIn(png("outro_9x16.png"), OUTRO, true, true, 1080, 1920, "outro", 7);
     const filter = [
       scr.filter,

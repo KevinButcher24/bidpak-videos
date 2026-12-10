@@ -18,6 +18,7 @@ export interface Episode {
   id: string;
   series?: string;          // series name on the title cards (default "How To Bid That?")
   face_zoom?: number;       // bubble framing: 1 = auto crop, 0.8 = zoom out 20% (shows more shoulders)
+  face_y?: number;          // with face_zoom < 1: face centre height in the bubble (0 top, 1 bottom), e.g. 0.36 to fit a cap
   title: string;
   short_title: string;
   avatar_look_id?: string;

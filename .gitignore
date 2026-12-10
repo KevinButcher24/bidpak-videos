@@ -6,6 +6,7 @@ discover/
 output/
 episodes/*/avatar.mp4
 episodes/*/screen.mp4
+episodes/*/screen-timing.json
 episodes/*/work/
 *.log
 episodes/*/greycap/
