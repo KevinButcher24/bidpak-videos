@@ -9,11 +9,11 @@ id: TEASER-schedule-work-orders
 series: "New In BidPak"
 title: "New In BidPak: Schedule + Work Orders"
 short_title: "Schedule + Work Orders"
-avatar_look_id: 8aee702324624c1b81972a05290034bf   # Kevin James -- 2, same look as How To Bid That EP01 (Kevin's pick Dec 10: "less flare")
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a   # Kevin James in grey cap, white background (Kevin's pick, confirmed Dec 10)
 face_zoom: 0.85          # zoom the bubble out a little
-voice_id: 16728196a4b54cd98a578cb9b1f83a77         # Kevin James -- 2 voice (as in EP01; no longer in HeyGen for new renders)
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df         # Kevin James voice
 voice_speed: 0.9
-heygen_video_id: 16c3e06b552c9a45deddd2fa65c9b3de  # first render (Dec 9), same script; grey cap render 5ac40220… kept in greycap/
+heygen_video_id: 5ac40220dc5d35c90edbd0e3bc3d85ae  # grey cap render (EP01-look render 16c3e06b kept in ep01look/)
 project_type: Service
 
 # Off camera: Company Calendar, Week view, To Be Scheduled list filtered to the one approved job.
