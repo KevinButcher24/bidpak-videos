@@ -233,7 +233,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     sides.forEach((side, i) => side === "left" && console.log(`  bubble bottom-left during ${ep.segments[i].id} (keeps the corner clear)`));
     const xKeys = timing.map((t, i) => ({ t: t.start, v: sides[i] === "left" ? leftX : bx }));
     const xExpr = easedExpr(xKeys, "t", 0.25);
-    const intro = cardIn(png("intro_16x9.png"), INTRO, true, false, 1920, 1080, "intro", 5);
+    const intro = cardIn(png("intro_16x9.png"), INTRO, false, false, 1920, 1080, "intro", 5);
     const outro = cardIn(png("outro_16x9.png"), OUTRO, true, true, 1920, 1080, "outro", 6);
     const filter = [
       scr.filter,
@@ -286,7 +286,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     const cyE = easedExpr(keys.map(k => ({ t: k.t, v: k.cy })), "it", 0.4, 2);
     const zp = `zoompan=z='${PW}/(${cwE})':x='clip(${cxE}-iw/zoom/2,0,iw-iw/zoom)':y='clip(${cyE}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=${V.w}x${V.screenH}:fps=${FPS}`;
     const bx = (V.w - V.bubble) / 2, by = V.h - V.bubbleBottom - V.bubble;
-    const intro = cardIn(png("intro_9x16.png"), INTRO, true, false, 1080, 1920, "intro", 6);
+    const intro = cardIn(png("intro_9x16.png"), INTRO, false, false, 1080, 1920, "intro", 6);
     const outro = cardIn(png("outro_9x16.png"), OUTRO, true, true, 1080, 1920, "outro", 7);
     const filter = [
       scr.filter,
