@@ -8,15 +8,15 @@ export interface RenderJob { html: string; width: number; height: number; out: s
 export async function renderPngs(jobs: RenderJob[]) {
   if (!jobs.length) return;
   const browser = await launchBrowser();
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
   try {
     for (const j of jobs) {
-      // Full Chrome can't lay out very small windows correctly (the bubble mask came out doubled),
-      // so draw on a canvas at least 800 px and clip the job's area out of it.
-      await page.setViewportSize({ width: Math.max(j.width, 800), height: Math.max(j.height, 800) });
+      // A fresh page per graphic: full Chrome doesn't always resize a reused window properly
+      // (tall 9:16 backgrounds came out cut short, small masks doubled). Never under 800 px.
+      const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: Math.max(j.width, 800), height: Math.max(j.height, 800) } });
       await page.setContent(wrap(j.html), { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: j.out, omitBackground: true, clip: { x: 0, y: 0, width: j.width, height: j.height } });
+      await page.close();
     }
   } finally {
     await browser.close();
