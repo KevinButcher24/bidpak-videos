@@ -193,7 +193,7 @@ V2_ACTIONS = {
             + schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors"),
     "s09b": [{"goto": "/work-orders"}, {"wait": 1.5}, {"goto": "/purchase-orders"}, {"wait": 1.5},
              {"goto": "/time-cards"}, {"wait": 1.5}, {"goto": "/project"},
-             {"click": {"role": "link", "name": "Whole-Home Enhancements", "exact": False}}]
+             {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
             + invoice(33.3, "Deposit") + [{"goto": "/dashboard/field"}],
 }
 write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's pick + Kevin, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",

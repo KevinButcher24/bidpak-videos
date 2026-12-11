@@ -317,7 +317,7 @@ segments:
   - goto: /project
   - click:
       role: link
-      name: Whole-Home Enhancements
+      name: P-26-
       exact: false
   - click:
       role: link
