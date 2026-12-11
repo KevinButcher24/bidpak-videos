@@ -203,10 +203,13 @@ V2_ACTIONS = {
     "s07": open_proposal() + [{"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}},
                               {"highlight": {"role": "heading", "name": "Optional — Work Packages", "ms": 2500}}],
     "s08": [{"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6}] * 4
-           + [{"scroll_to": {"text": "Grand Total", "exact": False}}, {"highlight": {"text": "Grand Total", "exact": False, "ms": 2500}}],
-    "s09a": payment_terms("Residential | Project Billing") + approve()
-            + schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors"),
-    "s09b": [{"goto": "/project"}, {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
+           + [{"scroll_to": {"text": "Grand Total", "exact": False}}, {"highlight": {"text": "Grand Total", "exact": False, "ms": 2000}}]
+           + payment_terms("Residential | Project Billing"),
+    # 9a ("they approve it, and you book the return visit") approves and opens the booking;
+    # 9b ("The visit lands on the company calendar…") finishes it and sends the deposit invoice.
+    "s09a": approve() + schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors")[:4],
+    "s09b": schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors")[4:]
+            + [{"goto": "/project"}, {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
             + invoice(33.3, "Deposit"),
     # Scene 10 ("one app, not five") tours the rest of the business pages.
     "s10": [{"goto": "/work-orders"}, {"wait": 2}, {"goto": "/purchase-orders"}, {"wait": 2},

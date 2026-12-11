@@ -240,11 +240,7 @@ segments:
   - highlight:
       text: Grand Total
       exact: false
-      ms: 2500
-- id: s09a
-  narration: Once they're happy, they approve it, and you book the return visit for next Thursday. From here, everything's
-    done for you, because it all comes from the project you just priced.
-  actions:
+      ms: 2000
   - scroll_to:
       role: heading
       name: Payment Terms
@@ -260,6 +256,10 @@ segments:
       role: textbox
       name: Enter payment terms…
       ms: 2200
+- id: s09a
+  narration: Once they're happy, they approve it, and you book the return visit for next Thursday. From here, everything's
+    done for you, because it all comes from the project you just priced.
+  actions:
   - scroll_to:
       role: heading
       name: Authorization & Signature
@@ -290,6 +290,12 @@ segments:
       value: '2026-12-17'
       instant: true
   - wait: 1
+- id: s09b
+  narration: 'The visit lands on the company calendar. The work order goes to the crew. The material list turns
+    into a purchase order. Your techs clock their time against the job. And the deposit invoice is ready to send,
+    because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit
+    before you leave the kitchen.'
+  actions:
   - click:
       role: tab
       nth: 0
@@ -312,12 +318,6 @@ segments:
       role: button
       name: Schedule & Notify
   - wait: 2
-- id: s09b
-  narration: 'The visit lands on the company calendar. The work order goes to the crew. The material list turns
-    into a purchase order. Your techs clock their time against the job. And the deposit invoice is ready to send,
-    because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit
-    before you leave the kitchen.'
-  actions:
   - goto: /project
   - click:
       role: link
