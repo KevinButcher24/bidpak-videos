@@ -1,0 +1,287 @@
+# Made by src/tools/make-training-episodes.py from the approved script (docs/scripts/TRAINING-service-call-and-enhancements.md).
+# Record on web.bidpak.com (BIDPAK_URL=https://web.bidpak.com). Each run creates a new demo project for customer Kevin Butcher.
+# timing.json is an ESTIMATE until avatar.mp4 is rendered; then run `npm run timing` and record again.
+# Approve + booking the return visit (scene 9) not filmed yet: needs Kevin's OK. The montage shows existing pages.
+id: TRAINING-2-enhancement-project
+title: 'The Enhancement Project: Schedule the Next Visit'
+short_title: The Enhancement Project
+project_type: Residential
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+series: BidPak Training
+setup:
+- goto: /
+segments:
+- id: s01
+  narration: This is part two of the two-visit service call. In part one, we fixed the problem on the first visit,
+    offered upgrades at a flat price, and got paid. Now we'll take everything else you noticed in that house and
+    turn it into an Enhancement Project, booked for the next visit. And it's all priced from BidPak's built-in flat-rate
+    price book, with your labor rates and live material prices already in it. Nothing to look up, nothing to build.
+  actions: []
+- id: s02
+  narration: 'While you were working, you saw more. Builder-grade outlets throughout, and a panel that''s past its
+    prime. Here''s the line that turns that into phase two: "I''ve got the immediate problem fixed. But the rest
+    of your outlets are the original builder-grade devices, and that''s why this one failed. I don''t have time
+    to replace all forty-five today, so I built you a project proposal. Let''s look at the numbers and get you on
+    the schedule for next Thursday."'
+  actions: []
+- id: s03
+  narration: 'What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and
+    smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years:
+    safety, like panels and flickering lights. In an older home, it''s your duty to warn the homeowner about those
+    risks, so they can make an informed choice.'
+  actions: []
+- id: s04
+  narration: 'Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements
+    template. A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak
+    keeps today''s ticket clean and gives the big job its own project, with its own schedule, its own material list
+    and its own invoices.'
+  actions:
+  - goto: /project
+  - click:
+      role: link
+      name: New Project
+  - click:
+      role: button
+      name: Residential
+  - click:
+      role: link
+      name: Existing Customer
+  - fill:
+      css: main input[type=text], main input:not([type])
+      value: Kevin Butcher
+  - click:
+      role: link
+      name: Kevin Butcher
+  - fill:
+      role: combobox
+      value: Enh
+  - click:
+      css: .ant-select-item-option[title='Residential Enhancements']
+  - click:
+      role: button
+      name: Submit right
+  - fill:
+      role: textbox
+      name: Project Name
+      value: Whole-Home Enhancements
+  - click:
+      role: button
+      name: Submit
+  - wait: 1.5
+  - click:
+      role: link
+      name: Design
+  - click:
+      role: tab
+      name: Take-off
+- id: s05
+  narration: Report everything you saw, but keep the proposal clean. The Enhancements template has a work package
+    for every system in the house, and for this home I pick five. Panel and Service Equipment, to replace that aging
+    panel. Wiring and Devices, to replace those worn-out outlets. Surge and Arc Protection, to protect the home
+    and everything plugged into it. Life Safety Detection, for smoke and carbon monoxide alarms that warn the family
+    early. And Portable and Manual Backup, for power when the grid goes down. And every one of them is an option.
+    Don't decide what the customer can afford. Let them decide.
+  actions: []
+- id: s06
+  narration: From the template, I select just the five packages I need and mark each one optional. Everything I
+    don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and
+    Service Equipment. Forty-five outlets in Wiring and Devices. A whole-home surge protector in Surge and Arc Protection.
+    Hardwired smoke and CO detectors in Life Safety Detection. And a generator interlock kit in Portable and Manual
+    Backup. The whole take-off was built in a couple of minutes at the kitchen table. Every package has its own
+    flat price. No callback, no "I'll email you a quote."
+  actions:
+  - scroll_to:
+      role: row
+      name: Panel Replacement — 200A Main Breaker, 42 Space
+      exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Panel Replacement — 200A Main Breaker, 42 Space
+        exact: false
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Panel & Service Equipment
+        exact: false
+  - scroll_to:
+      role: row
+      name: Replace Outlet — 15A, 120V, TR, Duplex
+      exact: false
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Replace Outlet — 15A, 120V, TR, Duplex
+        exact: false
+      value: '45'
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Wiring & Devices
+        exact: false
+  - scroll_to:
+      role: row
+      name: Install Whole-Home Surge Protector (Panel Mounted)
+      exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Install Whole-Home Surge Protector (Panel Mounted)
+        exact: false
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Surge & Arc Protection
+        exact: false
+  - scroll_to:
+      role: row
+      name: Replace Smoke/CO Detector — Hardwired, 10 Year Battery
+      exact: false
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Replace Smoke/CO Detector — Hardwired, 10 Year Battery
+        exact: false
+      value: '6'
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Life Safety Detection
+        exact: false
+  - scroll_to:
+      role: row
+      name: Generator Interlock Kit — Eaton, BR, 150-200A
+      exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Generator Interlock Kit — Eaton, BR, 150-200A
+        exact: false
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Portable & Manual Backup
+        exact: false
+  - scroll_to:
+      text: Sales Price
+      exact: false
+  - highlight:
+      text: Sales Price
+      exact: false
+      ms: 2000
+- id: s07
+  narration: 'Now hand the iPad to the homeowner. They don''t see wire nuts and breakers. They see five packages,
+    each with one price: a new panel, new wiring and devices, surge and arc protection, smoke and CO detection,
+    and backup power for when the grid goes down. This is one of the best parts of BidPak: optional pricing. Every
+    package is optional, so they pick the ones they want, right there on the proposal. It stops being a sales pitch
+    and becomes shopping together.'
+  actions:
+  - click:
+      role: link
+      name: Proposal
+  - click:
+      role: button
+      name: edit
+  - wait: 1.5
+  - scroll_to:
+      role: heading
+      name: Optional — Work Packages
+  - highlight:
+      role: heading
+      name: Optional — Work Packages
+      ms: 2500
+- id: s08
+  narration: They tap the packages they want, and the total updates on the spot. Maybe the generator waits until
+    spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had
+    to discount. That's the beauty of flat rate with optional packages. The scope changes, not your margin.
+  actions:
+  - click:
+      role: button
+      name: plus
+      nth: 0
+  - click:
+      role: button
+      name: plus
+      nth: 1
+  - click:
+      role: button
+      name: plus
+      nth: 2
+  - click:
+      role: button
+      name: plus
+      nth: 3
+  - scroll_to:
+      text: Grand Total
+      exact: false
+  - highlight:
+      text: Grand Total
+      exact: false
+      ms: 2500
+- id: s09a
+  narration: Once they're happy, they approve it, and you book the return visit for next Thursday. From here, everything's
+    done for you, because it all comes from the project you just priced.
+  actions:
+  - scroll_to:
+      role: heading
+      name: Payment Terms
+  - click:
+      role: button
+      name: file-text Insert snippet
+      nth: 1
+  - click:
+      text: Residential | Project Billing
+      within:
+        role: tooltip
+  - highlight:
+      role: textbox
+      name: Enter payment terms…
+      ms: 2200
+  - goto: /company-calendar
+  - wait: 1.5
+  - goto: /work-orders
+  - wait: 1.5
+  - goto: /purchase-orders
+  - wait: 1.5
+- id: s09b
+  narration: 'The visit lands on the company calendar. The work order goes to the crew. The material list turns
+    into a purchase order. Your techs clock their time against the job. And the deposit invoice is ready to send,
+    because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit
+    before you leave the kitchen.'
+  actions:
+  - goto: /time-cards
+  - wait: 1.5
+  - goto: /invoices
+  - wait: 1.5
+  - goto: /dashboard/field
+- id: s10
+  narration: Think about how most shops run today. One app for scheduling. A price book add-on, or a spreadsheet.
+    Something else for estimating bigger jobs. Then purchasing, time cards and invoicing somewhere else again. BidPak
+    is all of it, in one place, built for electricians, with the price book already filled in. From a dead outlet
+    to a new panel, it's one app, one customer record and one set of prices.
+  actions: []
+- id: s11
+  narration: So that's the Enhancement Project. Turn what you saw into a few optional packages, let the homeowner
+    choose, and leave with the job approved, on the calendar, and the deposit collected. All from one app, with
+    your price book already built. To get started, open the Residential Enhancements template in BidPak, and practice
+    the pivot line with your techs. See you on the next one.
+  actions: []

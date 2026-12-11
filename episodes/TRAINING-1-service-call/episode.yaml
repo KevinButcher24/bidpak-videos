@@ -1,0 +1,300 @@
+# Made by src/tools/make-training-episodes.py from the approved script (docs/scripts/TRAINING-service-call-and-enhancements.md).
+# Record on web.bidpak.com (BIDPAK_URL=https://web.bidpak.com). Each run creates a new demo project for customer Kevin Butcher.
+# timing.json is an ESTIMATE until avatar.mp4 is rendered; then run `npm run timing` and record again.
+# Approve / invoice / payment (scene 11) not filmed yet: needs Kevin's OK to approve a demo proposal and submit its invoice.
+id: TRAINING-1-service-call
+title: The Service Call With Optional Upgrades
+short_title: Service Call With Upgrades
+project_type: Service
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+series: BidPak Training
+setup:
+- goto: /
+segments:
+- id: s01
+  narration: The average homeowner calls an electrician once every three to four years. So when you're in that house,
+    that's your one shot. Today I'll show you how to fix the problem and offer the right upgrades at a flat price,
+    with a price book you didn't have to build, because it comes with BidPak. And in the next video, we'll turn
+    everything else you noticed into the next job on the calendar.
+  actions: []
+- id: s02
+  narration: In a given year only about a quarter of homeowners hire an electrician. Plumbers get twice that. A
+    three-hundred-dollar fix-it ticket means that customer may not think about you again for a thousand days. The
+    exception is new owners. In the first six to twelve months they call two or three times. Earn their trust on
+    that first call and the next ones are yours.
+  actions: []
+- id: s03
+  narration: To earn that trust you need flat-rate pricing. The customer sees one price before you start. No running
+    meter, no surprise bill, and no awkward "how long will it take?" You get paid for knowing your trade, not for
+    how slow you are. Here's the catch. With most field service apps, the price book is something you build yourself.
+    You type in every task, guess the labor, look up every part, or pay extra for a price book add-on. Then material
+    prices move and it's out of date. That's months of setup before a tech can quote a single outlet.
+  actions: []
+- id: s04a
+  narration: 'In BidPak, it''s already built. These are assemblies: every repair and install an electrician does,
+    already priced. Each one has the labor time, the material cost and a flat price.'
+  actions:
+  - goto: /assembly
+  - click:
+      text: Receptacles
+  - highlight:
+      role: row
+      name: Smart Symbol Name Labor Materials Cost
+      ms: 2500
+- id: s04b
+  narration: Open one and you can see exactly where the price comes from. The real parts, the real labor time, and
+    your labor rate. No guessing.
+  actions:
+  - click:
+      text: Bathroom Outlet — 20A, 120V, TR, NMB, Duplex
+  - highlight:
+      role: row
+      name: 'Material : $33.79 Time : 56.10 minutes'
+      ms: 2000
+  - highlight:
+      role: row
+      name: 'Labor : $102.85'
+      ms: 1500
+  - highlight:
+      role: row
+      name: Component Name Quantity
+      ms: 1500
+- id: s04c
+  narration: 'You set your labor rates once in your business settings: one for service, one for residential, one
+    for commercial. Service calls price at your service rate and project work at your project rate, automatically.
+    Change a rate, and every price follows. You set it up once, and you''re done.'
+  actions:
+  - goto: /settings/labor-calculator
+  - click:
+      role: button
+      name: 5 Labor Rates By Type
+  - highlight:
+      text: Burdened Labor Rate By Project Type
+      exact: false
+      ms: 3000
+- id: s04d
+  narration: And the material prices are live. BidPak keeps them at current list price, so when copper goes up,
+    your prices follow, automatically. No more price book that's six months out of date. If you buy from a supported
+    distributor, you can connect your account and price with your own costs.
+  actions:
+  - goto: /assembly
+  - click:
+      text: Receptacles
+  - click:
+      text: Bathroom Outlet — 20A, 120V, TR, NMB, Duplex
+  - highlight:
+      role: cell
+      name: 'Material : $33.79'
+      ms: 2500
+  - click:
+      role: button
+      name: Close
+- id: s05
+  narration: 'Now let''s use it. Forget "good, better, best." We build every visit from three blocks. The Correction:
+    a first-class fix for what''s broken, and that''s always the base. Protection: keeping the home safe and up
+    to code, like a whole-home surge protector. And Modernization: bringing the home up to date, like USB-C outlets
+    or a smart switch.'
+  actions: []
+- id: s06
+  narration: 'The golden rule: don''t try to sell and install a five-thousand-dollar panel on a Tuesday afternoon
+    when you''ve got three more calls. That''s how dispatch boards fall apart. So we split it into two phases. Phase
+    one is today: the fix plus quick add-ons, no more than an hour to an hour and a half extra. Phase two is a scheduled
+    project for a return visit.'
+  actions: []
+- id: s07
+  narration: Here's phase one. New Project, Service, choose the customer, and pick the Residential Service Request
+    template. Your whole flat-rate service menu loads in one click.
+  actions:
+  - goto: /project
+  - click:
+      role: link
+      name: New Project
+  - click:
+      role: button
+      name: Service
+  - click:
+      role: link
+      name: Existing Customer
+  - fill:
+      css: main input[type=text], main input:not([type])
+      value: Kevin Butcher
+  - click:
+      role: link
+      name: Kevin Butcher
+  - fill:
+      role: combobox
+      value: Service Req
+  - click:
+      css: .ant-select-item-option[title='Residential Service Request']
+  - click:
+      role: button
+      name: Submit right
+  - fill:
+      role: textbox
+      name: Project Name
+      value: Kitchen Outlet Service Call
+  - click:
+      role: button
+      name: Submit
+  - wait: 1.5
+  - click:
+      role: link
+      name: Design
+  - click:
+      role: tab
+      name: Take-off
+- id: s08
+  narration: 'It''s already laid out the way we just talked about. Troubleshoot and Diagnostics has your service
+    call minimum and trip fee. Correction holds the everyday repairs: outlets, GFCIs, switches and dimmers. Protection
+    Option has a panel tune-up, whole-home surge protection and AFCI/GFCI breakers. And Modernization Option has
+    USB-C outlets and smart Wi-Fi switches. Every one of them is already priced.'
+  actions:
+  - highlight:
+      role: button
+      name: right Troubleshoot & Diagnostics
+      exact: false
+      ms: 2500
+  - highlight:
+      role: button
+      name: right Correction
+      exact: false
+      ms: 2500
+  - scroll_to:
+      role: button
+      name: right Protection Option
+      exact: false
+  - highlight:
+      role: button
+      name: right Protection Option
+      exact: false
+      ms: 2500
+  - scroll_to:
+      role: button
+      name: right Modernization Option
+      exact: false
+  - highlight:
+      role: button
+      name: right Modernization Option
+      exact: false
+      ms: 2500
+- id: s09
+  narration: 'Say the call is a dead kitchen outlet. Service call minimum, plus a GFCI replacement: that''s the
+    correction. Then I add the options, a whole-home surge protector and a couple of USB-C outlets. That took under
+    a minute. Every line is a flat price, so the customer sees the total right now, before I pick up a screwdriver.'
+  actions:
+  - scroll_to:
+      role: row
+      name: Replace Outlet — 15A, 120V, TR, GFCI
+      exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Replace Outlet — 15A, 120V, TR, GFCI
+        exact: false
+  - scroll_to:
+      role: row
+      name: Install Whole-Home Surge Protector (Panel Mounted)
+      exact: false
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Protection Option
+        exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Install Whole-Home Surge Protector (Panel Mounted)
+        exact: false
+  - scroll_to:
+      role: row
+      name: Replace Outlet — 15A, 120V, TR, USB-C
+      exact: false
+  - click:
+      role: checkbox
+      name: Option
+      within:
+        role: row
+        name: right Modernization Option
+        exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Replace Outlet — 15A, 120V, TR, USB-C
+        exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Replace Outlet — 15A, 120V, TR, USB-C
+        exact: false
+  - scroll_to:
+      text: Sales Price
+      exact: false
+  - highlight:
+      text: Sales Price
+      exact: false
+      ms: 2000
+- id: s10
+  narration: 'When you offer those options, don''t sell. Report. We call it O-R-S. Observation: "I noticed your
+    panel doesn''t have a surge protector." Risk: "Your appliances are exposed to power spikes." Solution: "I''ve
+    got a whole-home protector on the truck, and it''s this price, installed today." Facts, risk, fix, flat price.
+    The customer decides.'
+  actions: []
+- id: s11
+  narration: The customer picks what they want and you do the work. The invoice is already built from the same ticket,
+    so there's nothing to retype. Payment is due on completion, so you collect it right there. Phase one is done,
+    and you're still on schedule.
+  actions:
+  - click:
+      role: link
+      name: Proposal
+  - click:
+      role: button
+      name: edit
+  - wait: 1.5
+  - scroll_to:
+      role: heading
+      name: Optional — Work Packages
+  - highlight:
+      role: heading
+      name: Optional — Work Packages
+      ms: 1800
+  - scroll_to:
+      role: heading
+      name: Payment Terms
+  - click:
+      role: button
+      name: file-text Insert snippet
+      nth: 1
+  - click:
+      text: Service Call
+      within:
+        role: tooltip
+  - highlight:
+      role: textbox
+      name: Enter payment terms…
+      ms: 2200
+  - scroll_to:
+      role: heading
+      name: Authorization & Signature
+  - highlight:
+      role: heading
+      name: Authorization & Signature
+      ms: 1800
+- id: s12
+  narration: So that's phase one. The problem's fixed right, protection and modernization were offered at a flat
+    price, and you got paid before you left, still on schedule. To get started, open the Residential Service Request
+    template in BidPak. Your price book is already there. Then practice O-R-S with your techs. In the next video,
+    we'll take everything else you noticed in that house and turn it into an Enhancement Project, scheduled for
+    the next visit.
+  actions: []
