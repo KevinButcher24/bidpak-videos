@@ -131,6 +131,8 @@ def main():
         region = np.zeros((h, w), np.uint8)
         cv2.fillConvexPoly(region, dst.astype(np.int32), 255)
         m = green_mask(f, loose=True)
+        # Close small notches (AI clips leave a saw-tooth green edge); fingers are far wider, so they stay on top.
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
         alpha = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)) & region, (5, 5), 0).astype(np.float32)[..., None] / 255
         f = (warped * alpha + f * (1 - alpha)).astype(np.uint8)
         # safety net: green left just outside the screen (on the bezel) becomes bezel colour
@@ -139,6 +141,7 @@ def main():
         leftover += int(rest.sum() > 0)
         if rest.any():
             soft = cv2.GaussianBlur(cv2.dilate(rest, np.ones((5, 5), np.uint8)), (5, 5), 0).astype(np.float32)[..., None] / 255
+            soft *= (1 - alpha)  # never paint bezel over the screen itself (that left a saw-tooth edge)
             f = (np.array(BEZEL, np.float32) * soft + f * (1 - soft)).astype(np.uint8)
         # remove green spill around the screen edge and on fingers
         # (only on pixels from the clip, never on the BidPak screen itself, so its yellows stay yellow)
