@@ -1,62 +1,62 @@
 [
- {
-  "segment": "s01",
-  "start": 0.0,
-  "end": 34.35
- },
- {
-  "segment": "s02",
-  "start": 34.85,
-  "end": 69.2
- },
- {
-  "segment": "s03",
-  "start": 69.7,
-  "end": 96.22
- },
- {
-  "segment": "s04",
-  "start": 96.72,
-  "end": 120.63
- },
- {
-  "segment": "s05",
-  "start": 121.13,
-  "end": 165.91
- },
- {
-  "segment": "s06",
-  "start": 166.41,
-  "end": 210.33
- },
- {
-  "segment": "s07",
-  "start": 210.83,
-  "end": 246.91
- },
- {
-  "segment": "s08",
-  "start": 247.41,
-  "end": 271.33
- },
- {
-  "segment": "s09a",
-  "start": 271.83,
-  "end": 285.3
- },
- {
-  "segment": "s09b",
-  "start": 285.8,
-  "end": 313.63
- },
- {
-  "segment": "s10",
-  "start": 314.13,
-  "end": 344.57
- },
- {
-  "segment": "s11",
-  "start": 345.07,
-  "end": 373.33
- }
+  {
+    "segment": "s01",
+    "start": 0,
+    "end": 29.18
+  },
+  {
+    "segment": "s02",
+    "start": 29.18,
+    "end": 57.58
+  },
+  {
+    "segment": "s03",
+    "start": 57.58,
+    "end": 82.48
+  },
+  {
+    "segment": "s04",
+    "start": 82.48,
+    "end": 106.7
+  },
+  {
+    "segment": "s05",
+    "start": 106.7,
+    "end": 146.98
+  },
+  {
+    "segment": "s06",
+    "start": 146.98,
+    "end": 189.12
+  },
+  {
+    "segment": "s07",
+    "start": 189.12,
+    "end": 220.22
+  },
+  {
+    "segment": "s08",
+    "start": 220.22,
+    "end": 241.22
+  },
+  {
+    "segment": "s09a",
+    "start": 241.22,
+    "end": 252.06
+  },
+  {
+    "segment": "s09b",
+    "start": 252.06,
+    "end": 273.74
+  },
+  {
+    "segment": "s10",
+    "start": 273.74,
+    "end": 302.22
+  },
+  {
+    "segment": "s11",
+    "start": 302.22,
+    "end": 327.28
+  }
 ]
