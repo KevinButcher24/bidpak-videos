@@ -214,22 +214,19 @@ segments:
     spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had
     to discount. That's the beauty of flat rate with optional packages. The scope changes, not your margin.
   actions:
-  - click:
+  - &id001
+    click:
       role: button
       name: plus
       nth: 0
-  - click:
-      role: button
-      name: plus
-      nth: 1
-  - click:
-      role: button
-      name: plus
-      nth: 2
-  - click:
-      role: button
-      name: plus
-      nth: 3
+  - &id002
+    wait: 0.6
+  - *id001
+  - *id002
+  - *id001
+  - *id002
+  - *id001
+  - *id002
   - scroll_to:
       text: Grand Total
       exact: false

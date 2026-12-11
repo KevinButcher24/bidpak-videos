@@ -143,7 +143,7 @@ V2_ACTIONS = {
     "s06": s06,
     "s07": open_proposal() + [{"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}},
                               {"highlight": {"role": "heading", "name": "Optional — Work Packages", "ms": 2500}}],
-    "s08": [{"click": {"role": "button", "name": "plus", "nth": i}} for i in range(4)]
+    "s08": [{"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6}] * 4
            + [{"scroll_to": {"text": "Grand Total", "exact": False}}, {"highlight": {"text": "Grand Total", "exact": False, "ms": 2500}}],
     # Approve + booking the return visit are left out until Kevin OKs them; the montage shows the existing pages.
     "s09a": payment_terms("Residential | Project Billing")
