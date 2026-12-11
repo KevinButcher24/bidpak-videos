@@ -213,6 +213,9 @@ segments:
       role: heading
       name: Optional — Work Packages
       ms: 2500
+  cutaway:
+    file: ots-options-kitchen.mp4
+    align: end
 - id: s08
   narration: They tap the packages they want, and the total updates on the spot. Maybe the generator waits until
     spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had

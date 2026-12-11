@@ -12,6 +12,8 @@ export interface Segment {
   focus?: Rect;
   bubble?: "left" | "right"; // landscape override; default auto
   protect?: Rect[];          // extra areas the bubble must not cover in this segment
+  cutaway?: { file: string; align?: "start" | "end" };  // a clip (path in the episode folder) shown instead of the screen
+                                                         // at the start or end of this segment, e.g. an over-the-shoulder shot
 }
 
 export interface Episode {

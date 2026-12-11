@@ -149,6 +149,13 @@ def build(scn, split, actions):
             segs.append({"id": sid, "narration": " ".join(scn[n]), "actions": actions.get(sid, [])})
     return segs
 
+def with_cutaway(segs, sid, file):
+    # Over-the-shoulder iPad shot (made with src/compositor/screen_replace.py) over the end of the segment.
+    for sg in segs:
+        if sg["id"] == sid:
+            sg["cutaway"] = {"file": file, "align": "end"}
+    return segs
+
 def timing(segs):
     t, out = 0.0, []
     for s in segs:
@@ -207,4 +214,4 @@ V2_ACTIONS = {
 }
 write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's first plan, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
       {"title": "The Enhancement Project: Schedule the Next Visit", "short_title": "The Enhancement Project", "project_type": "Residential"},
-      build(v2, {9}, V2_ACTIONS))
+      with_cutaway(build(v2, {9}, V2_ACTIONS), "s07", "ots-options-kitchen.mp4"))

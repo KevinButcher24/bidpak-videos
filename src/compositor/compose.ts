@@ -57,7 +57,22 @@ function screenToVoice(t: number, st: ScreenTiming, timing: Seg[]) {
 
 // ---------- stages ----------
 
-function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): { filter: string; st: ScreenTiming | null } {
+interface Cut { seg: number; input: number; dur: number; align: "start" | "end" }
+
+/** Cutaway clips in episode.yaml, as extra ffmpeg inputs numbered from firstInput. */
+function cutaways(ep: Episode, p: Paths, firstInput: number): { cuts: Cut[]; args: string[] } {
+  const cuts: Cut[] = [], args: string[] = [];
+  ep.segments.forEach((s, i) => {
+    if (!s.cutaway) return;
+    const file = path.join(p.dir, s.cutaway.file);
+    if (!fs.existsSync(file)) throw new Error(`Cutaway clip ${s.cutaway.file} (segment ${s.id}) not found in ${path.relative(p.root, p.dir)}`);
+    cuts.push({ seg: i, input: firstInput + cuts.length, dur: duration(file), align: s.cutaway.align ?? "end" });
+    args.push("-i", file);
+  });
+  return { cuts, args };
+}
+
+function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[], cuts: Cut[] = []): { filter: string; st: ScreenTiming | null } {
   const base = `scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=${BRAND.navy},fps=${FPS},setsar=1`;
   if (!fs.existsSync(p.screenTiming)) {
     warnings.push("No screen-timing.json: screen.mp4 used as-is from the start (fine for tests, not for real episodes).");
@@ -70,7 +85,10 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): {
   parts.push(`[0:v]${base},split=${n}${timing.map((_, i) => `[s${i}]`).join("")}`);
   timing.forEach((v, i) => {
     const s = st.segments[i];
-    const sd = s.end - s.start, vd = v.end - v.start;
+    const cut = cuts.find(c => c.seg === i);
+    const segVd = v.end - v.start;
+    const cd = cut ? Math.min(cut.dur, segVd) : 0;
+    const sd = s.end - s.start, vd = segVd - cd;   // the screen fills what the cutaway doesn't
     let chain = `[s${i}]trim=start=${f3(s.start)}:end=${f3(s.end)},setpts=PTS-STARTPTS`;
     if (sd > vd + 0.02) {
       chain += `,setpts=PTS*${f3(vd / sd)}`;
@@ -78,8 +96,16 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): {
     } else if (sd < vd) {
       chain += `,tpad=stop_mode=clone:stop_duration=${f3(vd - sd + 0.1)}`;
     }
-    chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
+    if (!cut) {
+      chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
+      parts.push(chain);
+      return;
+    }
+    chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[rs${i}]`;
     parts.push(chain);
+    parts.push(`[${cut.input}:v]${base},trim=duration=${f3(cd)},setpts=PTS-STARTPTS[rc${i}]`);
+    const order = cut.align === "start" ? `[rc${i}][rs${i}]` : `[rs${i}][rc${i}]`;
+    parts.push(`${order}concat=n=2:v=1:a=0,trim=duration=${f3(segVd)},setpts=PTS-STARTPTS[r${i}]`);
   });
   parts.push(`${timing.map((_, i) => `[r${i}]`).join("")}concat=n=${n}:v=1:a=0,trim=duration=${f3(D)},setpts=PTS-STARTPTS[scr]`);
   return { filter: parts.join(";"), st };
@@ -220,7 +246,8 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   // ----- Landscape -----
   if (opts.only !== "9x16") {
     const out = path.join(p.out, `${p.epNum}_16x9.mp4`);
-    const scr = screenFilter(p, timing, D, warnings);
+    const cutL = cutaways(ep, p, 8);
+    const scr = screenFilter(p, timing, D, warnings, cutL.cuts);
     const bx = L.w - L.margin - L.bubble, by = L.h - L.margin - L.bubble, leftX = L.margin;
     const bubbleBox: Rect = { x: bx - 20, y: by - 20, w: L.bubble + 40, h: L.bubble + 40 };
     const sides = ep.segments.map(s => {
@@ -252,7 +279,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
       "-loop", "1", "-t", f3(D), "-i", png("mask_l.png"),
       "-loop", "1", "-t", f3(D), "-i", png("ring_l.png"),
       ...intro.args, ...outro.args,
-      "-i", audio.file,
+      "-i", audio.file, ...cutL.args,
       "-filter_complex", filter, "-map", "[v]", "-map", "7:a", "-t", f3(TOTAL), ...ENCODE, out,
     ]);
     results["16x9"] = out;
@@ -270,7 +297,8 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   // ----- Vertical -----
   if (opts.only !== "16x9") {
     const out = path.join(p.out, `${p.epNum}_9x16.mp4`);
-    const scr = screenFilter(p, timing, D, opts.only ? warnings : []);
+    const cutV = cutaways(ep, p, 9);
+    const scr = screenFilter(p, timing, D, opts.only ? warnings : [], cutV.cuts);
     // Screen padded to the screen-window aspect so zoompan never distorts.
     const aspect = V.w / V.screenH, PW = 1920, PH = Math.round(PW / aspect), off = Math.round((PH - 1080) / 2);
     const keyFor = (r: Rect) => {
@@ -309,7 +337,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
       "-loop", "1", "-t", f3(D), "-i", png("ring_v.png"),
       "-loop", "1", "-t", f3(D), "-framerate", String(FPS), "-i", png("vertical_bg.png"),
       ...intro.args, ...outro.args,
-      "-i", audio.file,
+      "-i", audio.file, ...cutV.args,
       "-filter_complex", filter, "-map", "[v]", "-map", "8:a", "-t", f3(TOTAL), ...ENCODE, out,
     ]);
     results["9x16"] = out;
