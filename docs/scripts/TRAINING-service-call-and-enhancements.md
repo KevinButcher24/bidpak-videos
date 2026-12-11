@@ -73,8 +73,8 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > When you offer those options, don't sell. Report. We call it O-R-S. **Observation:** "I noticed your panel doesn't have a surge protector." **Risk:** "Your appliances are exposed to power spikes." **Solution:** "I've got a whole-home protector on the truck, and it's this price, installed today." Facts, risk, fix, flat price. The customer decides.
 
 ### 11. Approve, finish, invoice (screen)
-*[Customer approves options → work order → invoice → payment]*
-> The customer picks what they want and you do the work. ★ The invoice is already built from the same ticket, so there's nothing to retype. ⚙ Collect payment right there. Phase one is done, and you're still on schedule.
+*[Proposal uses the **Service Call** payment terms ("Payment is due upon completion") → customer approves → project **Invoice** tab: invoice built from the ticket at 100% → Submit Invoice → payment]*
+> The customer picks what they want and you do the work. ★ The invoice is already built from the same ticket, so there's nothing to retype. ⚙ Payment is due on completion, so you collect it right there. Phase one is done, and you're still on schedule.
 
 ### 12. Wrap-up (avatar, end card: "Next: The Enhancement Project")
 > So that's phase one. The problem's fixed right, protection and modernization were offered at a flat price, and you got paid before you left, still on schedule. To get started, open the Residential Service Request template in BidPak. Your price book is already there. Then practice O-R-S with your techs. In the next video, we'll take everything else you noticed in that house and turn it into an Enhancement Project, scheduled for the next visit.
@@ -120,9 +120,9 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
 > They tap the packages they want, and the total updates on the spot. Maybe the generator waits until spring, so they leave Portable and Manual Backup off. They're in control of their own cost, and you never had to discount. $ That's the beauty of flat rate with optional packages. The scope changes, not your margin.
 
 ### 9. Lock it in: the whole job runs itself (screen montage, left menu)
-*[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit) → **Field Dashboard**]*
+*[Approve → **Company Calendar** (return visit booked next Thursday) → **Work Orders** → **Purchase Orders** (material) → **Time Card** → **Invoices** (deposit invoice, type Deposit, from the **Residential | Project Billing** payment terms: 33.3% due on signing) → **Field Dashboard**]*
 > Once they're happy, they approve it, and you book the return visit for next Thursday. ★ From here, everything's done for you, because it all comes from the project you just priced.
-> ⚙ The visit lands on the company calendar. The work order goes to the crew. The material list turns into a purchase order. Your techs clock their time against the job. And the deposit invoice goes out, then the final invoice. Collect the deposit before you leave the kitchen.
+> ⚙ The visit lands on the company calendar. The work order goes to the crew. The material list turns into a purchase order. Your techs clock their time against the job. And the deposit invoice is ready to send, because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit before you leave the kitchen.
 
 ### 10. One app, not five (avatar + graphic: price book → proposal → schedule → work order → PO → time card → invoice)
 > ⚙ Think about how most shops run today. One app for scheduling. A price book add-on, or a spreadsheet. Something else for estimating bigger jobs. Then purchasing, time cards and invoicing somewhere else again. BidPak is all of it, in one place, built for electricians, with the price book already filled in. From a dead outlet to a new panel, it's one app, one customer record and one set of prices.
@@ -139,6 +139,14 @@ Screen notes in *[brackets]* are what the recording shows. They still need check
    - Confirmed (Kevin): labor rates are in business settings, with three rates (Service, Residential, Commercial). Markup isn't mentioned in the script.
    - Confirmed (Kevin): material prices are live at current MSRP. Distributor integration (own account pricing) is only City Electric and Electrical Wholesalers for now, so the script says "a supported distributor" and names neither, so the video doesn't date.
    - Find the business-settings screen for the rates shot in Video 1 scene 4.
-4. **Click path:** Video 1 scene 11 and Video 2 scenes 7, 8 and 9 assume the customer selects and approves options on the proposal, and that the work order, purchase order, time card and deposit invoice come from the project. Confirm the exact screens, then write the recorder steps.
+4. **Click path (mapped Dec 11 on web.bidpak.com, look only):**
+   - **Demo projects:** P-26-Mar-007 "Service Call" (Residential Service Request template) and P-26-Mar-008 "Residential Enhancements". Each project has tabs: Details · Design (Visual Design / Take-off) · Proposal · Schedule · Work Order · Purchase Order · Invoice · Budget vs Actual.
+   - **Labor rates (Video 1 scene 4):** sidebar → Settings → **Labor Calculator** (`/settings/labor-calculator`). It shows Burdened Labor Rate by Project Type: Service $187.00 · Residential $110.00 · Commercial $103.89, plus Labor Efficiency, Material Markup and Profit Markup per type. A summary also shows on Business Setup.
+   - **Optional packages (Video 2 scene 6):** Design → **Take-off**. Each work package header has an **Option** checkbox next to its name, with Time, Labor, Material (BidPak) and price. Help article "How Do I Create Options In A Proposal?" (05.03) has a step video.
+   - **Proposal (Video 2 scenes 7–8):** Proposal tab → eye icon opens the customer view: "Base Bid — Work Packages" with each package and its price, then the Project Summary, Payment Terms and Exclusions. The demo proposals were approved without options, so the homeowner's select boxes aren't mapped yet. We need a draft proposal with packages ticked as Option to see them (Kevin's OK needed; see item 7).
+   - **Payment terms (Kevin, Dec 11):** Service Call proposal → the **Service Call** snippet ("Payment is due upon completion of the project.", the one Kevin calls "payment due upon receipt"). Enhancement proposal → **Residential | Project Billing** ("Deposit (33.3%): Due upon signing…").
+   - **Schedule (Video 2 scene 9):** the Schedule tab opens Company Calendar with the schedule dialog (`/company-calendar?project=…&schedule=1`), as mapped for the teaser.
+   - **Invoice:** project Invoice tab → **Create** (`/invoice/create`) → Invoice Percentage, Tax, Due Date, **Invoice Type** (Deposit…), Email/SMS → Submit Invoice. ⚠ Opening Create makes a draft invoice straight away. It made INV26Dec003 (draft, $7,201.78) on P-26-Mar-008 on Dec 10. Don't open it except while recording.
+7. **Test proposal with options (needs Kevin's OK):** to film scenes 6–8 we need a project where the five packages are ticked Option and a proposal the homeowner can pick from. Either Kevin sets one up, or Claude builds it in a new demo project.
 5. **Competitor wording:** no app is named. The claims are kept general ("most field service apps", "a price book add-on"). Kevin, tell me if any line feels too pointed.
 6. **Demo customer:** use a demo customer (not P-26-Nov-030). Keep the customer email box unticked when scheduling.
