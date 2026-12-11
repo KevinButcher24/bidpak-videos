@@ -127,10 +127,14 @@ V1_ACTIONS = {
             plus("Replace Outlet — 15A, 120V, TR, USB-C"), plus("Replace Outlet — 15A, 120V, TR, USB-C"),
             {"scroll_to": {"text": "Sales Price", "exact": False}},
             {"highlight": {"text": "Sales Price", "exact": False, "ms": 2000}}],
-    "s11": open_proposal() + [{"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}},
+    # Scene 10 (O-R-S talk) shows the options on the proposal; scene 11 approves and invoices.
+    "s10": open_proposal() + [{"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}},
+                              {"highlight": {"role": "heading", "name": "Optional — Work Packages", "ms": 2000}},
                               {"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6},
-                              {"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6}]
-           + payment_terms("Service Call") + approve() + invoice(100, "Final"),
+                              {"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6},
+                              {"scroll_to": {"text": "Grand Total", "exact": False}}]
+           + payment_terms("Service Call"),
+    "s11": approve() + invoice(100, "Final"),
 }
 
 def build(scn, split, actions):
@@ -153,11 +157,15 @@ def timing(segs):
         t += d + GAP
     return out
 
-COMMON = {"voice_id": "3a92fcc3e11a4e759eed06eb80ebb4df", "voice_speed": 0.9, "series": "BidPak Training"}
+COMMON = {"avatar_look_id": "c2c4967829c948548fe8e0de421ef08a",   # grey cap (Kevin's pick for the training videos, Dec 11)
+          "face_zoom": 0.70, "face_y": 0.36,                          # same bubble framing as the teaser
+          "voice_id": "3a92fcc3e11a4e759eed06eb80ebb4df", "voice_speed": 0.9, "series": "BidPak Training"}
+HEYGEN = {"TRAINING-1-service-call": "b920f53212e96529fd816b74413b560e",
+          "TRAINING-2-enhancement-project": "a0472e39d1f809378ca1ab8013460cab"}
 
 def write(eid, head, meta, segs):
     d = ROOT / "episodes" / eid; d.mkdir(parents=True, exist_ok=True)
-    doc = {"id": eid, **meta, **COMMON, "setup": [{"goto": "/"}], "segments": segs}
+    doc = {"id": eid, **meta, **COMMON, "heygen_video_id": HEYGEN[eid], "setup": [{"goto": "/"}], "segments": segs}
     body = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=110)
     (d / "episode.yaml").write_text(head + body)
     (d / "timing.json").write_text(json.dumps(timing(segs), indent=1))
@@ -191,10 +199,11 @@ V2_ACTIONS = {
            + [{"scroll_to": {"text": "Grand Total", "exact": False}}, {"highlight": {"text": "Grand Total", "exact": False, "ms": 2500}}],
     "s09a": payment_terms("Residential | Project Billing") + approve()
             + schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors"),
-    "s09b": [{"goto": "/work-orders"}, {"wait": 1.5}, {"goto": "/purchase-orders"}, {"wait": 1.5},
-             {"goto": "/time-cards"}, {"wait": 1.5}, {"goto": "/project"},
-             {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
-            + invoice(33.3, "Deposit") + [{"goto": "/dashboard/field"}],
+    "s09b": [{"goto": "/project"}, {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
+            + invoice(33.3, "Deposit"),
+    # Scene 10 ("one app, not five") tours the rest of the business pages.
+    "s10": [{"goto": "/work-orders"}, {"wait": 2}, {"goto": "/purchase-orders"}, {"wait": 2},
+            {"goto": "/time-cards"}, {"wait": 2}, {"goto": "/invoices"}, {"wait": 2}, {"goto": "/dashboard/field"}],
 }
 write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's first plan, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
       {"title": "The Enhancement Project: Schedule the Next Visit", "short_title": "The Enhancement Project", "project_type": "Residential"},

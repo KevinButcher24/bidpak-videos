@@ -6,9 +6,13 @@ id: TRAINING-1-service-call
 title: The Service Call With Optional Upgrades
 short_title: Service Call With Upgrades
 project_type: Service
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.7
+face_y: 0.36
 voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
 voice_speed: 0.9
 series: BidPak Training
+heygen_video_id: b920f53212e96529fd816b74413b560e
 setup:
 - goto: /
 segments:
@@ -260,11 +264,6 @@ segments:
     panel doesn''t have a surge protector." Risk: "Your appliances are exposed to power spikes." Solution: "I''ve
     got a whole-home protector on the truck, and it''s this price, installed today." Facts, risk, fix, flat price.
     The customer decides.'
-  actions: []
-- id: s11
-  narration: The customer picks what they want and you do the work. The invoice is already built from the same ticket,
-    so there's nothing to retype. Payment is due on completion, so you collect it right there. Phase one is done,
-    and you're still on schedule.
   actions:
   - click:
       role: link
@@ -276,6 +275,10 @@ segments:
   - scroll_to:
       role: heading
       name: Optional — Work Packages
+  - highlight:
+      role: heading
+      name: Optional — Work Packages
+      ms: 2000
   - click:
       role: button
       name: plus
@@ -286,6 +289,9 @@ segments:
       name: plus
       nth: 0
   - wait: 0.6
+  - scroll_to:
+      text: Grand Total
+      exact: false
   - scroll_to:
       role: heading
       name: Payment Terms
@@ -301,6 +307,11 @@ segments:
       role: textbox
       name: Enter payment terms…
       ms: 2200
+- id: s11
+  narration: The customer picks what they want and you do the work. The invoice is already built from the same ticket,
+    so there's nothing to retype. Payment is due on completion, so you collect it right there. Phase one is done,
+    and you're still on schedule.
+  actions:
   - scroll_to:
       role: heading
       name: Authorization & Signature

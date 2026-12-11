@@ -6,9 +6,13 @@ id: TRAINING-2-enhancement-project
 title: 'The Enhancement Project: Schedule the Next Visit'
 short_title: The Enhancement Project
 project_type: Residential
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.7
+face_y: 0.36
 voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
 voice_speed: 0.9
 series: BidPak Training
+heygen_video_id: a0472e39d1f809378ca1ab8013460cab
 setup:
 - goto: /
 segments:
@@ -311,12 +315,6 @@ segments:
     because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit
     before you leave the kitchen.'
   actions:
-  - goto: /work-orders
-  - wait: 1.5
-  - goto: /purchase-orders
-  - wait: 1.5
-  - goto: /time-cards
-  - wait: 1.5
   - goto: /project
   - click:
       role: link
@@ -356,13 +354,21 @@ segments:
       role: cell
       name: Submitted
       ms: 2000
-  - goto: /dashboard/field
 - id: s10
   narration: Think about how most shops run today. One app for scheduling. A price book add-on, or a spreadsheet.
     Something else for estimating bigger jobs. Then purchasing, time cards and invoicing somewhere else again. BidPak
     is all of it, in one place, built for electricians, with the price book already filled in. From a dead outlet
     to a new panel, it's one app, one customer record and one set of prices.
-  actions: []
+  actions:
+  - goto: /work-orders
+  - wait: 2
+  - goto: /purchase-orders
+  - wait: 2
+  - goto: /time-cards
+  - wait: 2
+  - goto: /invoices
+  - wait: 2
+  - goto: /dashboard/field
 - id: s11
   narration: So that's the Enhancement Project. Turn what you saw into a few optional packages, let the homeowner
     choose, and leave with the job approved, on the calendar, and the deposit collected. All from one app, with
