@@ -1,7 +1,7 @@
 # Made by src/tools/make-training-episodes.py from the approved script (docs/scripts/TRAINING-service-call-and-enhancements.md).
 # Record on web.bidpak.com (BIDPAK_URL=https://web.bidpak.com). Each run creates a new demo project for customer Kevin Butcher.
 # timing.json is an ESTIMATE until avatar.mp4 is rendered; then run `npm run timing` and record again.
-# Approve / invoice / payment (scene 11) not filmed yet: needs Kevin's OK to approve a demo proposal and submit its invoice.
+# Scene 11 approves the proposal and submits the invoice (demo account: Kevin's OK, Dec 11). Mark As Paid stays disabled after submitting, so payment isn't shown.
 id: TRAINING-1-service-call
 title: The Service Call With Optional Upgrades
 short_title: Service Call With Upgrades
@@ -276,10 +276,16 @@ segments:
   - scroll_to:
       role: heading
       name: Optional — Work Packages
-  - highlight:
-      role: heading
-      name: Optional — Work Packages
-      ms: 1800
+  - click:
+      role: button
+      name: plus
+      nth: 0
+  - wait: 0.6
+  - click:
+      role: button
+      name: plus
+      nth: 0
+  - wait: 0.6
   - scroll_to:
       role: heading
       name: Payment Terms
@@ -298,10 +304,59 @@ segments:
   - scroll_to:
       role: heading
       name: Authorization & Signature
+  - click:
+      role: button
+      name: Type name
+  - fill:
+      role: textbox
+      name: Full name
+      value: Kevin Butcher
+  - click:
+      role: button
+      name: Approve Proposal
+  - wait: 2
+  - click:
+      role: button
+      name: Skip
+  - wait: 1
+  - click:
+      role: button
+      name: arrow-left Return to Project
+  - click:
+      role: link
+      name: Invoice
+  - click:
+      role: link
+      name: Create
+  - wait: 2
+  - click:
+      role: textbox
+      name: Due Date *
+  - fill:
+      role: textbox
+      name: Due Date *
+      value: '2026-12-10'
+  - press: Enter
+  - click:
+      css: .ant-select-selector
+      nth: 1
+  - click:
+      css: .ant-select-dropdown .ant-select-item-option[title=Final]
+  - click:
+      role: button
+      name: Update Preview
+  - wait: 2
+  - click:
+      role: button
+      name: Submit Invoice
+  - click:
+      role: button
+      name: OK
+  - wait: 2
   - highlight:
-      role: heading
-      name: Authorization & Signature
-      ms: 1800
+      role: cell
+      name: Submitted
+      ms: 2000
 - id: s12
   narration: So that's phase one. The problem's fixed right, protection and modernization were offered at a flat
     price, and you got paid before you left, still on schedule. To get started, open the Residential Service Request

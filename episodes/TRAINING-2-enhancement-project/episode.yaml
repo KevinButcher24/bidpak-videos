@@ -1,7 +1,7 @@
 # Made by src/tools/make-training-episodes.py from the approved script (docs/scripts/TRAINING-service-call-and-enhancements.md).
 # Record on web.bidpak.com (BIDPAK_URL=https://web.bidpak.com). Each run creates a new demo project for customer Kevin Butcher.
 # timing.json is an ESTIMATE until avatar.mp4 is rendered; then run `npm run timing` and record again.
-# Approve + booking the return visit (scene 9) not filmed yet: needs Kevin's OK. The montage shows existing pages.
+# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's pick + Kevin, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).
 id: TRAINING-2-enhancement-project
 title: 'The Enhancement Project: Schedule the Next Visit'
 short_title: The Enhancement Project
@@ -253,22 +253,106 @@ segments:
       role: textbox
       name: Enter payment terms…
       ms: 2200
-  - goto: /company-calendar
-  - wait: 1.5
-  - goto: /work-orders
-  - wait: 1.5
-  - goto: /purchase-orders
-  - wait: 1.5
+  - scroll_to:
+      role: heading
+      name: Authorization & Signature
+  - click:
+      role: button
+      name: Type name
+  - fill:
+      role: textbox
+      name: Full name
+      value: Kevin Butcher
+  - click:
+      role: button
+      name: Approve Proposal
+  - wait: 2
+  - click:
+      role: button
+      name: Skip
+  - wait: 1
+  - click:
+      role: button
+      name: arrow-left Return to Project
+  - click:
+      role: link
+      name: Schedule
+  - wait: 2
+  - fill:
+      css: '[role=dialog] input[type=date]'
+      value: '2026-12-17'
+      instant: true
+  - wait: 1
+  - click:
+      role: button
+      name: KB Kevin
+  - highlight:
+      role: tablist
+      name: Smart scheduling
+      ms: 1500
+  - fill:
+      role: textbox
+      name: What the crew is there to do — shows on the job card and the work order
+      value: 'Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors'
+      instant: true
+  - click:
+      role: checkbox
+      name: Tell the Customer (Kevin Butcher) — email with a confirm link
+  - click:
+      role: button
+      name: Schedule & Notify
+  - wait: 2
 - id: s09b
   narration: 'The visit lands on the company calendar. The work order goes to the crew. The material list turns
     into a purchase order. Your techs clock their time against the job. And the deposit invoice is ready to send,
     because your payment terms are already set: a third on signing, the rest as the job is done. Collect the deposit
     before you leave the kitchen.'
   actions:
+  - goto: /work-orders
+  - wait: 1.5
+  - goto: /purchase-orders
+  - wait: 1.5
   - goto: /time-cards
   - wait: 1.5
-  - goto: /invoices
-  - wait: 1.5
+  - goto: /project
+  - click:
+      role: link
+      name: Whole-Home Enhancements
+      exact: false
+  - click:
+      role: link
+      name: Invoice
+  - click:
+      role: link
+      name: Create
+  - wait: 2
+  - fill:
+      role: spinbutton
+      name: Invoice Percentage
+      value: '33.3'
+  - click:
+      role: textbox
+      name: Due Date *
+  - fill:
+      role: textbox
+      name: Due Date *
+      value: '2026-12-10'
+  - press: Enter
+  - click:
+      role: button
+      name: Update Preview
+  - wait: 2
+  - click:
+      role: button
+      name: Submit Invoice
+  - click:
+      role: button
+      name: OK
+  - wait: 2
+  - highlight:
+      role: cell
+      name: Submitted
+      ms: 2000
   - goto: /dashboard/field
 - id: s10
   narration: Think about how most shops run today. One app for scheduling. A price book add-on, or a spreadsheet.

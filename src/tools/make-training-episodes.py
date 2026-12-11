@@ -54,6 +54,52 @@ def payment_terms(snippet):
         {"highlight": {"role": "textbox", "name": "Enter payment terms…", "ms": 2200}},
     ]
 
+# Dates are worked out when this runs (Pacific time): re-run it on the day you record.
+import datetime, zoneinfo
+TODAY = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date()
+NEXT_THU = TODAY + datetime.timedelta(days=(3 - TODAY.weekday()) % 7 or 7)
+
+def approve():
+    return [{"scroll_to": {"role": "heading", "name": "Authorization & Signature"}},
+            {"click": {"role": "button", "name": "Type name"}},
+            {"fill": {"role": "textbox", "name": "Full name", "value": "Kevin Butcher"}},
+            {"click": {"role": "button", "name": "Approve Proposal"}},
+            {"wait": 2},
+            {"click": {"role": "button", "name": "Skip"}},
+            {"wait": 1},
+            {"click": {"role": "button", "name": "arrow-left Return to Project"}}]
+
+def invoice(percent, kind):
+    acts = [{"click": {"role": "link", "name": "Invoice"}},
+            {"click": {"role": "link", "name": "Create"}},
+            {"wait": 2}]
+    if percent != 100:
+        acts += [{"fill": {"role": "spinbutton", "name": "Invoice Percentage", "value": str(percent)}}]
+    acts += [{"click": {"role": "textbox", "name": "Due Date *"}},
+             {"fill": {"role": "textbox", "name": "Due Date *", "value": TODAY.isoformat()}},
+             {"press": "Enter"}]
+    if kind != "Deposit":
+        acts += [{"click": {"css": ".ant-select-selector", "nth": 1}},
+                 {"click": {"css": f".ant-select-dropdown .ant-select-item-option[title={kind}]"}}]
+    acts += [{"click": {"role": "button", "name": "Update Preview"}}, {"wait": 2},
+             {"click": {"role": "button", "name": "Submit Invoice"}},
+             {"click": {"role": "button", "name": "OK"}},
+             {"wait": 2},
+             {"highlight": {"role": "cell", "name": "Submitted", "ms": 2000}}]
+    return acts
+
+def schedule_visit(day, scope):
+    return [{"click": {"role": "link", "name": "Schedule"}},
+            {"wait": 2},
+            {"fill": {"css": "[role=dialog] input[type=date]", "value": day.isoformat(), "instant": True}},
+            {"wait": 1},
+            {"click": {"role": "button", "name": "KB Kevin"}},   # add Kevin to Smart Schedule's crew
+            {"highlight": {"role": "tablist", "name": "Smart scheduling", "ms": 1500}},
+            {"fill": {"role": "textbox", "name": "What the crew is there to do — shows on the job card and the work order", "value": scope, "instant": True}},
+            {"click": {"role": "checkbox", "name": "Tell the Customer (Kevin Butcher) — email with a confirm link"}},
+            {"click": {"role": "button", "name": "Schedule & Notify"}},
+            {"wait": 2}]
+
 # ---------------- Video 1 ----------------
 v1 = scenes("## VIDEO 1")
 V1_ACTIONS = {
@@ -81,12 +127,10 @@ V1_ACTIONS = {
             plus("Replace Outlet — 15A, 120V, TR, USB-C"), plus("Replace Outlet — 15A, 120V, TR, USB-C"),
             {"scroll_to": {"text": "Sales Price", "exact": False}},
             {"highlight": {"text": "Sales Price", "exact": False, "ms": 2000}}],
-    # Approve, invoice and payment are left out until Kevin OKs approving a demo proposal and submitting its invoice.
     "s11": open_proposal() + [{"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}},
-                              {"highlight": {"role": "heading", "name": "Optional — Work Packages", "ms": 1800}}]
-           + payment_terms("Service Call")
-           + [{"scroll_to": {"role": "heading", "name": "Authorization & Signature"}},
-              {"highlight": {"role": "heading", "name": "Authorization & Signature", "ms": 1800}}],
+                              {"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6},
+                              {"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6}]
+           + payment_terms("Service Call") + approve() + invoice(100, "Final"),
 }
 
 def build(scn, split, actions):
@@ -123,7 +167,7 @@ HEAD = ("# Made by src/tools/make-training-episodes.py from the approved script 
         "# Record on web.bidpak.com (BIDPAK_URL=https://web.bidpak.com). Each run creates a new demo project for customer Kevin Butcher.\n"
         "# timing.json is an ESTIMATE until avatar.mp4 is rendered; then run `npm run timing` and record again.\n")
 
-write("TRAINING-1-service-call", HEAD + "# Approve / invoice / payment (scene 11) not filmed yet: needs Kevin's OK to approve a demo proposal and submit its invoice.\n",
+write("TRAINING-1-service-call", HEAD + "# Scene 11 approves the proposal and submits the invoice (demo account: Kevin's OK, Dec 11). Mark As Paid stays disabled after submitting, so payment isn't shown.\n",
       {"title": "The Service Call With Optional Upgrades", "short_title": "Service Call With Upgrades", "project_type": "Service"},
       build(v1, {4}, V1_ACTIONS))
 
@@ -145,12 +189,13 @@ V2_ACTIONS = {
                               {"highlight": {"role": "heading", "name": "Optional — Work Packages", "ms": 2500}}],
     "s08": [{"click": {"role": "button", "name": "plus", "nth": 0}}, {"wait": 0.6}] * 4
            + [{"scroll_to": {"text": "Grand Total", "exact": False}}, {"highlight": {"text": "Grand Total", "exact": False, "ms": 2500}}],
-    # Approve + booking the return visit are left out until Kevin OKs them; the montage shows the existing pages.
-    "s09a": payment_terms("Residential | Project Billing")
-            + [{"goto": "/company-calendar"}, {"wait": 1.5}, {"goto": "/work-orders"}, {"wait": 1.5},
-               {"goto": "/purchase-orders"}, {"wait": 1.5}],
-    "s09b": [{"goto": "/time-cards"}, {"wait": 1.5}, {"goto": "/invoices"}, {"wait": 1.5}, {"goto": "/dashboard/field"}],
+    "s09a": payment_terms("Residential | Project Billing") + approve()
+            + schedule_visit(NEXT_THU, "Whole-home enhancements: panel, outlets, surge protection, smoke/CO detectors"),
+    "s09b": [{"goto": "/work-orders"}, {"wait": 1.5}, {"goto": "/purchase-orders"}, {"wait": 1.5},
+             {"goto": "/time-cards"}, {"wait": 1.5}, {"goto": "/project"},
+             {"click": {"role": "link", "name": "Whole-Home Enhancements", "exact": False}}]
+            + invoice(33.3, "Deposit") + [{"goto": "/dashboard/field"}],
 }
-write("TRAINING-2-enhancement-project", HEAD + "# Approve + booking the return visit (scene 9) not filmed yet: needs Kevin's OK. The montage shows existing pages.\n",
+write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's pick + Kevin, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
       {"title": "The Enhancement Project: Schedule the Next Visit", "short_title": "The Enhancement Project", "project_type": "Residential"},
       build(v2, {9}, V2_ACTIONS))
