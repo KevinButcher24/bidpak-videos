@@ -93,7 +93,7 @@ def schedule_visit(day, scope):
             {"wait": 2},
             {"fill": {"css": "[role=dialog] input[type=date]", "value": day.isoformat(), "instant": True}},
             {"wait": 1},
-            {"click": {"role": "button", "name": "KB Kevin"}},   # add Kevin to Smart Schedule's crew
+            {"click": {"role": "tab", "nth": 0, "within": {"role": "tablist", "name": "Smart scheduling"}}},   # Smart Schedule's first plan (no crew conflicts)
             {"highlight": {"role": "tablist", "name": "Smart scheduling", "ms": 1500}},
             {"fill": {"role": "textbox", "name": "What the crew is there to do — shows on the job card and the work order", "value": scope, "instant": True}},
             {"click": {"role": "checkbox", "name": "Tell the Customer (Kevin Butcher) — email with a confirm link"}},
@@ -196,6 +196,6 @@ V2_ACTIONS = {
              {"click": {"role": "link", "name": "P-26-", "exact": False}}]   # newest project is listed first
             + invoice(33.3, "Deposit") + [{"goto": "/dashboard/field"}],
 }
-write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's pick + Kevin, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
+write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's first plan, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
       {"title": "The Enhancement Project: Schedule the Next Visit", "short_title": "The Enhancement Project", "project_type": "Residential"},
       build(v2, {9}, V2_ACTIONS))
