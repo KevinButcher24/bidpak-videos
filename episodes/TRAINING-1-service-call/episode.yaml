@@ -185,6 +185,17 @@ segments:
   actions:
   - scroll_to:
       role: row
+      name: Standard Service Call Minimum
+      exact: false
+  - click:
+      role: button
+      name: plus
+      within:
+        role: row
+        name: Standard Service Call Minimum
+        exact: false
+  - scroll_to:
+      role: row
       name: Replace Outlet — 15A, 120V, TR, GFCI
       exact: false
   - click:
