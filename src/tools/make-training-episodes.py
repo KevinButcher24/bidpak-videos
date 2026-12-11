@@ -165,7 +165,7 @@ def timing(segs):
     return out
 
 COMMON = {"avatar_look_id": "c2c4967829c948548fe8e0de421ef08a",   # grey cap (Kevin's pick for the training videos, Dec 11)
-          "face_zoom": 0.70, "face_y": 0.36,                          # same bubble framing as the teaser
+          "face_zoom": 0.83, "face_y": 0.42,   # shirt runs to the rim (0.70 showed the frame edge at the shoulders)
           "voice_id": "3a92fcc3e11a4e759eed06eb80ebb4df", "voice_speed": 0.9, "series": "BidPak Training"}
 HEYGEN = {"TRAINING-1-service-call": "b920f53212e96529fd816b74413b560e",
           "TRAINING-2-enhancement-project": "a0472e39d1f809378ca1ab8013460cab"}
