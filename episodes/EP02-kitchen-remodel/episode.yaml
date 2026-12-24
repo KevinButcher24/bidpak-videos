@@ -1,0 +1,60 @@
+# DRAFT, Dec 24, 2026: script waiting for Kevin's approval. Do not render yet.
+# Scope based on a past BidPak kitchen proposal (assembly names only, no customer details).
+# Still to do on web.bidpak.com: confirm assembly names, star them as Favorites, map click paths (actions).
+id: EP02-kitchen-remodel
+title: "How To Bid That? Kitchen Remodel"
+short_title: "Kitchen Remodel"
+series: "How To Bid That?"
+project_type: Residential
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a   # grey cap
+face_zoom: 0.83
+face_y: 0.42
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+highlight_words: ["demo,", "circuit.", "profit."]
+segments:
+  - id: s1
+    narration: >
+      Hey everybody, it's Kevin with BidPak. Today we're bidding a kitchen remodel.
+      It's a great job to land, and an easy one to lose money on. I'll show you
+      the three spots where most electricians come up short.
+    actions: []
+  - id: s2
+    narration: >
+      I start a new project and add a work package called Kitchen. Then I go to the
+      catalog and pull in my counter outlets. Twenty amp, tamper resistant, with
+      the box, the wire and the labor already built in.
+    actions: []   # Kitchen Counter Outlet — 20A, TR, NMB, Duplex; type the count
+  - id: s3
+    narration: >
+      Money spot number one is the appliances. Don't price them like regular outlets.
+      The range, the microwave and the dishwasher each get their own circuit, with
+      a run all the way back to the panel. So I add each one as its own line, and
+      every foot of wire gets counted.
+    actions: []   # Range Outlet — 40A; Home Run — 40A, 75 Ft; Microwave Circuit — 20A, 50 Ft; Dishwasher Outlet — 15A
+  - id: s4
+    narration: >
+      Money spot number two is the work nobody sees. The demo, and fishing wire
+      through finished walls. In a remodel, that's where your hours go. If it's not
+      in the bid, it comes right out of your profit. So I add demo time and wire
+      fishing, set the count, and the price updates right away.
+    actions: []   # Demolition — 15 Minutes; Fish Wire — NMB; type the counts
+  - id: s5
+    narration: >
+      That's the whole kitchen take-off. A few clicks, and I never had to guess
+      at my hours.
+    actions: []   # highlight Labor / Project Cost / Sales Price
+  - id: s6
+    narration: >
+      Money spot number three is options. Homeowners love under-cabinet lighting, but
+      they won't always ask for it. So I add LED tape light and new dimmers as an
+      option. They can add it right on the proposal, see the new total, and sign
+      on screen.
+    actions: []   # new work package marked Option: LED Tape Light (Dimmable); Replace Dimmer — 1-Pole, Decora
+  - id: s7
+    narration: >
+      And once the take-off's done, BidPak does the rest. The labor, the pricing and
+      the proposal are already built. So that's a kitchen remodel, bid complete,
+      with nothing left on the table. Try it on your next remodel. That's how you
+      bid it with BidPak. See you on the next one.
+    actions: []   # Proposal tab, click to add the option, Grand Total
