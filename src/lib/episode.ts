@@ -29,6 +29,7 @@ export interface Episode {
   heygen_video_id?: string;  // the HeyGen render avatar.mp4 came from
   project_type?: string;
   cta?: string;
+  outro_series?: boolean;    // also show the series name on the outro card
   caption_rewrites?: Record<string, string>;
   highlight_words?: string[];
   protect?: Rect[];          // areas the bubble must never cover (e.g. BidPak totals panel)

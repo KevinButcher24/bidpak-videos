@@ -1,11 +1,15 @@
 # Script approved by Kevin, Dec 24, 2026.
 # Avatar render: vertical 9:16, 1080p, the look's own white background, motion "less" (as heygen_video_id below).
 # Scope based on a past BidPak kitchen proposal (assembly names only, no customer details).
-# Still to do on web.bidpak.com: confirm assembly names, star them as Favorites, map click paths (actions).
+# Click paths mapped on web.bidpak.com (demo company JayDreaming Electrical), Dec 25, 2026. Record with BIDPAK_URL=https://web.bidpak.com.
+# Seven items are starred (Favorites shows only seven, page 2 doesn't open). Fish Wire is NOT starred: it's found by a search in s4.
+# The three appliance circuits already include the outlet AND the full wire run to the panel, so no separate home run (that would double count).
+# The project tabs (Design, Proposal...) are hidden for this login, so the clicks use `goto: /project/{project}/...` instead.
 id: EP02-kitchen-remodel
 title: "How To Bid That? Kitchen Remodel"
 short_title: "Kitchen Remodel"
 series: "How To Bid That?"
+outro_series: true   # series name on the outro card too
 project_type: Residential
 avatar_look_id: c2c4967829c948548fe8e0de421ef08a   # grey cap
 face_zoom: 0.83
@@ -13,50 +17,169 @@ face_y: 0.42
 voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
 voice_speed: 0.9
 heygen_video_id: 20d3387c4d537e147b2ad2c9cc299381
+protect:
+  - { x: 1530, y: 212, w: 320, h: 58 }   # take-off totals (Labor / Project Cost / Sales Price) at page size 110%
 highlight_words: ["demo,", "circuit.", "profit."]
+
+# Off camera before filming: page size 110% (keeps the take-off rows clear of the bubble), then the plain New Project screens.
+setup:
+  - goto: /new/project
+  - click: { role: button, name: "Make The Page Smaller" }
+  - click: { role: button, name: "Residential" }
+  - click: { role: link, name: "New Customer" }
+  - click: { role: link, name: "Individual" }
+  - fill: { role: textbox, name: "Name", value: "Maple Lane Residence" }   # invented customer
+  - click: { role: button, name: "Submit right" }
+  - hover: { text: "Billing Address", exact: false }
+  - click: { role: button, name: "Skip right" }
+  - hover: { role: heading, name: "Choose from a template?" }
+  - click: { role: button, name: "Skip right" }
+  - hover: { role: textbox, name: "Project Name" }
+  - fill: { role: textbox, name: "* City", value: "Snoqualmie" }
+  - fill: { role: textbox, name: "* State", value: "WA" }
+  - fill: { role: textbox, name: "* Zip", value: "98065" }
+
+# After recording (not filmed): delete only this demo project and its invented customer.
+cleanup:
+  - goto: /project
+  - click: { role: link, name: "P-", exact: false, within: { role: row, name: "Maple Lane Kitchen Remodel", exact: false }, timeout: 15 }
+  - click: { role: button, name: "delete Delete Project" }
+  - click: { role: button, name: "OK" }
+  - wait: 1
+  - goto: /customer
+  - click: { role: link, name: "Maple Lane Residence", timeout: 15 }
+  - click: { role: button, name: "delete Delete Customer" }
+  - click: { role: button, name: "OK" }
+  - wait: 1
+
 segments:
   - id: s1
     narration: >
       Hey everybody, it's Kevin with BidPak. Today we're bidding a kitchen remodel.
       It's a great job to land, and an easy one to lose money on. I'll show you
       the three spots where most electricians come up short.
-    actions: []
+    focus: { x: 600, y: 70, w: 780, h: 650 }
+    actions:
+      - highlight: { role: textbox, name: "Project Name", ms: 1500 }
+      - wait: 1.5
+      - fill: { role: textbox, name: "Project Name", value: "Maple Lane Kitchen Remodel" }
+      - wait: 2
+      - click: { role: button, name: "Submit" }
+      - goto: "/project/{project}/design?tab=2"
+      - zoom: { x: 0, y: 0, w: 1920, h: 1080 }
   - id: s2
     narration: >
       I start a new project and add a work package called Kitchen. Then I go to the
       catalog and pull in my counter outlets. Twenty amp, tamper resistant, with
       the box, the wire and the labor already built in.
-    actions: []   # Kitchen Counter Outlet — 20A, TR, NMB, Duplex; type the count
+    focus: { x: 150, y: 170, w: 760, h: 630 }
+    actions:
+      - wait: 0.5
+      - click: { role: button, name: "Add Work Package" }
+      - zoom: { x: 476, y: 10, w: 968, h: 400 }
+      - fill: { role: textbox, name: "Work Package", exact: false, value: "Kitchen" }
+      - click: { role: button, name: "Submit", within: { role: dialog } }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { text: "Favorites", within: { role: dialog } }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Kitchen Counter Outlet", exact: false }, timeout: 15 }
+      - zoom: { x: 1130, y: 200, w: 730, h: 600 }
+      - fill: { role: spinbutton, within: { role: row, name: "Kitchen Counter Outlet", exact: false }, value: "6" }
+      - press: Tab
   - id: s3
     narration: >
       Money spot number one is the appliances. Don't price them like regular outlets.
       The range, the microwave and the dishwasher each get their own circuit, with
       a run all the way back to the panel. So I add each one as its own line, and
       every foot of wire gets counted.
-    actions: []   # Range Outlet — 40A; Home Run — 40A, 75 Ft; Microwave Circuit — 20A, 50 Ft; Dishwasher Outlet — 15A
+    focus: { x: 150, y: 170, w: 760, h: 630 }
+    actions:
+      - wait: 3
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Electric Range Circuit — 40A", exact: false }, timeout: 15 }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Microwave Circuit", exact: false }, timeout: 15 }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Dishwasher Circuit", exact: false }, timeout: 15 }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
+      - highlight: { role: button, name: "Electric Range Circuit", exact: false, ms: 1300 }
   - id: s4
     narration: >
       Money spot number two is the work nobody sees. The demo, and fishing wire
       through finished walls. In a remodel, that's where your hours go. If it's not
       in the bid, it comes right out of your profit. So I add demo time and wire
       fishing, set the count, and the price updates right away.
-    actions: []   # Demolition — 15 Minutes; Fish Wire — NMB; type the counts
+    focus: { x: 150, y: 170, w: 760, h: 630 }
+    actions:
+      - wait: 0.5
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Demolition — 15 Minutes", exact: false }, timeout: 15 }
+      - zoom: { x: 1130, y: 200, w: 730, h: 600 }
+      - fill: { role: spinbutton, within: { role: row, name: "Demolition — 15 Minutes", exact: false }, value: "8" }
+      - press: Tab
+      - click: { role: button, name: "Add Assembly" }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - fill: { css: ".ant-modal-body input.ant-input", value: "Fish Wire" }
+      - press: Enter
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Fish Wire — NMB", exact: false }, timeout: 15 }
+      - zoom: { x: 1130, y: 200, w: 730, h: 600 }
+      - fill: { role: spinbutton, within: { role: row, name: "Fish Wire — NMB", exact: false }, value: "40" }
+      - press: Tab
   - id: s5
     narration: >
       That's the whole kitchen take-off. A few clicks, and I never had to guess
       at my hours.
-    actions: []   # highlight Labor / Project Cost / Sales Price
+    focus: { x: 1130, y: 200, w: 730, h: 600 }
+    bubble: right
+    actions:
+      - highlight: { css: "[class*=ProposalTotals]", ms: 1000 }
+      - click: { role: button, name: "Add Work Package" }
+      - zoom: { x: 476, y: 10, w: 968, h: 400 }
+      - fill: { role: textbox, name: "Work Package", exact: false, value: "Under-Cabinet Lighting" }
+      - click: { role: button, name: "Submit", within: { role: dialog } }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
   - id: s6
     narration: >
       Money spot number three is options. Homeowners love under-cabinet lighting, but
       they won't always ask for it. So I add LED tape light and new dimmers as an
       option. They can add it right on the proposal, see the new total, and sign
       on screen.
-    actions: []   # new work package marked Option: LED Tape Light (Dimmable); Replace Dimmer — 1-Pole, Decora
+    focus: { x: 150, y: 170, w: 760, h: 630 }
+    bubble: right
+    actions:
+      - click: { role: img, name: "right", nth: 0 }   # fold the finished Kitchen package
+      - click: { role: button, name: "Add Assembly", nth: 0 }
+      - zoom: { x: 476, y: 16, w: 968, h: 800 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Diode LED", exact: false }, timeout: 15 }
+      - zoom: { x: 150, y: 170, w: 760, h: 630 }
+      - click: { role: button, name: "Add Assembly", nth: 0 }
+      - zoom: { x: 476, y: 16, w: 968, h: 972 }
+      - click: { role: button, name: "plus Add", within: { role: row, name: "Replace Dimmer — 1-Pole, Decora", exact: false }, timeout: 15 }
+      - zoom: { x: 1130, y: 200, w: 730, h: 600 }
+      - fill: { role: spinbutton, within: { role: row, name: "Replace Dimmer", exact: false }, value: "2" }
+      - press: Tab
+      - click: { role: switch, name: "Optional", nth: 1 }
+      - goto: "/project/{project}/proposal/1?type=Proposal"
+      - zoom: { x: 522, y: 200, w: 946, h: 790 }
+      - click: { role: switch, name: "Customer View", exact: false }
+      - scroll_to: { role: heading, name: "Optional — Work Packages" }
+      - click: { role: button, name: "plus", nth: 0 }        # the homeowner adds the option
   - id: s7
     narration: >
       And once the take-off's done, BidPak does the rest. The labor, the pricing and
       the proposal are already built. So that's a kitchen remodel, bid complete,
       with nothing left on the table. Try it on your next remodel. That's how you
       bid it with BidPak. See you on the next one.
-    actions: []   # Proposal tab, click to add the option, Grand Total
+    focus: { x: 522, y: 200, w: 946, h: 790 }
+    bubble: right
+    actions:
+      - highlight: { text: "Grand Total", exact: false, ms: 1800 }
+      - scroll_to: { text: "Grand Total", exact: false }   # stops above the footer (company address)
+      - hover: { text: "Sign here using your finger or mouse" }   # shows the signature box; nothing is signed or submitted

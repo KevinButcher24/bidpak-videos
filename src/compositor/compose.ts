@@ -226,9 +226,9 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const cta = ep.cta ?? BRAND.defaultCta;
   const series = ep.series ?? BRAND.showName;
   jobs.push({ html: A.introHtml(1920, 1080, ep.title, logo, series), width: 1920, height: 1080, out: png("intro_16x9.png") });
-  jobs.push({ html: A.outroHtml(1920, 1080, cta, logo), width: 1920, height: 1080, out: png("outro_16x9.png") });
+  jobs.push({ html: A.outroHtml(1920, 1080, cta, logo, ep.outro_series ? series : undefined), width: 1920, height: 1080, out: png("outro_16x9.png") });
   jobs.push({ html: A.introHtml(1080, 1920, ep.title, logo, series), width: 1080, height: 1920, out: png("intro_9x16.png") });
-  jobs.push({ html: A.outroHtml(1080, 1920, cta, logo), width: 1080, height: 1920, out: png("outro_9x16.png") });
+  jobs.push({ html: A.outroHtml(1080, 1920, cta, logo, ep.outro_series ? series : undefined), width: 1080, height: 1920, out: png("outro_9x16.png") });
   jobs.push({ html: A.maskHtml(L.bubble), width: L.bubble, height: L.bubble, out: png("mask_l.png") });
   jobs.push({ html: A.ringHtml(L.bubble, L.ringPad), width: L.bubble + 2 * L.ringPad, height: L.bubble + 2 * L.ringPad, out: png("ring_l.png") });
   jobs.push({ html: A.maskHtml(V.bubble), width: V.bubble, height: V.bubble, out: png("mask_v.png") });

@@ -1,6 +1,6 @@
 # Project status (handoff between sessions)
 
-_Last updated: Dec 9, 2026_
+_Last updated: Dec 25, 2026_
 
 ## Done
 - Pipeline built: timing, recorder, compositor, QA, `run-episode.sh` (see README).
@@ -53,3 +53,33 @@ because he wants the new UI in them. When it's live:
   Plan: run from Kevin's computer (Claude desktop app / Remote Control), `BIDPAK_URL=https://web.bidpak.com npm run login:google`,
   Kevin signs in in the Chrome window, then record there.
 - Needs an approved project with stages and crew assigned (no new users: invites send emails).
+
+## EP02 Kitchen Remodel (Dec 25, 2026)
+- Recorded on web.bidpak.com (demo company JayDreaming Electrical) with the approved script and the grey cap render. Click paths, setup and
+  cleanup are in `episodes/EP02-kitchen-remodel/episode.yaml`. Rebuild: `BIDPAK_URL=https://web.bidpak.com ./run-episode.sh EP02-kitchen-remodel`
+  (needs avatar.mp4 from HeyGen, id in episode.yaml).
+- Numbers on screen: take-off 13.34 hrs, $1,883.90 cost, $2,622.00 price; lighting option $1,718.05; proposal total $4,340.05.
+- Invented customer "Maple Lane Residence" and project "Maple Lane Kitchen Remodel"; cleanup deletes both. Nothing is signed or submitted.
+
+### Catalog items used vs. the old proposal's names
+| Planned | Used | Why |
+|---|---|---|
+| Kitchen Counter Outlet — 20A, TR, NMB, Duplex | same, count 6 | exact match |
+| Range Outlet 40A + Home Run 40A 75 Ft | Electric Range Circuit — 40A, 240V, NMB, 75 Ft | one line with the outlet and the full run; adding a home run would double count |
+| Microwave Circuit — 20A, TR, NMB, Decora, 50 Ft | same | exact match |
+| Dishwasher Outlet — 15A, Cord Connected | Dishwasher Circuit — 20A, TR, NMB, Decora, 50 Ft | the outlet has no run to the panel; the script says it does |
+| Demolition — 15 Minutes | same, count 8 | the catalog counts it as 12 minutes, so 8 = 1.6 hrs |
+| Fish Wire — NMB | Fish Wire — NMB, Per Ft, count 40 | exact match |
+| LED Tape Light (dimmable) | Diode LED — Under Cabinet Tape Light, 3000K (4 Cabinets, 25 FT) | complete kit, includes its own dimmer |
+| Replace Dimmer — 1-Pole, Decora | same, count 2 | for the kitchen's other lights |
+
+### web.bidpak.com things to know
+- **Project tabs are hidden for this login** (Details / Design / Proposal...). The tab row is filtered by the team member's role, and this login's
+  team role comes back empty although the user is an Admin. The pages work, so click paths use `goto: "/project/{project}/proposal"` (new in the recorder:
+  `{project}` = the open project).
+- **Some catalog searches fail** with "Unexpected server error: Cannot return null for non-nullable field Assembly.symbol" (e.g. "LED Tape Light",
+  "Dishwasher Circuit"). One catalog item without a symbol breaks every search that finds it. One-word searches often get around it.
+- **Favorites shows 7 per page and page 2 doesn't open.** Seven EP02 items are starred on the demo account.
+- One search in the catalog pop-up left a blank page (seen once, not repeated).
+- A "zz Retired" assembly shows up when searching "Kitchen Counter Outlet". A 32-character work package name kept Submit greyed out (22 was fine).
+- Page size (top right) is 110% in EP02 so the take-off rows stay clear of the bubble.
