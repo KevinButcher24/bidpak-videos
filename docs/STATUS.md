@@ -55,6 +55,9 @@ because he wants the new UI in them. When it's live:
 - Needs an approved project with stages and crew assigned (no new users: invites send emails).
 
 ## EP02 Kitchen Remodel (Dec 25, 2026)
+- **Both cuts built and sent to Kevin; waiting for his feedback.** QA passed, 1:50 long, fastest screen stretch 1.18x (s6). Not published.
+- After the last take, the click that adds the option was moved from s6 to s7 by editing screen-timing.json; episode.yaml matches, but that exact
+  order (and the new cleanup wait) hasn't been recorded from scratch yet. After any run, check that the demo project and customer are gone.
 - Recorded on web.bidpak.com (demo company JayDreaming Electrical) with the approved script and the grey cap render. Click paths, setup and
   cleanup are in `episodes/EP02-kitchen-remodel/episode.yaml`. Rebuild: `BIDPAK_URL=https://web.bidpak.com ./run-episode.sh EP02-kitchen-remodel`
   (needs avatar.mp4 from HeyGen, id in episode.yaml).

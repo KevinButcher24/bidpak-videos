@@ -45,12 +45,12 @@ cleanup:
   - click: { role: link, name: "P-", exact: false, within: { role: row, name: "Maple Lane Kitchen Remodel", exact: false }, timeout: 15 }
   - click: { role: button, name: "delete Delete Project" }
   - click: { role: button, name: "OK" }
-  - wait: 1
+  - hover: { role: heading, name: "Projects" }    # back on the list = the delete has finished
   - goto: /customer
   - click: { role: link, name: "Maple Lane Residence", timeout: 15 }
   - click: { role: button, name: "delete Delete Customer" }
   - click: { role: button, name: "OK" }
-  - wait: 1
+  - hover: { role: heading, name: "Customers" }
 
 segments:
   - id: s1
@@ -170,7 +170,6 @@ segments:
       - zoom: { x: 522, y: 200, w: 946, h: 790 }
       - click: { role: switch, name: "Customer View", exact: false }
       - scroll_to: { role: heading, name: "Optional — Work Packages" }
-      - click: { role: button, name: "plus", nth: 0 }        # the homeowner adds the option
   - id: s7
     narration: >
       And once the take-off's done, BidPak does the rest. The labor, the pricing and
@@ -180,6 +179,7 @@ segments:
     focus: { x: 522, y: 200, w: 946, h: 790 }
     bubble: right
     actions:
+      - click: { role: button, name: "plus", nth: 0 }        # the homeowner adds the option
       - highlight: { text: "Grand Total", exact: false, ms: 1800 }
       - scroll_to: { text: "Grand Total", exact: false }   # stops above the footer (company address)
       - hover: { text: "Sign here using your finger or mouse" }   # shows the signature box; nothing is signed or submitted
