@@ -57,7 +57,22 @@ function screenToVoice(t: number, st: ScreenTiming, timing: Seg[]) {
 
 // ---------- stages ----------
 
-function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): { filter: string; st: ScreenTiming | null } {
+interface Cut { seg: number; input: number; dur: number; align: "start" | "end" }
+
+/** Cutaway clips in episode.yaml, as extra ffmpeg inputs numbered from firstInput. */
+function cutaways(ep: Episode, p: Paths, firstInput: number): { cuts: Cut[]; args: string[] } {
+  const cuts: Cut[] = [], args: string[] = [];
+  ep.segments.forEach((s, i) => {
+    if (!s.cutaway) return;
+    const file = path.join(p.dir, s.cutaway.file);
+    if (!fs.existsSync(file)) throw new Error(`Cutaway clip ${s.cutaway.file} (segment ${s.id}) not found in ${path.relative(p.root, p.dir)}`);
+    cuts.push({ seg: i, input: firstInput + cuts.length, dur: duration(file), align: s.cutaway.align ?? "end" });
+    args.push("-i", file);
+  });
+  return { cuts, args };
+}
+
+function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[], cuts: Cut[] = []): { filter: string; st: ScreenTiming | null } {
   const base = `scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=${BRAND.navy},fps=${FPS},setsar=1`;
   if (!fs.existsSync(p.screenTiming)) {
     warnings.push("No screen-timing.json: screen.mp4 used as-is from the start (fine for tests, not for real episodes).");
@@ -70,7 +85,10 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): {
   parts.push(`[0:v]${base},split=${n}${timing.map((_, i) => `[s${i}]`).join("")}`);
   timing.forEach((v, i) => {
     const s = st.segments[i];
-    const sd = s.end - s.start, vd = v.end - v.start;
+    const cut = cuts.find(c => c.seg === i);
+    const segVd = v.end - v.start;
+    const cd = cut ? Math.min(cut.dur, segVd) : 0;
+    const sd = s.end - s.start, vd = segVd - cd;   // the screen fills what the cutaway doesn't
     let chain = `[s${i}]trim=start=${f3(s.start)}:end=${f3(s.end)},setpts=PTS-STARTPTS`;
     if (sd > vd + 0.02) {
       chain += `,setpts=PTS*${f3(vd / sd)}`;
@@ -78,8 +96,16 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[]): {
     } else if (sd < vd) {
       chain += `,tpad=stop_mode=clone:stop_duration=${f3(vd - sd + 0.1)}`;
     }
-    chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
+    if (!cut) {
+      chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
+      parts.push(chain);
+      return;
+    }
+    chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[rs${i}]`;
     parts.push(chain);
+    parts.push(`[${cut.input}:v]${base},trim=duration=${f3(cd)},setpts=PTS-STARTPTS[rc${i}]`);
+    const order = cut.align === "start" ? `[rc${i}][rs${i}]` : `[rs${i}][rc${i}]`;
+    parts.push(`${order}concat=n=2:v=1:a=0,trim=duration=${f3(segVd)},setpts=PTS-STARTPTS[r${i}]`);
   });
   parts.push(`${timing.map((_, i) => `[r${i}]`).join("")}concat=n=${n}:v=1:a=0,trim=duration=${f3(D)},setpts=PTS-STARTPTS[scr]`);
   return { filter: parts.join(";"), st };
@@ -122,9 +148,36 @@ function captionTrack(dir: string, caps: Caption[], D: number, jobs: RenderJob[]
   return list;
 }
 
-function bubbleChain(input: string, face: { x: number; y: number; size: number }, d: number, maskIn: string, label: string) {
+interface Crop { x: number; y: number; size: number; pad: number; padColor?: string }
+
+/** Square crop around the face; zoom < 1 widens it, filling any area past the frame with the background colour. */
+function faceCrop(face: { x: number; y: number; size: number; face?: number[] }, zoom: number, w: number, h: number, faceY?: number): Crop {
+  if (!zoom || zoom >= 1) return { x: face.x, y: face.y, size: face.size, pad: 0 };
+  const size = Math.round(face.size / zoom / 2) * 2;
+  const [cx, cy] = face.face ?? [face.x + face.size / 2, face.y + face.size / 2];
+  // Face centre height in the bubble (0 top, 1 bottom); default keeps it where the unzoomed crop had it.
+  const ry = faceY ?? (cy - face.y) / face.size;
+  const pad = Math.max(0, Math.ceil((size - w) / 2 / 2) * 2);
+  const x = Math.min(Math.max(Math.round(cx - size / 2) + pad, 0), w + 2 * pad - size);
+  const y = Math.min(Math.max(Math.round(cy - ry * size), 0), Math.max(h - size, 0));
+  return { x, y, size: Math.min(size, h), pad };
+}
+
+/** Colour of the avatar's top-left corner (its backdrop), as 0xRRGGBB. */
+function backgroundColour(avatar: string, tmp: string) {
+  ffmpeg(["-ss", "1", "-i", avatar, "-frames:v", "1", "-vf", "crop=16:16:8:8,scale=1:1:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", tmp]);
+  const [r, g, b] = fs.readFileSync(tmp);
+  return "0x" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+}
+
+function cropFilter(c: Crop) {
+  const pad = c.pad ? `pad=iw+${2 * c.pad}:ih:${c.pad}:0:color=${c.padColor ?? BRAND.keyGreen},` : "";
+  return `${pad}crop=${c.size}:${c.size}:${c.x}:${c.y}`;
+}
+
+function bubbleChain(input: string, face: Crop, d: number, maskIn: string, label: string) {
   return `color=c=${BRAND.navy}:s=${d}x${d}:r=${FPS}[bg_${label}];` +
-    `${input}fps=${FPS},crop=${face.size}:${face.size}:${face.x}:${face.y},scale=${d}:${d}:flags=lanczos,chromakey=${BRAND.keyGreen}:0.10:0.06[fk_${label}];` +
+    `${input}fps=${FPS},${cropFilter(face)},scale=${d}:${d}:flags=lanczos,chromakey=${BRAND.keyGreen}:0.10:0.06[fk_${label}];` +
     `[bg_${label}][fk_${label}]overlay=shortest=1,format=yuva420p[fb_${label}];` +
     `${maskIn}format=gray,scale=${d}:${d}[m_${label}];[fb_${label}][m_${label}]alphamerge[${label}]`;
 }
@@ -156,8 +209,11 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const faceFile = path.join(p.work, "face.json");
   if (!fs.existsSync(faceFile) || fs.statSync(faceFile).mtimeMs < fs.statSync(p.avatar).mtimeMs)
     console.log(run(python(), ["src/compositor/detect_face.py", p.avatar, faceFile]).trim());
-  const face = readJson<{ x: number; y: number; size: number; frames_with_face: number }>(faceFile);
-  if (face.frames_with_face < 10) warnings.push(`Face found in only ${face.frames_with_face}/30 frames: check the bubble framing.`);
+  const faceRaw = readJson<{ x: number; y: number; size: number; face?: number[]; frames_with_face: number }>(faceFile);
+  const [avW, avH] = run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p.avatar]).trim().split(",").map(Number);
+  const face = faceCrop(faceRaw, ep.face_zoom ?? 1, avW, avH, ep.face_y);
+  if (face.pad) face.padColor = backgroundColour(p.avatar, path.join(p.work, "bg-sample.rgb"));
+  if (faceRaw.frames_with_face < 10) warnings.push(`Face found in only ${faceRaw.frames_with_face}/30 frames: check the bubble framing.`);
 
   // Captions
   const caps = buildCaptions(words, { rewrites: ep.caption_rewrites, highlight: ep.highlight_words });
@@ -168,15 +224,16 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const jobs: RenderJob[] = [];
   const png = (name: string) => path.join(assets, name);
   const cta = ep.cta ?? BRAND.defaultCta;
-  jobs.push({ html: A.introHtml(1920, 1080, ep.title, logo), width: 1920, height: 1080, out: png("intro_16x9.png") });
-  jobs.push({ html: A.outroHtml(1920, 1080, cta, logo), width: 1920, height: 1080, out: png("outro_16x9.png") });
-  jobs.push({ html: A.introHtml(1080, 1920, ep.title, logo), width: 1080, height: 1920, out: png("intro_9x16.png") });
-  jobs.push({ html: A.outroHtml(1080, 1920, cta, logo), width: 1080, height: 1920, out: png("outro_9x16.png") });
+  const series = ep.series ?? BRAND.showName;
+  jobs.push({ html: A.introHtml(1920, 1080, ep.title, logo, series), width: 1920, height: 1080, out: png("intro_16x9.png") });
+  jobs.push({ html: A.outroHtml(1920, 1080, cta, logo, ep.outro_series ? series : undefined), width: 1920, height: 1080, out: png("outro_16x9.png") });
+  jobs.push({ html: A.introHtml(1080, 1920, ep.title, logo, series), width: 1080, height: 1920, out: png("intro_9x16.png") });
+  jobs.push({ html: A.outroHtml(1080, 1920, cta, logo, ep.outro_series ? series : undefined), width: 1080, height: 1920, out: png("outro_9x16.png") });
   jobs.push({ html: A.maskHtml(L.bubble), width: L.bubble, height: L.bubble, out: png("mask_l.png") });
   jobs.push({ html: A.ringHtml(L.bubble, L.ringPad), width: L.bubble + 2 * L.ringPad, height: L.bubble + 2 * L.ringPad, out: png("ring_l.png") });
   jobs.push({ html: A.maskHtml(V.bubble), width: V.bubble, height: V.bubble, out: png("mask_v.png") });
   jobs.push({ html: A.ringHtml(V.bubble, V.ringPad, 7), width: V.bubble + 2 * V.ringPad, height: V.bubble + 2 * V.ringPad, out: png("ring_v.png") });
-  jobs.push({ html: A.verticalBgHtml(ep.short_title, logo), width: 1080, height: 1920, out: png("vertical_bg.png") });
+  jobs.push({ html: A.verticalBgHtml(ep.short_title, logo, series), width: 1080, height: 1920, out: png("vertical_bg.png") });
   const capL = captionTrack(path.join(assets, "cap_l"), caps, D, jobs, 1920, 1080, { fontSize: L.capFont, bottomY: L.capBottom });
   const capV = captionTrack(path.join(assets, "cap_v"), caps, D, jobs, 1080, 1920, { fontSize: V.capFont, centerY: V.capCenter });
   console.log(`Rendering ${jobs.length} graphics…`);
@@ -189,7 +246,8 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   // ----- Landscape -----
   if (opts.only !== "9x16") {
     const out = path.join(p.out, `${p.epNum}_16x9.mp4`);
-    const scr = screenFilter(p, timing, D, warnings);
+    const cutL = cutaways(ep, p, 8);
+    const scr = screenFilter(p, timing, D, warnings, cutL.cuts);
     const bx = L.w - L.margin - L.bubble, by = L.h - L.margin - L.bubble, leftX = L.margin;
     const bubbleBox: Rect = { x: bx - 20, y: by - 20, w: L.bubble + 40, h: L.bubble + 40 };
     const sides = ep.segments.map(s => {
@@ -202,7 +260,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     sides.forEach((side, i) => side === "left" && console.log(`  bubble bottom-left during ${ep.segments[i].id} (keeps the corner clear)`));
     const xKeys = timing.map((t, i) => ({ t: t.start, v: sides[i] === "left" ? leftX : bx }));
     const xExpr = easedExpr(xKeys, "t", 0.25);
-    const intro = cardIn(png("intro_16x9.png"), INTRO, true, false, 1920, 1080, "intro", 5);
+    const intro = cardIn(png("intro_16x9.png"), INTRO, false, false, 1920, 1080, "intro", 5);
     const outro = cardIn(png("outro_16x9.png"), OUTRO, true, true, 1920, 1080, "outro", 6);
     const filter = [
       scr.filter,
@@ -221,7 +279,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
       "-loop", "1", "-t", f3(D), "-i", png("mask_l.png"),
       "-loop", "1", "-t", f3(D), "-i", png("ring_l.png"),
       ...intro.args, ...outro.args,
-      "-i", audio.file,
+      "-i", audio.file, ...cutL.args,
       "-filter_complex", filter, "-map", "[v]", "-map", "7:a", "-t", f3(TOTAL), ...ENCODE, out,
     ]);
     results["16x9"] = out;
@@ -230,16 +288,17 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     const frame = path.join(assets, "thumb_frame.png"), faceImg = path.join(assets, "thumb_face.png");
     const st0 = scr.st ? scr.st.segments[0].start : 0;
     ffmpeg(["-ss", f3(st0 + D / 2), "-i", p.screen, "-frames:v", "1", "-vf", "scale=1280:720", frame]);
-    ffmpeg(["-ss", f3(Math.min(2, D / 2)), "-i", p.avatar, "-frames:v", "1", "-vf", `crop=${face.size}:${face.size}:${face.x}:${face.y},scale=400:400`, faceImg]);
+    ffmpeg(["-ss", f3(Math.min(2, D / 2)), "-i", p.avatar, "-frames:v", "1", "-vf", `${cropFilter(face)},scale=400:400`, faceImg]);
     const thumbPng = path.join(assets, "thumbnail.png");
-    await renderPngs([{ html: A.thumbnailHtml(imgData(frame)!, ep.title, imgData(faceImg)), width: 1280, height: 720, out: thumbPng }]);
+    await renderPngs([{ html: A.thumbnailHtml(imgData(frame)!, ep.title, imgData(faceImg), ep.series ?? BRAND.showName), width: 1280, height: 720, out: thumbPng }]);
     ffmpeg(["-i", thumbPng, "-q:v", "2", path.join(p.out, "thumbnail.jpg")]);
   }
 
   // ----- Vertical -----
   if (opts.only !== "16x9") {
     const out = path.join(p.out, `${p.epNum}_9x16.mp4`);
-    const scr = screenFilter(p, timing, D, opts.only ? warnings : []);
+    const cutV = cutaways(ep, p, 9);
+    const scr = screenFilter(p, timing, D, opts.only ? warnings : [], cutV.cuts);
     // Screen padded to the screen-window aspect so zoompan never distorts.
     const aspect = V.w / V.screenH, PW = 1920, PH = Math.round(PW / aspect), off = Math.round((PH - 1080) / 2);
     const keyFor = (r: Rect) => {
@@ -255,7 +314,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
     const cyE = easedExpr(keys.map(k => ({ t: k.t, v: k.cy })), "it", 0.4, 2);
     const zp = `zoompan=z='${PW}/(${cwE})':x='clip(${cxE}-iw/zoom/2,0,iw-iw/zoom)':y='clip(${cyE}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=${V.w}x${V.screenH}:fps=${FPS}`;
     const bx = (V.w - V.bubble) / 2, by = V.h - V.bubbleBottom - V.bubble;
-    const intro = cardIn(png("intro_9x16.png"), INTRO, true, false, 1080, 1920, "intro", 6);
+    const intro = cardIn(png("intro_9x16.png"), INTRO, false, false, 1080, 1920, "intro", 6);
     const outro = cardIn(png("outro_9x16.png"), OUTRO, true, true, 1080, 1920, "outro", 7);
     const filter = [
       scr.filter,
@@ -278,7 +337,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
       "-loop", "1", "-t", f3(D), "-i", png("ring_v.png"),
       "-loop", "1", "-t", f3(D), "-framerate", String(FPS), "-i", png("vertical_bg.png"),
       ...intro.args, ...outro.args,
-      "-i", audio.file,
+      "-i", audio.file, ...cutV.args,
       "-filter_complex", filter, "-map", "[v]", "-map", "8:a", "-t", f3(TOTAL), ...ENCODE, out,
     ]);
     results["9x16"] = out;
