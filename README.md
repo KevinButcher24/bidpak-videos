@@ -29,6 +29,13 @@ Add `--skip-record` to reuse an existing `screen.mp4` (for example, after a capt
 | Login | `npm run login` | saved session in `.auth/` |
 | Login with Google (own computer) | `npm run login:google` | opens Chrome; you sign in; saved session in `.auth/` |
 
+## Short vertical cuts
+
+`npm run short -- EP02-kitchen-remodel-short` builds a 30 to 45 second vertical cut from existing recordings, in the hot tub video's style:
+Kevin full frame, cards sliding in at the top, word-by-word captions, light music and a Book A Demo end card. Everything is described in
+`episodes/<id>/short.yaml` (which seconds of which recording, what each clip says, and the cards). QA runs at the end, or alone with `npm run qa -- <id>`.
+The source videos, screen recording and music are too big for git; `short.yaml` says where each one comes from.
+
 ## Key design decisions
 
 - **Caption text always comes from the approved script.** a local speech model supplies only the *timing* (word-level; on EP01 it was 0.2–0.4 s more precise than HeyGen's line-level `avatar.srt`, which is the fallback, or forced with `npm run timing -- <id> --srt`). The script is matched to the voice word by word, so a mis-hearing like "Bitpack" can never reach a caption. Timing fails loudly if a segment can't be found in the voice.

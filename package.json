@@ -12,6 +12,7 @@
     "timing": "tsx src/timing/timing.ts",
     "compose": "tsx src/compositor/compose.ts",
     "qa": "tsx src/qa/qa.ts",
+    "short": "tsx src/compositor/short.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "yaml": "^2.6.0"
   },
   "devDependencies": {
+    "@fontsource/barlow-condensed": "^6.0.2",
     "@types/node": "^22.10.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"

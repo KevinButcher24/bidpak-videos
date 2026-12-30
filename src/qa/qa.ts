@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadEpisode, readJson } from "../lib/episode.js";
 import { ffmpeg, run } from "../lib/proc.js";
+import { qaShort } from "./qa-short.js";
 
 const probe = (f: string) => {
   const js = JSON.parse(run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,duration,width,height", "-of", "json", f]));
@@ -101,5 +102,5 @@ export function qa(id: string) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const id = process.argv[2];
   if (!id) { console.error("Usage: npm run qa -- <episode-id>"); process.exit(1); }
-  try { qa(id); } catch (e: any) { console.error(e.message); process.exit(1); }
+  try { if (fs.existsSync(path.join("episodes", id, "short.yaml"))) process.exit(qaShort(id).length ? 1 : 0); qa(id); } catch (e: any) { console.error(e.message); process.exit(1); }
 }

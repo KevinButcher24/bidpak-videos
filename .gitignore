@@ -13,3 +13,7 @@ episodes/*/work/
 episodes/*/greycap/
 episodes/*/ep01look/
 __pycache__/
+# short cuts: source recordings, screens and music come from HeyGen (see each short.yaml)
+episodes/*/main.mp4
+episodes/*/new.mp4
+episodes/*/music.wav
