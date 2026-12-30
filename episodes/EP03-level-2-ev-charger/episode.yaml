@@ -1,0 +1,49 @@
+# Script approved by Kevin, Dec 30, 2026 (proposed for Thu, Jan 21, 2027). Not recorded yet.
+# 133 words, about 45 seconds at the hot tub video's pace. Style: the hot tub video (Kevin full frame,
+# pieces sliding in at the top with the matching BidPak screen, word-by-word captions, light music).
+# Estimated recording cost: about 5 to 10 HeyGen credits with a filmed look. Confirm with Kevin before recording.
+#
+# STILL TO DO before this can be built:
+#  - Kevin's HeyGen look: not picked yet (avatar_look_id).
+#  - Screens: the "Screen:" notes below are the plan. Catalog items and click paths are NOT mapped, because
+#    BidPak couldn't be opened when this was written. Look under the EV Charging catalog tile.
+#    Check that no assembly already includes the breaker, run or charger before adding it as its own line (double count).
+#  - Use an invented customer, and add setup/cleanup steps like EP02's.
+#
+# Trade facts: charger is a continuous load, circuit at 125 percent (40A x 1.25 = 50A), and receptacles for chargers
+# need GFCI protection: NEC 2023 625.41, 625.42 and 625.54. The example is 40A because this script is about plug-in chargers.
+id: EP03-level-2-ev-charger
+title: "How To Bid That? Level 2 EV Charger"
+short_title: "Level 2 EV Charger"
+series: "How To Bid That?"
+project_type: Residential
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df   # Kevin James voice, same as EP02
+cta: "Book a demo at bidpak.com"
+highlight_words: ["circuit.", "GFCI", "price."]
+
+segments:
+  - id: s1   # Screen: title card, "How To Bid That?" / "Level 2 EV Charger"
+    narration: >
+      How do you price a Level 2 EV charger? Not with one flat number. Break it into pieces.
+  - id: s2   # Screen: take-off, the charger circuit line (50A)
+    narration: >
+      First, the circuit. Charging is a continuous load, so a forty amp charger needs a fifty amp circuit.
+  - id: s3   # Screen: take-off, the wire run with its footage count
+    narration: >
+      Next, the run. Count every foot from the panel to the parking spot.
+  - id: s4   # Screen: take-off, the charger line, then the permit and inspection line
+    narration: >
+      Then the charger itself: mount it, connect it, test it. And the permit and inspection get their own line.
+  - id: s5   # Screen: "The Money Spot" card, then the two-pole GFCI breaker line
+    narration: >
+      Now, the money spot: GFCI protection. If the charger plugs in, that receptacle has to be GFCI protected.
+      A two-pole GFCI breaker costs a lot more than a standard one, so make sure it's in your price.
+  - id: s6   # Screen: the finished take-off, every piece on its own line
+    narration: >
+      In BidPak, each piece is its own line, with the labor and material built in.
+  - id: s7   # Screen: question card, "Plug-In Or Hardwired?"
+    narration: >
+      So, which do you bid more often, plug-in or hardwired?
+  - id: s8   # One full second of silence BEFORE this line. Screen: "Book a demo" end card
+    narration: >
+      Book a demo.
