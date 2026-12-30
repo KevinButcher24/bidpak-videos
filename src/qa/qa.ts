@@ -61,7 +61,7 @@ export function qa(id: string) {
   } else lines.push("- No actions.log (screen not recorded by the recorder) ⚠️");
 
   lines.push("", "## Brand checks (captions and on-screen text)", "");
-  const texts: [string, string][] = [["title", ep.title], ["short_title", ep.short_title], ["cta", ep.cta ?? ""]];
+  const texts: [string, string][] = [["title", ep.title], ["short_title", ep.short_title], ["cta", ep.cta ?? ""], ["series", ep.series ?? ""]];
   if (fs.existsSync(srt)) texts.push(["captions", fs.readFileSync(srt, "utf8")]);
   const wrongName = texts.flatMap(([k, t]) => (t.match(/\bbid\s?pak\b/gi) ?? []).filter(m => m !== "BidPak").map(m => `${k}: "${m}"`));
   const inchMarks = texts.flatMap(([k, t]) => (t.match(/.{0,12}["“”″].{0,12}/g) ?? []).map(m => `${k}: …${m}…`));

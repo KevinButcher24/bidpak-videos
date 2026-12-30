@@ -1,0 +1,71 @@
+# Teaser: Schedule + Work Orders. Script approved by Kevin, Dec 9, 2026 (draft 3, docs/TEASER-schedule-work-orders-script.md).
+# Record on web.bidpak.com in Kevin's account (Google sign-in: `BIDPAK_URL=https://web.bidpak.com npm run login:google`
+# on Kevin's computer, with BIDPAK_BROWSER=chrome). Click paths mapped Dec 10, 2026 in Kevin's account (BidPak Inc., test data).
+# s4 really schedules the approved job P-26-Nov-030 (Mitchell - Kitchen Circuit Tripping) and creates a work order:
+# crew = Kevin (Kevin's OK), customer email unticked. Practice run without saving:
+#   npm run discover -- --episode TEASER-schedule-work-orders --stop-at "Schedule & Notify"
+# ~92 words; at voice_speed 0.9 about 35 s plus intro/outro.
+id: TEASER-schedule-work-orders
+series: "New In BidPak"
+title: "New In BidPak: Schedule + Work Orders"
+short_title: "Schedule + Work Orders"
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a   # Kevin James in grey cap, white background (Kevin's pick, confirmed Dec 10)
+face_zoom: 0.70          # zoomed out: whole cap and shoulders in the bubble (Kevin, Dec 10)
+face_y: 0.36             # face a little lower in the bubble so the top of the cap fits
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df         # Kevin James voice
+voice_speed: 0.9
+heygen_video_id: 5ac40220dc5d35c90edbd0e3bc3d85ae  # grey cap render (EP01-look render 16c3e06b kept in ep01look/)
+project_type: Service
+
+# Off camera: Company Calendar, Week view, To Be Scheduled list filtered to the one approved job.
+setup:
+  - goto: /company-calendar
+  - click: { role: tab, name: "Week" }
+  - click: { role: checkbox, name: "To Be Scheduled" }
+  - fill: { placeholder: "Search project # or name", value: "P-26-Nov-030" }
+  - wait: 1
+
+segments:
+  - id: s1
+    narration: >
+      Your proposal just got signed. Now what?
+    actions:
+      - highlight: { text: "Mitchell - Kitchen Circuit Tripping", ms: 1500 }
+  - id: s2
+    narration: >
+      BidPak's Smart Schedule finds your next available date, using the hours
+      from the approved proposal.
+    actions:
+      - click: { role: button, name: "Schedule" }
+      - highlight: { role: tablist, name: "Smart scheduling", ms: 1800 }
+  - id: s3
+    narration: >
+      Bigger job? Set up stages like rough-in, trim and final.
+    actions:
+      - click: { role: tab, name: "By Stages" }
+      - wait: 1.2
+      - click: { role: tab, name: "By Tasks" }
+  - id: s4
+    narration: >
+      Assign a crew, and the work order is created automatically.
+    actions:
+      - click: { role: button, name: "Aaron" }      # Smart Schedule picked Aaron; switch to Kevin
+      - click: { role: button, name: "Kevin", exact: false, within: { role: dialog } }   # Kevin's button also shows his initials
+      - fill: { role: textbox, name: "What the crew is there to do — shows on the job card and the work order", value: "Diagnose tripping kitchen circuit", instant: true }
+      - click: { role: checkbox, name: "Tell the Customer (Sarah Mitchell) — email with a confirm link" }   # untick: no customer email
+      - click: { role: button, name: "Schedule & Notify" }
+  - id: s5
+    narration: >
+      Your crew gets it on their phone. They clock in, clock out and add
+      receipts, for real-time pricing on every job.
+    actions:
+      - goto: /work-orders
+      - fill: { placeholder: "Search WO #, project, person", value: "Kitchen Circuit Tripping" }
+      - click: { text: "WO26Dec", exact: false, timeout: 15 }
+      - highlight: { role: button, name: "Snap Receipt", ms: 1500 }
+      - highlight: { text: "Job Done", exact: false, ms: 1200 }
+  - id: s6
+    narration: >
+      Schedule and Work Orders, included for every BidPak customer.
+      Try it at bidpak.com.
+    actions: []        # end card

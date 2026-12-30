@@ -12,10 +12,15 @@ export interface Segment {
   focus?: Rect;
   bubble?: "left" | "right"; // landscape override; default auto
   protect?: Rect[];          // extra areas the bubble must not cover in this segment
+  cutaway?: { file: string; align?: "start" | "end" };  // a clip (path in the episode folder) shown instead of the screen
+                                                         // at the start or end of this segment, e.g. an over-the-shoulder shot
 }
 
 export interface Episode {
   id: string;
+  series?: string;          // series name on the title cards (default "How To Bid That?")
+  face_zoom?: number;       // bubble framing: 1 = auto crop, 0.8 = zoom out 20% (shows more shoulders)
+  face_y?: number;          // with face_zoom < 1: face centre height in the bubble (0 top, 1 bottom), e.g. 0.36 to fit a cap
   title: string;
   short_title: string;
   avatar_look_id?: string;
@@ -24,10 +29,12 @@ export interface Episode {
   heygen_video_id?: string;  // the HeyGen render avatar.mp4 came from
   project_type?: string;
   cta?: string;
+  outro_series?: boolean;    // also show the series name on the outro card
   caption_rewrites?: Record<string, string>;
   highlight_words?: string[];
   protect?: Rect[];          // areas the bubble must never cover (e.g. BidPak totals panel)
   segments: Segment[];
+  setup?: Action[];          // run before filming starts (not filmed): e.g. the plain screens of New Project
   cleanup?: Action[];        // run after recording (not filmed): delete/archive the demo project
 }
 

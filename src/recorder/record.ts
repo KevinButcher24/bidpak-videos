@@ -2,13 +2,13 @@
 //   npm run record -- <episode-id>
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
-import { authFile, VIEW, env } from "./config.js";
+import { authFile, VIEW, baseUrl } from "./config.js";
 import { ensureSession } from "./session.js";
 import { OVERLAY_SCRIPT } from "./overlay.js";
 import { runAction, ActionError, parseAction, describe } from "./actions.js";
 import { loadEpisode, readJson, writeJson, Rect, ROOT } from "../lib/episode.js";
 import { ffmpeg, duration } from "../lib/proc.js";
+import { launchBrowser } from "../lib/browser.js";
 
 const LEAD_IN = 0.5;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -19,13 +19,13 @@ export async function record(id: string) {
   const timing = readJson<{ segment: string; start: number; end: number }[]>(p.timing);
   if (timing.length !== ep.segments.length || timing.some((t, i) => t.segment !== ep.segments[i].id))
     throw new Error("timing.json doesn't match the segments in episode.yaml. Re-run `npm run timing`.");
-  const base = env().url;
+  const base = baseUrl();
   const vidDir = path.join(p.work, "video");
   fs.rmSync(vidDir, { recursive: true, force: true });
 
   const logLines: string[] = [];
   const log = (l: string) => { logLines.push(l); console.log("  " + l); };
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   let failed: string | null = null;
   const wall: { id: string; start: number; zooms: { at: number; rect: Rect }[] }[] = [];
   let tCloseCall = 0, clockStart = 0;
@@ -39,7 +39,12 @@ export async function record(id: string) {
     // Pre-roll (trimmed away later): open the first page before the clock starts.
     const s1 = ep.segments[0].actions ?? [];
     let startIdx = 0;
-    if (s1[0] && parseAction(s1[0]).verb === "goto") { await runAction({ page, baseUrl: base, fast: true, log, failShot }, s1[0]); startIdx = 1; }
+    if (ep.setup?.length) {
+      for (const a of ep.setup) {
+        try { await runAction({ page, baseUrl: base, fast: true, log, failShot }, a); }
+        catch (e: any) { throw new ActionError(`Setup (before filming) failed: ${e.message?.split("\n")[0]}`); }
+      }
+    } else if (s1[0] && parseAction(s1[0]).verb === "goto") { await runAction({ page, baseUrl: base, fast: true, log, failShot }, s1[0]); startIdx = 1; }
     else await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
     if (await page.locator('input[type="password"]').count()) throw new ActionError("The login screen appeared in the recording. The saved session didn't work; run `npm run login`.");
@@ -96,7 +101,8 @@ export async function record(id: string) {
   const vd = duration(webmPath);
   const videoStartWall = tCloseCall - vd * 1000;            // calibrated from the real video length
   const toVid = (w: number) => +((w - videoStartWall) / 1000).toFixed(3);
-  const endWall = clockStart + timing.at(-1)!.end * 1000;
+  // If the clicks ran past the end of the voice, the last segment runs until the browser closed.
+  const endWall = Math.max(clockStart + timing.at(-1)!.end * 1000, tCloseCall);
   const screenTiming = {
     leadIn: LEAD_IN,
     segments: wall.map((w, i) => ({ id: w.id, start: toVid(w.start), end: toVid(i + 1 < wall.length ? wall[i + 1].start : endWall), zooms: w.zooms.map(z => ({ at: toVid(z.at), rect: z.rect })) })),
@@ -106,11 +112,21 @@ export async function record(id: string) {
 }
 
 async function cleanup(actions: any[], base: string) {
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   try {
     const ctx = await browser.newContext({ viewport: VIEW, storageState: authFile() });
     const page = await ctx.newPage();
-    for (const a of actions) await runAction({ page, baseUrl: base, fast: true, log: () => {}, failShot: async () => "" }, a);
+    // Each `goto` starts a block; a failure skips the rest of that block only, so one
+    // missing record (e.g. the project never got created) doesn't leave the customer behind.
+    const errors: string[] = [];
+    let skipping = false;
+    for (const a of actions) {
+      if (parseAction(a).verb === "goto") skipping = false;
+      if (skipping) continue;
+      try { await runAction({ page, baseUrl: base, fast: true, log: () => {}, failShot: async () => "" }, a); }
+      catch (e: any) { errors.push(e.message?.split("\n")[0]); skipping = true; }
+    }
+    if (errors.length) throw new Error(errors.join(" | "));
     await ctx.close();
   } finally { await browser.close(); }
 }

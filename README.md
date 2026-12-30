@@ -27,6 +27,7 @@ Add `--skip-record` to reuse an existing `screen.mp4` (for example, after a capt
 | D. QA | `npm run qa -- <id>` | `qa-report.md`, contact sheet |
 | Discover | `npm run discover -- --url /projects` or `-- --episode <id> --upto s2` | `discover/*.png` + `*.aria.yaml` (roles and names to click) |
 | Login | `npm run login` | saved session in `.auth/` |
+| Login with Google (own computer) | `npm run login:google` | opens Chrome; you sign in; saved session in `.auth/` |
 
 ## Key design decisions
 
@@ -83,7 +84,7 @@ Network: the speech model downloads once from huggingface.co (and us.aws.cdn.hf.
 ## Tests without BidPak
 
 - `episodes/TEST-dec8`: the Dec 8 HeyGen test with a labelled stand-in screen (compositor test, Phase 1).
-- `episodes/MOCK-recorder`: the same voice driving a local mock app (`node test/mock-app/server.mjs`, then run with `BIDPAK_URL=http://localhost:4777 BIDPAK_EMAIL=x BIDPAK_PASSWORD=x`) to test the recorder (Phases 2–4).
+- `episodes/MOCK-recorder`: the same voice driving a local mock app (`node test/mock-app/server.mjs`, then run with `BIDPAK_URL=http://localhost:4777 BIDPAK_EMAIL=x@example.com BIDPAK_PASSWORD=x`) to test the recorder (Phases 2–4).
 
 ## Known limits / next steps
 
