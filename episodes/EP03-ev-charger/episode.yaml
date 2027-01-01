@@ -158,7 +158,6 @@ segments:
       within:
         role: dialog
   - zoom: *id001
-  - wait: 1.2
   - click:
       role: button
       name: Add Assembly
@@ -184,13 +183,13 @@ segments:
         exact: false
       timeout: 15
   - zoom: *id001
+  - wait: 2.5
 - id: s3
   narration: Money spot number one is the panel. Before you price anything, check if the panel can carry a sixty
     amp circuit. If the load calculation is tight, that's not your problem to eat. It's a load management device,
     or a panel upgrade, and it goes on the bid.
   focus: *id001
   actions:
-  - wait: 1.2
   - click:
       role: button
       name: Add Assembly
@@ -212,7 +211,7 @@ segments:
         exact: false
       timeout: 15
   - zoom: *id001
-  - wait: 1.2
+  - wait: 2.5
   - click:
       role: button
       name: Add Assembly
@@ -234,13 +233,13 @@ segments:
         exact: false
       timeout: 15
   - zoom: *id001
+  - wait: 2.5
 - id: s4
   narration: Money spot number two is the run. The panel's on one side of the garage, the car's on the other. I
     set the real length, add the conduit for a finished wall, and every foot gets counted. Changes like these take
     a few seconds, and the price updates right away.
   focus: *id001
   actions:
-  - wait: 1.2
   - click:
       role: button
       name: Add Component
@@ -261,6 +260,7 @@ segments:
         name: EMT Conduit — 3/4 Inch, Per Ft
         exact: false
       timeout: 15
+  - wait: 2.5
   - zoom: &id003
       x: 1130
       y: 200
@@ -274,7 +274,6 @@ segments:
         exact: false
       value: '25'
   - press: Tab
-  - wait: 1.2
   - click:
       role: button
       name: Add Component
@@ -295,6 +294,7 @@ segments:
         name: Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft
         exact: false
       timeout: 15
+  - wait: 2.5
   - zoom: *id003
   - fill:
       role: spinbutton
@@ -341,7 +341,6 @@ segments:
       role: img
       name: right
       nth: 0
-  - wait: 1.2
   - click:
       role: button
       name: Add Assembly
@@ -363,6 +362,7 @@ segments:
         exact: false
       timeout: 15
   - zoom: *id001
+  - wait: 2.5
   - click:
       role: switch
       name: Optional

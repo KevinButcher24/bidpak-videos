@@ -38,15 +38,16 @@ def count(row, n):
 
 def asm(search, row, n=None):
     # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
-    a = [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG},
+    a = [{"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG},
          {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
-         {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG}]
+         {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG},
+         {"wait": 2.5}]   # the new row lands and the buttons below it move down
     return a + (count(row, n) if n else [])
 
 def comp(search, row, n):
-    return [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG},
+    return [{"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG},
             {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
-            {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}] + count(row, n)
+            {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"wait": 2.5}] + count(row, n)
 
 def totals():
     return [{"highlight": {"css": "[class*=ProposalTotals]", "ms": 1000}}]
