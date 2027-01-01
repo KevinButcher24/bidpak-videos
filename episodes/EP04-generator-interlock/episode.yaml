@@ -313,7 +313,7 @@ segments:
       role: textbox
       within:
         role: dialog
-      value: Surge Protector
+      value: Surge Protection Device
       timeout: 20
   - press: Enter
   - click:
@@ -321,7 +321,7 @@ segments:
       name: plus Add
       within:
         role: row
-        name: Surge Protector — Whole House, Flush Mount
+        name: Surge Protection Device — Eaton, BR, 2-Pole
         exact: false
       timeout: 15
   - zoom: *id001

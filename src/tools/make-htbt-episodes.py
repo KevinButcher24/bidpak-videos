@@ -104,7 +104,7 @@ CLICKS = {
         "s4": count("Eaton Breaker — BD, 20/20A", 2)      # tandems free up the top spaces
               + asm("Labor", "Labor — General", 2),                   # no "relocate circuits" item: 2 hours of general labor
         "s5": totals() + wp("Surge Protection"),
-        "s6": asm("Surge Protector", "Surge Protector — Whole House, Flush Mount", pkg=1)
+        "s6": asm("Surge Protection Device", "Surge Protection Device — Eaton, BR, 2-Pole", pkg=1)
               + option_on_proposal("Surge Protection"),
         "s7": homeowner_adds(),
     },
