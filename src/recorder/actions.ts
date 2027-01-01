@@ -141,9 +141,17 @@ export async function runAction(ctx: RunCtx, a: Action) {
       const { until, tries = 3, wait = 10, ...target } = arg;
       for (let i = 1; ; i++) {
         const loc = await find(ctx, target);
+        const toggle = target.role === "switch" || target.role === "checkbox";
+        const before = toggle ? await loc.getAttribute("aria-checked").catch(() => null) : null;
         await moveTo(ctx, loc);
         if (!ctx.fast) await sleep(rand(90, 160));
         await page.mouse.down(); await sleep(ctx.fast ? 10 : 70); await page.mouse.up();
+        if (toggle) {
+          // Some BidPak switches ignore a mouse press at their position; if it didn't flip, click the element itself.
+          await sleep(600);
+          const after = await loc.getAttribute("aria-checked").catch(() => null);
+          if (after === before) { ctx.log(`  note: ${describe(target)} didn't change, clicking it directly`); await loc.click(); }
+        }
         if (!until) break;
         const shown = await locate(page, until, ctx.log).waitFor({ state: "visible", timeout: wait * 1000 }).then(() => true, () => false);
         if (shown) break;
