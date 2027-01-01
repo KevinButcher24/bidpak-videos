@@ -109,6 +109,19 @@ CLICKS = {
         "s7": homeowner_adds(),
     },
 }
+CLICKS["EP05-hot-tub"] = {
+    "s1": intro("Aspen Court Hot Tub"),
+    "s2": [{"wait": 0.5}] + wp("Hot Tub") + asm("Hot Tub", "Hot Tub Circuit — 50A, NMB, 25 Ft"),   # panel to the outside wall
+    "s3": asm("Disconnect", "A/C Disconnect — 50A, Non-Fused, w/GFCI"),   # the catalog's 50A GFCI disconnect
+    "s4": asm("Trenching", "Machine Trenching — 6x18 Inch, Per Linear Ft", 40)
+          + comp("PVC Conduit", "PVC Conduit — 1 Inch, Schedule 40, Per Ft", 40)
+          + comp("THHN 6 AWG", "Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft", 120),
+    "s5": totals() + wp("Path Lighting"),
+    "s6": asm("Exterior GFCI", "Exterior GFCI Outlet — 20A, 120V, TR/WR, NMB, New Construction")
+          + asm("Bollard", "Bollard Light — UF Cable, 35 Ft, Concrete Base", 3, pkg=1)
+          + option_on_proposal("Path Lighting"),
+    "s7": homeowner_adds(),
+}
 TEMPLATE_EPS = {"EP04-generator-interlock"}
 FOCUS = {"s1": {"x": 600, "y": 70, "w": 780, "h": 650}, "s2": PKG, "s3": PKG, "s4": PKG, "s5": TOT, "s6": PKG, "s7": PROP}
 

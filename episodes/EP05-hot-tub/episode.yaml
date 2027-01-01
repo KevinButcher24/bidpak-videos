@@ -108,7 +108,26 @@ segments:
     y: 70
     w: 780
     h: 650
-  actions: []
+  actions:
+  - highlight:
+      role: textbox
+      name: Project Name
+      ms: 1500
+  - wait: 1.5
+  - fill:
+      role: textbox
+      name: Project Name
+      value: Aspen Court Hot Tub
+  - wait: 2
+  - click:
+      role: button
+      name: Submit
+  - goto: /project/{project}/design?tab=2
+  - zoom:
+      x: 0
+      y: 0
+      w: 1920
+      h: 1080
 - id: s2
   narration: I start a new project and add a work package called Hot Tub. Then I pull the spa circuit from the catalog,
     with the breaker, the wire and the labor already built in.
@@ -117,42 +136,331 @@ segments:
     y: 170
     w: 760
     h: 630
-  actions: []
+  actions:
+  - wait: 0.5
+  - click:
+      role: button
+      name: Add Work Package
+  - zoom:
+      x: 476
+      y: 10
+      w: 968
+      h: 400
+  - fill:
+      role: textbox
+      name: Work Package
+      exact: false
+      value: Hot Tub
+  - click:
+      role: button
+      name: Submit
+      within:
+        role: dialog
+  - zoom: *id001
+  - wait: 2
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 0
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: &id002
+      x: 476
+      y: 16
+      w: 968
+      h: 800
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Hot Tub
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Hot Tub Circuit — 50A, NMB, 25 Ft
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
 - id: s3
   narration: Money spot number one is the disconnect. A hot tub needs a GFCI disconnect within sight of the tub.
     That's a piece of equipment, plus its own install time. So it goes on the bid as its own line.
   focus: *id001
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 0
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Disconnect
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: A/C Disconnect — 50A, Non-Fused, w/GFCI
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
 - id: s4
   narration: Money spot number two is getting there. Most tubs sit out in the yard, so the circuit goes underground.
     I add the trench and the conduit, set the real length, and every foot gets counted. A few clicks, and the price
     updates right away.
   focus: *id001
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 0
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Trenching
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Machine Trenching — 6x18 Inch, Per Linear Ft
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
+  - zoom: &id003
+      x: 1130
+      y: 200
+      w: 730
+      h: 600
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Machine Trenching — 6x18 Inch, Per Linear Ft
+        exact: false
+      value: '40'
+  - press: Tab
+  - click:
+      role: button
+      name: Add Component
+      nth: 0
+      until:
+        text: Wire, Cable & Cord
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: PVC Conduit
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: PVC Conduit — 1 Inch, Schedule 40, Per Ft
+        exact: false
+      timeout: 15
+  - wait: 2.5
+  - zoom: *id003
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: PVC Conduit — 1 Inch, Schedule 40, Per Ft
+        exact: false
+      value: '40'
+  - press: Tab
+  - click:
+      role: button
+      name: Add Component
+      nth: 0
+      until:
+        text: Wire, Cable & Cord
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: THHN 6 AWG
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft
+        exact: false
+      timeout: 15
+  - wait: 2.5
+  - zoom: *id003
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft
+        exact: false
+      value: '120'
+  - press: Tab
 - id: s5
   narration: That's the whole hot tub take-off, built in about [X minutes].
-  focus:
-    x: 1130
-    y: 200
-    w: 730
-    h: 600
+  focus: *id003
   bubble: right
-  actions: []
+  actions:
+  - highlight:
+      css: '[class*=ProposalTotals]'
+      ms: 1000
+  - click:
+      role: button
+      name: Add Work Package
+  - zoom:
+      x: 476
+      y: 10
+      w: 968
+      h: 400
+  - fill:
+      role: textbox
+      name: Work Package
+      exact: false
+      value: Path Lighting
+  - click:
+      role: button
+      name: Submit
+      within:
+        role: dialog
+  - zoom: *id001
+  - wait: 2
 - id: s6
   narration: Money spot number three is around the tub. Code usually wants a GFCI outlet near the tub, so that goes
     in the base bid. Then I add path lighting as an option, because nobody wants to walk out to a hot tub in the
     dark. The homeowner picks it right on the proposal.
   focus: *id001
   bubble: right
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 0
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Exterior GFCI
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Exterior GFCI Outlet — 20A, 120V, TR/WR, NMB, New Construction
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 1
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id002
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Bollard
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Bollard Light — UF Cable, 35 Ft, Concrete Base
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
+  - zoom: *id003
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Bollard Light — UF Cable, 35 Ft, Concrete Base
+        exact: false
+      value: '3'
+  - press: Tab
+  - wait: 1.5
+  - click:
+      role: switch
+      name: Optional
+      within:
+        role: button
+        name: Path Lighting
+        exact: false
+  - wait: 2.5
+  - goto: /project/{project}/proposal/1?type=Proposal
+  - zoom: &id004
+      x: 522
+      y: 200
+      w: 946
+      h: 790
+  - wait: 2
+  - click:
+      role: switch
+      name: Customer View
+      exact: false
+  - scroll_to:
+      role: heading
+      name: Optional — Work Packages
 - id: s7
   narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
     built. So that's a hot tub hookup, bid complete, with nothing left on the table. That's how you bid it with
     BidPak. See you on the next one.
-  focus:
-    x: 522
-    y: 200
-    w: 946
-    h: 790
+  focus: *id004
   bubble: right
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: plus
+      nth: 0
+  - highlight:
+      text: Grand Total
+      exact: false
+      ms: 1800
+  - scroll_to:
+      text: Grand Total
+      exact: false
+  - hover:
+      text: Sign here using your finger or mouse
