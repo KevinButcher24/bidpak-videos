@@ -1,4 +1,4 @@
-# How To Bid That? — episodes 3 to 8 (DRAFT for Kevin's approval, Jan 1, 2027)
+# How To Bid That? — episodes 3 to 8 (APPROVED by Kevin, Jan 1, 2027)
 
 Same format as EP01 and EP02: about 1:45 each, about 300 words at voice speed 0.9, grey cap avatar, recorded on web.bidpak.com.
 Each one has three money spots plus the three sales points (speed, ease, done for you), one short line each.
