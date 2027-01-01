@@ -31,7 +31,8 @@ def intro(project):
 def wp(name):
     return [{"click": {"role": "button", "name": "Add Work Package"}}, {"zoom": {"x": 476, "y": 10, "w": 968, "h": 400}},
             {"fill": {"role": "textbox", "name": "Work Package", "exact": False, "value": name}},
-            {"click": {"role": "button", "name": "Submit", "within": {"role": "dialog"}}}, {"zoom": PKG}]
+            {"click": {"role": "button", "name": "Submit", "within": {"role": "dialog"}}}, {"zoom": PKG},
+            {"wait": 2}]   # its pop-up has to be gone, or the next search types into it
 
 def count(row, n):
     return [{"zoom": TOT}, {"fill": {"role": "spinbutton", "within": rowq(row), "value": str(n)}}, {"press": "Tab"}]

@@ -158,6 +158,7 @@ segments:
       within:
         role: dialog
   - zoom: *id001
+  - wait: 2
   - click:
       role: button
       name: Add Assembly
@@ -331,6 +332,7 @@ segments:
       within:
         role: dialog
   - zoom: *id001
+  - wait: 2
 - id: s6
   narration: Money spot number three is the next car. Most homes that buy one EV buy a second one. So I add a second
     EV-ready circuit as an option. The homeowner sees it on the proposal and can add it with one tap.
