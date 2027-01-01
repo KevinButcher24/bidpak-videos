@@ -107,10 +107,10 @@ segments:
   actions:
   - fill:
       role: combobox
-      value: Generator
+      value: Eaton BR
   - wait: 1.5
   - click:
-      text: Generator Interlock
+      text: Generator Interlock Kit (Eaton BR)
       exact: false
       timeout: 15
   - wait: 1
@@ -162,7 +162,7 @@ segments:
       role: spinbutton
       within:
         role: row
-        name: Square D Breaker — Homeline, 50A, 2-Pole
+        name: Eaton Breaker — BR, 50A, 2-Pole
         exact: false
       value: '1'
   - press: Tab
@@ -228,7 +228,7 @@ segments:
       role: spinbutton
       within:
         role: row
-        name: Square D Breaker — QO, 20/20A, 2-Pole
+        name: Eaton Breaker — BD, 20/20A
         exact: false
       value: '2'
   - press: Tab

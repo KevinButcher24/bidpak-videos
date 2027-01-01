@@ -87,8 +87,8 @@ CLICKS = {
     },
     "EP04-generator-interlock": {
         "s1": [{"highlight": {"role": "combobox", "ms": 1500}}, {"wait": 1}],
-        "s2": [{"fill": {"role": "combobox", "value": "Generator"}}, {"wait": 1.5},
-               {"click": {"text": "Generator Interlock", "exact": False, "timeout": 15}}, {"wait": 1},
+        "s2": [{"fill": {"role": "combobox", "value": "Eaton BR"}}, {"wait": 1.5},
+               {"click": {"text": "Generator Interlock Kit (Eaton BR)", "exact": False, "timeout": 15}}, {"wait": 1},
                {"click": {"role": "button", "name": "Submit right"}},
                {"hover": {"role": "textbox", "name": "Project Name", "timeout": 15}},
                {"fill": {"role": "textbox", "name": "* City", "value": "Snoqualmie"}},
@@ -98,10 +98,10 @@ CLICKS = {
                {"click": {"role": "button", "name": "Submit"}},
                {"goto": "/project/{project}/design?tab=2"}, {"zoom": PKG}, {"wait": 3}]
               + count("Generator Interlock Kit — Eaton, BR, 150-200A", 1)
-              + count("Square D Breaker — Homeline, 50A, 2-Pole", 1),
+              + count("Eaton Breaker — BR, 50A, 2-Pole", 1),
         "s3": count("Generator Power Inlet — Generac, 50A", 1)
               + comp("NMB 6 AWG", "NMB — 6 AWG CU, 3 Conductor, Stranded, Per Ft", 30),
-        "s4": count("Square D Breaker — QO, 20/20A, 2-Pole", 2)      # tandems free up the top spaces
+        "s4": count("Eaton Breaker — BD, 20/20A", 2)      # tandems free up the top spaces
               + asm("Labor", "Labor — General", 2),                   # no "relocate circuits" item: 2 hours of general labor
         "s5": totals() + wp("Surge Protection"),
         "s6": asm("Surge Protector", "Surge Protector — Whole House, Flush Mount", pkg=1)
