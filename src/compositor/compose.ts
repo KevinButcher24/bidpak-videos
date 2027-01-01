@@ -94,17 +94,17 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[], cu
     const segVd = v.end - v.start;
     const cd = cut ? Math.min(cut.dur, segVd) : 0;
     const sd = s.end - s.start, vd = segVd - cd;   // the screen fills what the cutaway doesn't
+    if (cut && vd < 0.05) {   // the graphic or clip covers the whole segment
+      parts.push(`[s${i}]trim=duration=0.04,nullsink`);
+      parts.push(`[${cut.input}:v]${base},tpad=stop_mode=clone:stop_duration=1,trim=duration=${f3(segVd)},setpts=PTS-STARTPTS[r${i}]`);
+      return;
+    }
     let chain = `[s${i}]trim=start=${f3(s.start)}:end=${f3(s.end)},setpts=PTS-STARTPTS`;
     if (sd > vd + 0.02) {
       chain += `,setpts=PTS*${f3(vd / sd)}`;
       if (sd / vd > 1.25) warnings.push(`Segment ${v.segment}: screen actions ran ${(sd - vd).toFixed(1)} s long, sped up ${(sd / vd).toFixed(2)}x to stay in sync.`);
     } else if (sd < vd) {
       chain += `,tpad=stop_mode=clone:stop_duration=${f3(vd - sd + 0.1)}`;
-    }
-    if (cut && vd < 0.05) {   // the graphic or clip covers the whole segment
-      parts.push(`[s${i}]trim=duration=0.04,nullsink`);
-      parts.push(`[${cut.input}:v]${base},tpad=stop_mode=clone:stop_duration=1,trim=duration=${f3(segVd)},setpts=PTS-STARTPTS[r${i}]`);
-      return;
     }
     if (!cut) {
       chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
