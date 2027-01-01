@@ -96,7 +96,17 @@ CLICKS = {
                {"fill": {"role": "textbox", "name": "* Zip", "value": "98065"}},
                {"fill": {"role": "textbox", "name": "Project Name", "value": "Birch Hollow Generator Interlock"}}, {"wait": 1},
                {"click": {"role": "button", "name": "Submit"}},
-               {"goto": "/project/{project}/design?tab=2"}, {"zoom": PKG}, {"wait": 3}],
+               {"goto": "/project/{project}/design?tab=2"}, {"zoom": PKG}, {"wait": 3}]
+              + count("Generator Interlock Kit — Eaton, BR, 150-200A", 1)
+              + count("Square D Breaker — Homeline, 50A, 2-Pole", 1),
+        "s3": count("Generator Power Inlet — Generac, 50A", 1)
+              + comp("NMB 6 AWG", "NMB — 6 AWG CU, 3 Conductor, Stranded, Per Ft", 30),
+        "s4": count("Square D Breaker — QO, 20/20A, 2-Pole", 2)      # tandems free up the top spaces
+              + asm("Labor", "Labor — General", 2),                   # no "relocate circuits" item: 2 hours of general labor
+        "s5": totals() + wp("Surge Protection"),
+        "s6": asm("Surge Protector", "Surge Protector — Whole House, Flush Mount", pkg=1)
+              + option_on_proposal("Surge Protection"),
+        "s7": homeowner_adds(),
     },
 }
 TEMPLATE_EPS = {"EP04-generator-interlock"}

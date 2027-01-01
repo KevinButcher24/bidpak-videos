@@ -144,41 +144,228 @@ segments:
   - goto: /project/{project}/design?tab=2
   - zoom: *id001
   - wait: 3
+  - zoom: &id002
+      x: 1130
+      y: 200
+      w: 730
+      h: 600
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Generator Interlock Kit — Eaton, BR, 150-200A
+        exact: false
+      value: '1'
+  - press: Tab
+  - zoom: *id002
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Square D Breaker — Homeline, 50A, 2-Pole
+        exact: false
+      value: '1'
+  - press: Tab
 - id: s3
   narration: Money spot number one is the inlet. The generator sits outside, so the power inlet goes on the outside
     wall, and the cable runs all the way back to the panel. I set the real length, and every foot gets counted.
   focus: *id001
-  actions: []
+  actions:
+  - zoom: *id002
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Generator Power Inlet — Generac, 50A
+        exact: false
+      value: '1'
+  - press: Tab
+  - click:
+      role: button
+      name: Add Component
+      nth: 0
+      until:
+        text: Wire, Cable & Cord
+      wait: 5
+  - zoom: &id003
+      x: 476
+      y: 16
+      w: 968
+      h: 800
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: NMB 6 AWG
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: NMB — 6 AWG CU, 3 Conductor, Stranded, Per Ft
+        exact: false
+      timeout: 15
+  - wait: 2.5
+  - zoom: *id002
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: NMB — 6 AWG CU, 3 Conductor, Stranded, Per Ft
+        exact: false
+      value: '30'
+  - press: Tab
 - id: s4
   narration: Money spot number two is making room in the panel. The interlock needs the breaker spaces at the top
     of the panel. In an older panel, that means moving circuits, and that's real time with the cover off. So I add
     the labor to relocate them. It takes a few seconds, and the price updates right away.
   focus: *id001
-  actions: []
+  actions:
+  - zoom: *id002
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Square D Breaker — QO, 20/20A, 2-Pole
+        exact: false
+      value: '2'
+  - press: Tab
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 0
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id003
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Labor
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Labor — General
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
+  - zoom: *id002
+  - fill:
+      role: spinbutton
+      within:
+        role: row
+        name: Labor — General
+        exact: false
+      value: '2'
+  - press: Tab
 - id: s5
   narration: That's the whole interlock take-off, built in about [X minutes].
-  focus:
-    x: 1130
-    y: 200
-    w: 730
-    h: 600
+  focus: *id002
   bubble: right
-  actions: []
+  actions:
+  - highlight:
+      css: '[class*=ProposalTotals]'
+      ms: 1000
+  - click:
+      role: button
+      name: Add Work Package
+  - zoom:
+      x: 476
+      y: 10
+      w: 968
+      h: 400
+  - fill:
+      role: textbox
+      name: Work Package
+      exact: false
+      value: Surge Protection
+  - click:
+      role: button
+      name: Submit
+      within:
+        role: dialog
+  - zoom: *id001
+  - wait: 2
 - id: s6
   narration: Money spot number three is protection. Portable generators don't make the cleanest power. So I add
     a whole-home surge protector as an option. The homeowner can add it right on the proposal, see the new total,
     and sign on screen.
   focus: *id001
   bubble: right
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: Add Assembly
+      nth: 1
+      until:
+        text: My Assemblies
+      wait: 5
+  - zoom: *id003
+  - fill:
+      role: textbox
+      within:
+        role: dialog
+      value: Surge Protector
+      timeout: 20
+  - press: Enter
+  - click:
+      role: button
+      name: plus Add
+      within:
+        role: row
+        name: Surge Protector — Whole House, Flush Mount
+        exact: false
+      timeout: 15
+  - zoom: *id001
+  - wait: 2.5
+  - wait: 1.5
+  - click:
+      role: switch
+      name: Optional
+      within:
+        role: button
+        name: Surge Protection
+        exact: false
+  - wait: 2.5
+  - goto: /project/{project}/proposal/1?type=Proposal
+  - zoom: &id004
+      x: 522
+      y: 200
+      w: 946
+      h: 790
+  - wait: 2
+  - click:
+      role: switch
+      name: Customer View
+      exact: false
+  - scroll_to:
+      role: heading
+      name: Optional — Work Packages
 - id: s7
   narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
     built. So that's a generator interlock, bid complete, with nothing left on the table. That's how you bid it
     with BidPak. See you on the next one.
-  focus:
-    x: 522
-    y: 200
-    w: 946
-    h: 790
+  focus: *id004
   bubble: right
-  actions: []
+  actions:
+  - click:
+      role: button
+      name: plus
+      nth: 0
+  - highlight:
+      text: Grand Total
+      exact: false
+      ms: 1800
+  - scroll_to:
+      text: Grand Total
+      exact: false
+  - hover:
+      text: Sign here using your finger or mouse
