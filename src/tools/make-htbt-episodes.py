@@ -40,7 +40,7 @@ def count(row, n):
 def asm(search, row, n=None):
     # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
     a = [{"click": {"role": "button", "name": "Add Assembly", "nth": 0,
-                    "until": {"text": "My Assemblies"}, "wait": 12}},   # the catalog can take seconds to open, or drop the click
+                    "until": {"text": "My Assemblies"}, "wait": 5}},   # the catalog can take seconds to open, or drop the click
          {"zoom": DLG},
          {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
          {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG},
@@ -48,7 +48,8 @@ def asm(search, row, n=None):
     return a + (count(row, n) if n else [])
 
 def comp(search, row, n):
-    return [{"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG},
+    return [{"click": {"role": "button", "name": "Add Component", "nth": 0,
+                       "until": {"text": "Wire, Cable & Cord"}, "wait": 5}}, {"zoom": DLG},
             {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
             {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"wait": 2.5}] + count(row, n)
 

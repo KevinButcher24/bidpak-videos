@@ -165,7 +165,7 @@ segments:
       nth: 0
       until:
         text: My Assemblies
-      wait: 12
+      wait: 5
   - zoom: &id002
       x: 476
       y: 16
@@ -200,7 +200,7 @@ segments:
       nth: 0
       until:
         text: My Assemblies
-      wait: 12
+      wait: 5
   - zoom: *id002
   - fill:
       role: textbox
@@ -225,7 +225,7 @@ segments:
       nth: 0
       until:
         text: My Assemblies
-      wait: 12
+      wait: 5
   - zoom: *id002
   - fill:
       role: textbox
@@ -254,6 +254,9 @@ segments:
       role: button
       name: Add Component
       nth: 0
+      until:
+        text: Wire, Cable & Cord
+      wait: 5
   - zoom: *id002
   - fill:
       role: textbox
@@ -288,6 +291,9 @@ segments:
       role: button
       name: Add Component
       nth: 0
+      until:
+        text: Wire, Cable & Cord
+      wait: 5
   - zoom: *id002
   - fill:
       role: textbox
@@ -358,7 +364,7 @@ segments:
       nth: 0
       until:
         text: My Assemblies
-      wait: 12
+      wait: 5
   - zoom: *id002
   - fill:
       role: textbox
