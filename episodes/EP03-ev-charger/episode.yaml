@@ -163,14 +163,14 @@ segments:
       role: button
       name: Add Assembly
       nth: 0
+      until:
+        text: My Assemblies
+      wait: 12
   - zoom: &id002
       x: 476
       y: 16
       w: 968
       h: 800
-  - hover:
-      text: My Assemblies
-      timeout: 60
   - fill:
       role: textbox
       within:
@@ -198,10 +198,10 @@ segments:
       role: button
       name: Add Assembly
       nth: 0
+      until:
+        text: My Assemblies
+      wait: 12
   - zoom: *id002
-  - hover:
-      text: My Assemblies
-      timeout: 60
   - fill:
       role: textbox
       within:
@@ -223,10 +223,10 @@ segments:
       role: button
       name: Add Assembly
       nth: 0
+      until:
+        text: My Assemblies
+      wait: 12
   - zoom: *id002
-  - hover:
-      text: My Assemblies
-      timeout: 60
   - fill:
       role: textbox
       within:
@@ -356,10 +356,10 @@ segments:
       role: button
       name: Add Assembly
       nth: 0
+      until:
+        text: My Assemblies
+      wait: 12
   - zoom: *id002
-  - hover:
-      text: My Assemblies
-      timeout: 60
   - fill:
       role: textbox
       within:

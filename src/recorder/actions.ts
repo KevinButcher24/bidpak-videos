@@ -136,10 +136,20 @@ export async function runAction(ctx: RunCtx, a: Action) {
       break;
     }
     case "click": {
-      const loc = await find(ctx, arg);
-      await moveTo(ctx, loc);
-      if (!ctx.fast) await sleep(rand(90, 160));
-      await page.mouse.down(); await sleep(ctx.fast ? 10 : 70); await page.mouse.up();
+      // until: a target that the click should bring up (e.g. a pop-up). If it hasn't shown after
+      // `wait` seconds, click again (up to `tries` clicks): some BidPak buttons drop a click while the page re-renders.
+      const { until, tries = 3, wait = 10, ...target } = arg;
+      for (let i = 1; ; i++) {
+        const loc = await find(ctx, target);
+        await moveTo(ctx, loc);
+        if (!ctx.fast) await sleep(rand(90, 160));
+        await page.mouse.down(); await sleep(ctx.fast ? 10 : 70); await page.mouse.up();
+        if (!until) break;
+        const shown = await locate(page, until, ctx.log).waitFor({ state: "visible", timeout: wait * 1000 }).then(() => true, () => false);
+        if (shown) break;
+        if (i >= tries) throw new ActionError(`Clicked ${describe(target)} ${tries} times but ${describe(until)} never showed up`);
+        ctx.log(`  note: ${describe(until)} didn't show up after ${wait} s, clicking again`);
+      }
       break;
     }
     case "hover": {
