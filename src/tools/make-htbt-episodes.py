@@ -118,7 +118,8 @@ CLICKS["EP05-hot-tub"] = {
           + comp("THHN 6 AWG", "Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft", 120),
     "s5": totals() + wp("Path Lighting"),
     "s6": asm("Exterior GFCI", "Exterior GFCI Outlet — 20A, 120V, TR/WR, NMB, New Construction")
-          + asm("Bollard", "Bollard Light — UF Cable, 35 Ft, Concrete Base", 3, pkg=1)
+          + asm("Bollard", "Bollard Light — UF Cable, 35 Ft, Concrete Base", pkg=1)
+          + count("Bollard Light — UF Cable, w/ Concrete Base", 3)   # the project shows a shorter name
           + option_on_proposal("Path Lighting"),
     "s7": homeowner_adds(),
 }

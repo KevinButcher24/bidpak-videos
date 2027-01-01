@@ -417,7 +417,7 @@ segments:
       role: spinbutton
       within:
         role: row
-        name: Bollard Light — UF Cable, 35 Ft, Concrete Base
+        name: Bollard Light — UF Cable, w/ Concrete Base
         exact: false
       value: '3'
   - press: Tab
