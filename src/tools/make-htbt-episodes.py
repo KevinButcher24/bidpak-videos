@@ -86,6 +86,7 @@ CLICKS = {
         "s7": homeowner_adds(),
     },
 }
+TEMPLATE_EPS = {"EP04-generator-interlock"}
 FOCUS = {"s1": {"x": 600, "y": 70, "w": 780, "h": 650}, "s2": PKG, "s3": PKG, "s4": PKG, "s5": TOT, "s6": PKG, "s7": PROP}
 
 COMMON = {"series": "How To Bid That?", "outro_series": True,
@@ -104,9 +105,10 @@ def scripts():
     return out
 
 
-def setup(ptype, customer):
-    # Off camera: page size 110% and the plain New Project screens (same as EP02). Filming starts on Project Info.
-    return [{"goto": "/new/project"},
+def setup(ptype, customer, template=False):
+    # Off camera: page size 110% and the plain New Project screens (same as EP02). Filming starts on Project Info,
+    # or, for a template episode, on the "Choose from a template?" screen (s1 then picks it and fills the rest).
+    a = [{"goto": "/new/project"},
             {"click": {"role": "button", "name": "Make The Page Smaller"}},
             {"click": {"role": "button", "name": ptype}},
             {"click": {"role": "link", "name": "New Customer"}},
@@ -115,8 +117,10 @@ def setup(ptype, customer):
             {"click": {"role": "button", "name": "Submit right"}},
             {"hover": {"text": "Billing Address", "exact": False}},
             {"click": {"role": "button", "name": "Skip right"}},
-            {"hover": {"role": "heading", "name": "Choose from a template?"}},
-            {"click": {"role": "button", "name": "Skip right"}},
+            {"hover": {"role": "heading", "name": "Choose from a template?"}}]
+    if template:
+        return a
+    return a + [{"click": {"role": "button", "name": "Skip right"}},
             {"hover": {"role": "textbox", "name": "Project Name"}},
             {"fill": {"role": "textbox", "name": "* City", "value": "Snoqualmie"}},
             {"fill": {"role": "textbox", "name": "* State", "value": "WA"}},
@@ -157,7 +161,7 @@ for n, segs in scripts().items():
     doc = {"id": eid, "title": f"How To Bid That? {short}", "short_title": short, **COMMON,
            "project_type": ptype,
            "protect": [{"x": 1530, "y": 212, "w": 320, "h": 58}],   # take-off totals at page size 110% (as EP02)
-           "setup": setup(ptype, customer), "cleanup": cleanup(customer, project), "segments": segs}
+           "setup": setup(ptype, customer, eid in TEMPLATE_EPS), "cleanup": cleanup(customer, project), "segments": segs}
     d = ROOT / "episodes" / eid
     d.mkdir(parents=True, exist_ok=True)
     head = ("# Made by src/tools/make-htbt-episodes.py from the approved script (docs/scripts/HTBT-EP03-EP08.md; Kevin approved Jan 1, 2027).\n"

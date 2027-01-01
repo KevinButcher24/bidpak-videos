@@ -47,24 +47,6 @@ setup:
 - hover:
     role: heading
     name: Choose from a template?
-- click:
-    role: button
-    name: Skip right
-- hover:
-    role: textbox
-    name: Project Name
-- fill:
-    role: textbox
-    name: '* City'
-    value: Snoqualmie
-- fill:
-    role: textbox
-    name: '* State'
-    value: WA
-- fill:
-    role: textbox
-    name: '* Zip'
-    value: '98065'
 cleanup:
 - goto: /project
 - click:
