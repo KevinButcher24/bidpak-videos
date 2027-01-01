@@ -56,9 +56,11 @@ def comp(search, row, n):
 def totals():
     return [{"highlight": {"css": "[class*=ProposalTotals]", "ms": 1000}}]
 
-def option_on_proposal():
+def option_on_proposal(pkg):
     # Mark the option package Optional, open the proposal in customer view (as EP02).
-    return [{"click": {"role": "switch", "name": "Optional", "nth": 1}}, {"wait": 2.5},   # let the switch save
+    return [{"wait": 1.5}, {"click": {"role": "switch", "name": "Optional",
+                                       "within": {"role": "button", "name": pkg, "exact": False}}},
+            {"wait": 2.5},   # let the switch save
             {"goto": "/project/{project}/proposal/1?type=Proposal"}, {"zoom": PROP}, {"wait": 2},
             {"click": {"role": "switch", "name": "Customer View", "exact": False}},
             {"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}}]
@@ -80,7 +82,7 @@ CLICKS = {
         "s4": comp("EMT Conduit", "EMT Conduit — 3/4 Inch, Per Ft", 25)
               + comp("THHN 6 AWG", "Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft", 50),
         "s5": totals() + wp("Second EV Charger"),
-        "s6": asm("EV Capable", "EV Capable — Future EV Readiness", pkg=1) + option_on_proposal(),
+        "s6": asm("EV Capable", "EV Capable — Future EV Readiness", pkg=1) + option_on_proposal("Second EV Charger"),
         "s7": homeowner_adds(),
     },
 }

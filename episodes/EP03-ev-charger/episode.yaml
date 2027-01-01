@@ -379,10 +379,14 @@ segments:
       timeout: 15
   - zoom: *id001
   - wait: 2.5
+  - wait: 1.5
   - click:
       role: switch
       name: Optional
-      nth: 1
+      within:
+        role: button
+        name: Second EV Charger
+        exact: false
   - wait: 2.5
   - goto: /project/{project}/proposal/1?type=Proposal
   - zoom: &id004
