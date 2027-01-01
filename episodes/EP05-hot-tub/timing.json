@@ -1,0 +1,37 @@
+[
+ {
+  "segment": "s1",
+  "start": 0.0,
+  "end": 16.96
+ },
+ {
+  "segment": "s2",
+  "start": 17.46,
+  "end": 31.8
+ },
+ {
+  "segment": "s3",
+  "start": 32.3,
+  "end": 49.26
+ },
+ {
+  "segment": "s4",
+  "start": 49.76,
+  "end": 68.89
+ },
+ {
+  "segment": "s5",
+  "start": 69.39,
+  "end": 74.17
+ },
+ {
+  "segment": "s6",
+  "start": 74.67,
+  "end": 97.72
+ },
+ {
+  "segment": "s7",
+  "start": 98.22,
+  "end": 118.22
+ }
+]

@@ -1,0 +1,127 @@
+# Made by src/tools/make-htbt-episodes.py from the approved script (docs/scripts/HTBT-EP03-EP08.md; Kevin approved Jan 1, 2027).
+# Record on web.bidpak.com. Invented customer and project; cleanup deletes both. Nothing is signed or submitted.
+# No HeyGen render yet (credits reset Jan 9): timing.json is an ESTIMATE until avatar.mp4 exists.
+id: EP05-hot-tub
+title: How To Bid That? Hot Tub Hookup
+short_title: Hot Tub Hookup
+series: How To Bid That?
+outro_series: true
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.83
+face_y: 0.42
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+project_type: Residential
+setup:
+- goto: /new/project
+- click:
+    role: button
+    name: Make The Page Smaller
+- click:
+    role: button
+    name: Residential
+- click:
+    role: link
+    name: New Customer
+- click:
+    role: link
+    name: Individual
+- fill:
+    role: textbox
+    name: Name
+    value: Aspen Court Residence
+- click:
+    role: button
+    name: Submit right
+- hover:
+    text: Billing Address
+    exact: false
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: heading
+    name: Choose from a template?
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: textbox
+    name: Project Name
+- fill:
+    role: textbox
+    name: '* City'
+    value: Snoqualmie
+- fill:
+    role: textbox
+    name: '* State'
+    value: WA
+- fill:
+    role: textbox
+    name: '* Zip'
+    value: '98065'
+cleanup:
+- goto: /project
+- click:
+    role: link
+    name: P-
+    exact: false
+    within:
+      role: row
+      name: Aspen Court Hot Tub
+      exact: false
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Project
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Projects
+- goto: /customer
+- click:
+    role: link
+    name: Aspen Court Residence
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Customer
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Customers
+segments:
+- id: s1
+  narration: Hey everybody, it's Kevin with BidPak. Today we're bidding a hot tub hookup. It looks like one circuit,
+    but there's more to it than that. I'll show you the three spots where most electricians leave money on the table.
+  actions: []
+- id: s2
+  narration: I start a new project and add a work package called Hot Tub. Then I pull the spa circuit from the catalog,
+    with the breaker, the wire and the labor already built in.
+  actions: []
+- id: s3
+  narration: Money spot number one is the disconnect. A hot tub needs a GFCI disconnect within sight of the tub.
+    That's a piece of equipment, plus its own install time. So it goes on the bid as its own line.
+  actions: []
+- id: s4
+  narration: Money spot number two is getting there. Most tubs sit out in the yard, so the circuit goes underground.
+    I add the trench and the conduit, set the real length, and every foot gets counted. A few clicks, and the price
+    updates right away.
+  actions: []
+- id: s5
+  narration: That's the whole hot tub take-off, built in about [X minutes].
+  actions: []
+- id: s6
+  narration: Money spot number three is around the tub. Code usually wants a GFCI outlet near the tub, so that goes
+    in the base bid. Then I add path lighting as an option, because nobody wants to walk out to a hot tub in the
+    dark. The homeowner picks it right on the proposal.
+  actions: []
+- id: s7
+  narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
+    built. So that's a hot tub hookup, bid complete, with nothing left on the table. That's how you bid it with
+    BidPak. See you on the next one.
+  actions: []

@@ -1,0 +1,128 @@
+# Made by src/tools/make-htbt-episodes.py from the approved script (docs/scripts/HTBT-EP03-EP08.md; Kevin approved Jan 1, 2027).
+# Record on web.bidpak.com. Invented customer and project; cleanup deletes both. Nothing is signed or submitted.
+# No HeyGen render yet (credits reset Jan 9): timing.json is an ESTIMATE until avatar.mp4 exists.
+id: EP04-generator-interlock
+title: How To Bid That? Generator Interlock Kit
+short_title: Generator Interlock Kit
+series: How To Bid That?
+outro_series: true
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.83
+face_y: 0.42
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+project_type: Residential
+setup:
+- goto: /new/project
+- click:
+    role: button
+    name: Make The Page Smaller
+- click:
+    role: button
+    name: Residential
+- click:
+    role: link
+    name: New Customer
+- click:
+    role: link
+    name: Individual
+- fill:
+    role: textbox
+    name: Name
+    value: Birch Hollow Residence
+- click:
+    role: button
+    name: Submit right
+- hover:
+    text: Billing Address
+    exact: false
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: heading
+    name: Choose from a template?
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: textbox
+    name: Project Name
+- fill:
+    role: textbox
+    name: '* City'
+    value: Snoqualmie
+- fill:
+    role: textbox
+    name: '* State'
+    value: WA
+- fill:
+    role: textbox
+    name: '* Zip'
+    value: '98065'
+cleanup:
+- goto: /project
+- click:
+    role: link
+    name: P-
+    exact: false
+    within:
+      role: row
+      name: Birch Hollow Generator Interlock
+      exact: false
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Project
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Projects
+- goto: /customer
+- click:
+    role: link
+    name: Birch Hollow Residence
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Customer
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Customers
+segments:
+- id: s1
+  narration: Hey everybody, it's Kevin with BidPak. Today we're bidding a generator interlock kit, so the homeowner
+    can run the house off a portable generator when the power goes out. And I'll show you the three spots where
+    most electricians come up short.
+  actions: []
+- id: s2
+  narration: I start a new project from the Generator Interlock template. The interlock kit, the two-pole breaker
+    and the labor are already in it. No building it from scratch.
+  actions: []
+- id: s3
+  narration: Money spot number one is the inlet. The generator sits outside, so the power inlet goes on the outside
+    wall, and the cable runs all the way back to the panel. I set the real length, and every foot gets counted.
+  actions: []
+- id: s4
+  narration: Money spot number two is making room in the panel. The interlock needs the breaker spaces at the top
+    of the panel. In an older panel, that means moving circuits, and that's real time with the cover off. So I add
+    the labor to relocate them. It takes a few seconds, and the price updates right away.
+  actions: []
+- id: s5
+  narration: That's the whole interlock take-off, built in about [X minutes].
+  actions: []
+- id: s6
+  narration: Money spot number three is protection. Portable generators don't make the cleanest power. So I add
+    a whole-home surge protector as an option. The homeowner can add it right on the proposal, see the new total,
+    and sign on screen.
+  actions: []
+- id: s7
+  narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
+    built. So that's a generator interlock, bid complete, with nothing left on the table. That's how you bid it
+    with BidPak. See you on the next one.
+  actions: []

@@ -1,0 +1,127 @@
+# Made by src/tools/make-htbt-episodes.py from the approved script (docs/scripts/HTBT-EP03-EP08.md; Kevin approved Jan 1, 2027).
+# Record on web.bidpak.com. Invented customer and project; cleanup deletes both. Nothing is signed or submitted.
+# No HeyGen render yet (credits reset Jan 9): timing.json is an ESTIMATE until avatar.mp4 exists.
+id: EP07-shop-subpanel
+title: How To Bid That? Detached Shop Subpanel
+short_title: Detached Shop Subpanel
+series: How To Bid That?
+outro_series: true
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.83
+face_y: 0.42
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+project_type: Residential
+setup:
+- goto: /new/project
+- click:
+    role: button
+    name: Make The Page Smaller
+- click:
+    role: button
+    name: Residential
+- click:
+    role: link
+    name: New Customer
+- click:
+    role: link
+    name: Individual
+- fill:
+    role: textbox
+    name: Name
+    value: Alder Creek Residence
+- click:
+    role: button
+    name: Submit right
+- hover:
+    text: Billing Address
+    exact: false
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: heading
+    name: Choose from a template?
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: textbox
+    name: Project Name
+- fill:
+    role: textbox
+    name: '* City'
+    value: Snoqualmie
+- fill:
+    role: textbox
+    name: '* State'
+    value: WA
+- fill:
+    role: textbox
+    name: '* Zip'
+    value: '98065'
+cleanup:
+- goto: /project
+- click:
+    role: link
+    name: P-
+    exact: false
+    within:
+      role: row
+      name: Alder Creek Shop Subpanel
+      exact: false
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Project
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Projects
+- goto: /customer
+- click:
+    role: link
+    name: Alder Creek Residence
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Customer
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Customers
+segments:
+- id: s1
+  narration: 'Hey everybody, it''s Kevin with BidPak. Today we''re bidding power to a detached shop: a subpanel
+    out in a separate building. And I''ll show you the three spots where most electricians come up short.'
+  actions: []
+- id: s2
+  narration: I start a new project and add a work package called Shop. Then I pull the subpanel from the catalog,
+    with the breakers and the labor already built in.
+  actions: []
+- id: s3
+  narration: Money spot number one is the feeder. The shop is out across the yard, so the feeder goes underground.
+    I add the trench and the conduit, set the real length, and every foot of wire gets counted.
+  actions: []
+- id: s4
+  narration: Money spot number two is grounding. A separate building needs its own grounding electrode, so that's
+    ground rods and the wire to bond them. It's easy to forget, and it's real material and real time. I add it,
+    and the price updates right away.
+  actions: []
+- id: s5
+  narration: That's the whole shop take-off, built in about [X minutes].
+  actions: []
+- id: s6
+  narration: Money spot number three is what they'll do out there. Shop owners want a welder or a compressor sooner
+    or later. So I add a two-forty outlet as an option. They can add it right on the proposal, see the new total,
+    and sign on screen.
+  actions: []
+- id: s7
+  narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
+    built. So that's a detached shop, bid complete, with nothing left on the table. That's how you bid it with BidPak.
+    See you on the next one.
+  actions: []

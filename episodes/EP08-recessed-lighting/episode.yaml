@@ -1,0 +1,127 @@
+# Made by src/tools/make-htbt-episodes.py from the approved script (docs/scripts/HTBT-EP03-EP08.md; Kevin approved Jan 1, 2027).
+# Record on web.bidpak.com. Invented customer and project; cleanup deletes both. Nothing is signed or submitted.
+# No HeyGen render yet (credits reset Jan 9): timing.json is an ESTIMATE until avatar.mp4 exists.
+id: EP08-recessed-lighting
+title: How To Bid That? Recessed Lighting Retrofit
+short_title: Recessed Lighting Retrofit
+series: How To Bid That?
+outro_series: true
+avatar_look_id: c2c4967829c948548fe8e0de421ef08a
+face_zoom: 0.83
+face_y: 0.42
+voice_id: 3a92fcc3e11a4e759eed06eb80ebb4df
+voice_speed: 0.9
+project_type: Residential
+setup:
+- goto: /new/project
+- click:
+    role: button
+    name: Make The Page Smaller
+- click:
+    role: button
+    name: Residential
+- click:
+    role: link
+    name: New Customer
+- click:
+    role: link
+    name: Individual
+- fill:
+    role: textbox
+    name: Name
+    value: Spruce Hill Residence
+- click:
+    role: button
+    name: Submit right
+- hover:
+    text: Billing Address
+    exact: false
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: heading
+    name: Choose from a template?
+- click:
+    role: button
+    name: Skip right
+- hover:
+    role: textbox
+    name: Project Name
+- fill:
+    role: textbox
+    name: '* City'
+    value: Snoqualmie
+- fill:
+    role: textbox
+    name: '* State'
+    value: WA
+- fill:
+    role: textbox
+    name: '* Zip'
+    value: '98065'
+cleanup:
+- goto: /project
+- click:
+    role: link
+    name: P-
+    exact: false
+    within:
+      role: row
+      name: Spruce Hill Living Room Lights
+      exact: false
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Project
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Projects
+- goto: /customer
+- click:
+    role: link
+    name: Spruce Hill Residence
+    timeout: 15
+- click:
+    role: button
+    name: delete Delete Customer
+- click:
+    role: button
+    name: OK
+- hover:
+    role: heading
+    name: Customers
+segments:
+- id: s1
+  narration: Hey everybody, it's Kevin with BidPak. Today we're bidding a recessed lighting retrofit in an existing
+    living room. It's a popular job, and an easy one to underbid. I'll show you the three spots where the money
+    is.
+  actions: []
+- id: s2
+  narration: I start a new project and add a work package called Living Room. Then I pull in the LED wafer lights
+    from the catalog and set the count. The light, the wire and the labor are already built in.
+  actions: []
+- id: s3
+  narration: Money spot number one is old work. This ceiling is finished, so every light means cutting in and fishing
+    wire across the joists. That takes longer than new construction. So I add the fishing time and the price updates
+    right away. Changes like these take a few seconds.
+  actions: []
+- id: s4
+  narration: Money spot number two is the dimmer. LED lights need a dimmer made for LEDs, or the customer calls
+    you back about flicker. So I use the LED dimmer, not the cheapest switch in the box.
+  actions: []
+- id: s5
+  narration: That's the whole lighting take-off, built in about [X minutes].
+  actions: []
+- id: s6
+  narration: Money spot number three is the upgrade. A lot of homeowners want to control the lights from their phone.
+    So I add smart switches as an option. They can add them right on the proposal and see the new total.
+  actions: []
+- id: s7
+  narration: And once the take-off's done, BidPak does the rest. The labor, the pricing and the proposal are already
+    built. So that's a recessed lighting retrofit, bid complete, with nothing left on the table. That's how you
+    bid it with BidPak. See you on the next one.
+  actions: []
