@@ -38,14 +38,14 @@ def count(row, n):
 
 def asm(search, row, n=None):
     # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
-    a = [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG}, {"wait": 1},
-         {"fill": {"css": ".ant-modal-body input.ant-input:visible", "value": search}}, {"press": "Enter"},
+    a = [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG},
+         {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
          {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG}]
     return a + (count(row, n) if n else [])
 
 def comp(search, row, n):
-    return [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG}, {"wait": 1},
-            {"fill": {"css": ".ant-modal-body input.ant-input:visible", "value": search}}, {"press": "Enter"},
+    return [{"wait": 1.2}, {"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG},
+            {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
             {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}] + count(row, n)
 
 def totals():

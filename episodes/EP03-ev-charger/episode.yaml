@@ -168,10 +168,12 @@ segments:
       y: 16
       w: 968
       h: 800
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: Hardwired
+      timeout: 20
   - press: Enter
   - click:
       role: button
@@ -194,10 +196,12 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: Load Calculation
+      timeout: 20
   - press: Enter
   - click:
       role: button
@@ -214,10 +218,12 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: Load Management
+      timeout: 20
   - press: Enter
   - click:
       role: button
@@ -240,10 +246,12 @@ segments:
       name: Add Component
       nth: 0
   - zoom: *id002
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: EMT Conduit
+      timeout: 20
   - press: Enter
   - click:
       role: button
@@ -272,10 +280,12 @@ segments:
       name: Add Component
       nth: 0
   - zoom: *id002
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: THHN 6 AWG
+      timeout: 20
   - press: Enter
   - click:
       role: button
@@ -337,10 +347,12 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
-  - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input:visible
+      role: textbox
+      within:
+        role: dialog
       value: EV Capable
+      timeout: 20
   - press: Enter
   - click:
       role: button
