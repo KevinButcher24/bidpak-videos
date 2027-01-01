@@ -91,7 +91,11 @@ segments:
     y: 70
     w: 780
     h: 650
-  actions: []
+  actions:
+  - highlight:
+      role: combobox
+      ms: 1500
+  - wait: 1
 - id: s2
   narration: I start a new project from the Generator Interlock template. The interlock kit, the two-pole breaker
     and the labor are already in it. No building it from scratch.
@@ -100,7 +104,41 @@ segments:
     y: 170
     w: 760
     h: 630
-  actions: []
+  actions:
+  - select:
+      role: combobox
+      value: Residential Generator Interlock Kit
+  - wait: 1
+  - click:
+      role: button
+      name: Submit right
+  - hover:
+      role: textbox
+      name: Project Name
+      timeout: 15
+  - fill:
+      role: textbox
+      name: '* City'
+      value: Snoqualmie
+  - fill:
+      role: textbox
+      name: '* State'
+      value: WA
+  - fill:
+      role: textbox
+      name: '* Zip'
+      value: '98065'
+  - fill:
+      role: textbox
+      name: Project Name
+      value: Birch Hollow Generator Interlock
+  - wait: 1
+  - click:
+      role: button
+      name: Submit
+  - goto: /project/{project}/design?tab=2
+  - zoom: *id001
+  - wait: 3
 - id: s3
   narration: Money spot number one is the inlet. The generator sits outside, so the power inlet goes on the outside
     wall, and the cable runs all the way back to the panel. I set the real length, and every foot gets counted.

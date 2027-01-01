@@ -85,6 +85,18 @@ CLICKS = {
         "s6": asm("EV Capable", "EV Capable — Future EV Readiness", pkg=1) + option_on_proposal("Second EV Charger"),
         "s7": homeowner_adds(),
     },
+    "EP04-generator-interlock": {
+        "s1": [{"highlight": {"role": "combobox", "ms": 1500}}, {"wait": 1}],
+        "s2": [{"select": {"role": "combobox", "value": "Residential Generator Interlock Kit"}}, {"wait": 1},
+               {"click": {"role": "button", "name": "Submit right"}},
+               {"hover": {"role": "textbox", "name": "Project Name", "timeout": 15}},
+               {"fill": {"role": "textbox", "name": "* City", "value": "Snoqualmie"}},
+               {"fill": {"role": "textbox", "name": "* State", "value": "WA"}},
+               {"fill": {"role": "textbox", "name": "* Zip", "value": "98065"}},
+               {"fill": {"role": "textbox", "name": "Project Name", "value": "Birch Hollow Generator Interlock"}}, {"wait": 1},
+               {"click": {"role": "button", "name": "Submit"}},
+               {"goto": "/project/{project}/design?tab=2"}, {"zoom": PKG}, {"wait": 3}],
+    },
 }
 TEMPLATE_EPS = {"EP04-generator-interlock"}
 FOCUS = {"s1": {"x": 600, "y": 70, "w": 780, "h": 650}, "s2": PKG, "s3": PKG, "s4": PKG, "s5": TOT, "s6": PKG, "s7": PROP}
