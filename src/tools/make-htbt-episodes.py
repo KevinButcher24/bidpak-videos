@@ -58,8 +58,8 @@ def totals():
 
 def option_on_proposal():
     # Mark the option package Optional, open the proposal in customer view (as EP02).
-    return [{"click": {"role": "switch", "name": "Optional", "nth": 1}},
-            {"goto": "/project/{project}/proposal/1?type=Proposal"}, {"zoom": PROP},
+    return [{"click": {"role": "switch", "name": "Optional", "nth": 1}}, {"wait": 2.5},   # let the switch save
+            {"goto": "/project/{project}/proposal/1?type=Proposal"}, {"zoom": PROP}, {"wait": 2},
             {"click": {"role": "switch", "name": "Customer View", "exact": False}},
             {"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}}]
 

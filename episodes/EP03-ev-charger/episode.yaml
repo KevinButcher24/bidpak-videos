@@ -387,12 +387,14 @@ segments:
       role: switch
       name: Optional
       nth: 1
+  - wait: 2.5
   - goto: /project/{project}/proposal/1?type=Proposal
   - zoom: &id004
       x: 522
       y: 200
       w: 946
       h: 790
+  - wait: 2
   - click:
       role: switch
       name: Customer View
