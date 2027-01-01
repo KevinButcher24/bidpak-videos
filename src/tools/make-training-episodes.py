@@ -162,6 +162,7 @@ def with_graphics(segs, graphics):
         if sg["id"] in graphics:
             sg["graphic"] = graphics[sg["id"]]
             sg["focus"] = {"x": 90, "y": 60, "w": 1500, "h": 880}   # vertical cut: zoom onto the graphic's text
+            sg["bubble"] = "right"   # the graphic keeps the bottom-right corner clear for it
     return segs
 
 def g(title, items, layout="list", kicker=None):

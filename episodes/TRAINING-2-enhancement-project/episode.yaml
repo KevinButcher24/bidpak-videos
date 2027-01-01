@@ -41,6 +41,7 @@ segments:
     y: 60
     w: 1500
     h: 880
+  bubble: right
 - id: s02
   narration: 'While you were working, you saw more. Builder-grade outlets throughout, and a panel that''s past its
     prime. Here''s the line that turns that into phase two: "I''ve got the immediate problem fixed. But the rest
@@ -66,6 +67,7 @@ segments:
     y: 60
     w: 1500
     h: 880
+  bubble: right
 - id: s03
   narration: 'What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and
     smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years:
@@ -91,6 +93,7 @@ segments:
     y: 60
     w: 1500
     h: 880
+  bubble: right
 - id: s04
   narration: 'Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements
     template. A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak
@@ -168,6 +171,7 @@ segments:
     y: 60
     w: 1500
     h: 880
+  bubble: right
 - id: s06
   narration: From the template, I select just the five packages I need and mark each one optional. Everything I
     don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and
@@ -479,3 +483,4 @@ segments:
     y: 60
     w: 1500
     h: 880
+  bubble: right
