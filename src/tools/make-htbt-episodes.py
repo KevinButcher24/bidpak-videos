@@ -87,7 +87,8 @@ CLICKS = {
     },
     "EP04-generator-interlock": {
         "s1": [{"highlight": {"role": "combobox", "ms": 1500}}, {"wait": 1}],
-        "s2": [{"select": {"role": "combobox", "value": "Residential Generator Interlock Kit"}}, {"wait": 1},
+        "s2": [{"fill": {"role": "combobox", "value": "Generator"}}, {"wait": 1.5},
+               {"click": {"text": "Generator Interlock", "exact": False, "timeout": 15}}, {"wait": 1},
                {"click": {"role": "button", "name": "Submit right"}},
                {"hover": {"role": "textbox", "name": "Project Name", "timeout": 15}},
                {"fill": {"role": "textbox", "name": "* City", "value": "Snoqualmie"}},

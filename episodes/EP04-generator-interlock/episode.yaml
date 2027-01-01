@@ -105,9 +105,14 @@ segments:
     w: 760
     h: 630
   actions:
-  - select:
+  - fill:
       role: combobox
-      value: Residential Generator Interlock Kit
+      value: Generator
+  - wait: 1.5
+  - click:
+      text: Generator Interlock
+      exact: false
+      timeout: 15
   - wait: 1
   - click:
       role: button
