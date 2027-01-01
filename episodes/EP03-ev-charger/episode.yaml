@@ -170,7 +170,7 @@ segments:
       h: 800
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: Hardwired
   - press: Enter
   - click:
@@ -196,7 +196,7 @@ segments:
   - zoom: *id002
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: Load Calculation
   - press: Enter
   - click:
@@ -216,7 +216,7 @@ segments:
   - zoom: *id002
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: Load Management
   - press: Enter
   - click:
@@ -242,7 +242,7 @@ segments:
   - zoom: *id002
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: EMT Conduit
   - press: Enter
   - click:
@@ -274,7 +274,7 @@ segments:
   - zoom: *id002
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: THHN 6 AWG
   - press: Enter
   - click:
@@ -339,7 +339,7 @@ segments:
   - zoom: *id002
   - wait: 1
   - fill:
-      css: .ant-modal-body input.ant-input
+      css: .ant-modal-body input.ant-input:visible
       value: EV Capable
   - press: Enter
   - click:
