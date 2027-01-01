@@ -355,13 +355,9 @@ segments:
   bubble: right
   actions:
   - click:
-      role: img
-      name: right
-      nth: 0
-  - click:
       role: button
       name: Add Assembly
-      nth: 0
+      nth: 1
       until:
         text: My Assemblies
       wait: 5

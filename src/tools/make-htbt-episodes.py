@@ -37,9 +37,9 @@ def wp(name):
 def count(row, n):
     return [{"zoom": TOT}, {"fill": {"role": "spinbutton", "within": rowq(row), "value": str(n)}}, {"press": "Tab"}]
 
-def asm(search, row, n=None):
+def asm(search, row, n=None, pkg=0):
     # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
-    a = [{"click": {"role": "button", "name": "Add Assembly", "nth": 0,
+    a = [{"click": {"role": "button", "name": "Add Assembly", "nth": pkg,
                     "until": {"text": "My Assemblies"}, "wait": 5}},   # the catalog can take seconds to open, or drop the click
          {"zoom": DLG},
          {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
@@ -69,7 +69,6 @@ def homeowner_adds():
             {"scroll_to": {"text": "Grand Total", "exact": False}},
             {"hover": {"text": "Sign here using your finger or mouse"}}]   # nothing is signed or submitted
 
-FOLD = [{"click": {"role": "img", "name": "right", "nth": 0}}]   # fold the finished base package
 
 CLICKS = {
     "EP03-ev-charger": {
@@ -81,7 +80,7 @@ CLICKS = {
         "s4": comp("EMT Conduit", "EMT Conduit — 3/4 Inch, Per Ft", 25)
               + comp("THHN 6 AWG", "Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft", 50),
         "s5": totals() + wp("Second EV Charger"),
-        "s6": FOLD + asm("EV Capable", "EV Capable — Future EV Readiness") + option_on_proposal(),
+        "s6": asm("EV Capable", "EV Capable — Future EV Readiness", pkg=1) + option_on_proposal(),
         "s7": homeowner_adds(),
     },
 }
