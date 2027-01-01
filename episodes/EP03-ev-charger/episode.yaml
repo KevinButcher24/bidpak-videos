@@ -170,7 +170,7 @@ segments:
       h: 800
   - hover:
       text: My Assemblies
-      timeout: 25
+      timeout: 60
   - fill:
       role: textbox
       within:
@@ -201,7 +201,7 @@ segments:
   - zoom: *id002
   - hover:
       text: My Assemblies
-      timeout: 25
+      timeout: 60
   - fill:
       role: textbox
       within:
@@ -226,7 +226,7 @@ segments:
   - zoom: *id002
   - hover:
       text: My Assemblies
-      timeout: 25
+      timeout: 60
   - fill:
       role: textbox
       within:
@@ -359,7 +359,7 @@ segments:
   - zoom: *id002
   - hover:
       text: My Assemblies
-      timeout: 25
+      timeout: 60
   - fill:
       role: textbox
       within:

@@ -40,7 +40,7 @@ def count(row, n):
 def asm(search, row, n=None):
     # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
     a = [{"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG},
-         {"hover": {"text": "My Assemblies", "timeout": 25}},   # the catalog takes several seconds to open
+         {"hover": {"text": "My Assemblies", "timeout": 60}},   # the catalog takes several seconds to open
          {"fill": {"role": "textbox", "within": {"role": "dialog"}, "value": search, "timeout": 20}}, {"press": "Enter"},
          {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG},
          {"wait": 2.5}]   # the new row lands and the buttons below it move down
