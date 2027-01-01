@@ -15,7 +15,72 @@ EPISODES = {   # number: (folder id, short title, project type, invented custome
     7: ("EP07-shop-subpanel", "Detached Shop Subpanel", "Residential", "Alder Creek Residence", "Alder Creek Shop Subpanel"),
     8: ("EP08-recessed-lighting", "Recessed Lighting Retrofit", "Residential", "Spruce Hill Residence", "Spruce Hill Living Room Lights"),
 }
-CLICKS: dict = {}   # "EP03-ev-charger": {"s2": [...actions]} once mapped on web.bidpak.com
+# ---- click helpers (same patterns as EP02, mapped on web.bidpak.com) ----
+PKG = {"x": 150, "y": 170, "w": 760, "h": 630}        # vertical-cut focus on the take-off packages
+TOT = {"x": 1130, "y": 200, "w": 730, "h": 600}        # focus on the totals / counts
+DLG = {"x": 476, "y": 16, "w": 968, "h": 800}          # catalog pop-up
+PROP = {"x": 522, "y": 200, "w": 946, "h": 790}        # proposal
+rowq = lambda name: {"role": "row", "name": name, "exact": False}
+
+def intro(project):
+    return [{"highlight": {"role": "textbox", "name": "Project Name", "ms": 1500}}, {"wait": 1.5},
+            {"fill": {"role": "textbox", "name": "Project Name", "value": project}}, {"wait": 2},
+            {"click": {"role": "button", "name": "Submit"}},
+            {"goto": "/project/{project}/design?tab=2"}, {"zoom": {"x": 0, "y": 0, "w": 1920, "h": 1080}}]
+
+def wp(name):
+    return [{"click": {"role": "button", "name": "Add Work Package"}}, {"zoom": {"x": 476, "y": 10, "w": 968, "h": 400}},
+            {"fill": {"role": "textbox", "name": "Work Package", "exact": False, "value": name}},
+            {"click": {"role": "button", "name": "Submit", "within": {"role": "dialog"}}}, {"zoom": PKG}]
+
+def count(row, n):
+    return [{"zoom": TOT}, {"fill": {"role": "spinbutton", "within": rowq(row), "value": str(n)}}, {"press": "Tab"}]
+
+def asm(search, row, n=None):
+    # Catalog pop-up search; one-word-ish searches dodge the catalog's broken-symbol search error (see STATUS.md).
+    a = [{"click": {"role": "button", "name": "Add Assembly", "nth": 0}}, {"zoom": DLG},
+         {"fill": {"css": ".ant-modal-body input.ant-input", "value": search}}, {"press": "Enter"},
+         {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}, {"zoom": PKG}]
+    return a + (count(row, n) if n else [])
+
+def comp(search, row, n):
+    return [{"click": {"role": "button", "name": "Add Component", "nth": 0}}, {"zoom": DLG},
+            {"fill": {"css": ".ant-modal-body input.ant-input", "value": search}}, {"press": "Enter"},
+            {"click": {"role": "button", "name": "plus Add", "within": rowq(row), "timeout": 15}}] + count(row, n)
+
+def totals():
+    return [{"highlight": {"css": "[class*=ProposalTotals]", "ms": 1000}}]
+
+def option_on_proposal():
+    # Mark the option package Optional, open the proposal in customer view (as EP02).
+    return [{"click": {"role": "switch", "name": "Optional", "nth": 1}},
+            {"goto": "/project/{project}/proposal/1?type=Proposal"}, {"zoom": PROP},
+            {"click": {"role": "switch", "name": "Customer View", "exact": False}},
+            {"scroll_to": {"role": "heading", "name": "Optional — Work Packages"}}]
+
+def homeowner_adds():
+    return [{"click": {"role": "button", "name": "plus", "nth": 0}},
+            {"highlight": {"text": "Grand Total", "exact": False, "ms": 1800}},
+            {"scroll_to": {"text": "Grand Total", "exact": False}},
+            {"hover": {"text": "Sign here using your finger or mouse"}}]   # nothing is signed or submitted
+
+FOLD = [{"click": {"role": "img", "name": "right", "nth": 0}}]   # fold the finished base package
+
+CLICKS = {
+    "EP03-ev-charger": {
+        "s1": intro("Cedar Ridge EV Charger"),
+        "s2": [{"wait": 0.5}] + wp("EV Charger")
+              + asm("Hardwired", "EV Charger — Hardwired, 60A, 6 AWG THHN, 3/4 Inch EMT, 50 Ft"),
+        "s3": asm("Load Calculation", "Load Calculation — Single-Family")
+              + asm("Load Management", "EV Charger Load Management — RVE 200A EVEMS"),
+        "s4": comp("EMT Conduit", "EMT Conduit — 3/4 Inch, Per Ft", 25)
+              + comp("THHN 6 AWG", "Wire, THHN — 6 AWG CU, Stranded, Black, Per Ft", 50),
+        "s5": totals() + wp("Second EV Charger"),
+        "s6": FOLD + asm("EV Capable", "EV Capable — Future EV Readiness") + option_on_proposal(),
+        "s7": homeowner_adds(),
+    },
+}
+FOCUS = {"s1": {"x": 600, "y": 70, "w": 780, "h": 650}, "s2": PKG, "s3": PKG, "s4": PKG, "s5": TOT, "s6": PKG, "s7": PROP}
 
 COMMON = {"series": "How To Bid That?", "outro_series": True,
           "avatar_look_id": "c2c4967829c948548fe8e0de421ef08a",   # grey cap
@@ -79,9 +144,13 @@ for n, segs in scripts().items():
     eid, short, ptype, customer, project = EPISODES[n]
     clicks = CLICKS.get(eid, {})
     for s in segs:
+        s["focus"] = FOCUS[s["id"]]
+        if s["id"] in ("s5", "s6", "s7"):
+            s["bubble"] = "right"
         s["actions"] = clicks.get(s["id"], [])
     doc = {"id": eid, "title": f"How To Bid That? {short}", "short_title": short, **COMMON,
            "project_type": ptype,
+           "protect": [{"x": 1530, "y": 212, "w": 320, "h": 58}],   # take-off totals at page size 110% (as EP02)
            "setup": setup(ptype, customer), "cleanup": cleanup(customer, project), "segments": segs}
     d = ROOT / "episodes" / eid
     d.mkdir(parents=True, exist_ok=True)
