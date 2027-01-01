@@ -74,7 +74,18 @@ async function find(ctx: RunCtx, t: any): Promise<Locator> {
   }
 }
 
+/** Move the mouse onto the target. If the page shifted meanwhile (a row was added above it), aim again. */
 async function moveTo(ctx: RunCtx, loc: Locator) {
+  let box = await moveOnce(ctx, loc);
+  for (let i = 0; i < 3; i++) {
+    const now = await loc.boundingBox();
+    if (!now || (Math.abs(now.x - box.x) < 4 && Math.abs(now.y - box.y) < 4)) break;
+    box = await moveOnce(ctx, loc);
+  }
+  return box;
+}
+
+async function moveOnce(ctx: RunCtx, loc: Locator) {
   await loc.scrollIntoViewIfNeeded().catch(() => {});
   const box = await loc.boundingBox();
   if (!box) throw new ActionError("Target has no position on screen");
@@ -109,7 +120,18 @@ export async function runAction(ctx: RunCtx, a: Action) {
   const urlBefore = page.url();
   switch (verb) {
     case "goto": {
-      const url = /^https?:/.test(arg) ? arg : ctx.baseUrl + (arg.startsWith("/") ? arg : "/" + arg);
+      let to = String(arg);
+      if (to.includes("{project}")) {
+        // {project} = the project that's open now. Moves inside the app (like its own tabs do), so there's no white reload flash.
+        // Right after "Submit" the app is still saving; wait for the project to open.
+        await page.waitForURL(/\/project\/[A-Za-z0-9]{15,}/, { timeout: FIND_TIMEOUT }).catch(() => {});
+        const id = page.url().match(/\/project\/([A-Za-z0-9]{15,})/)?.[1];
+        if (!id) throw new ActionError(`goto ${arg}: no project is open (the page is ${new URL(page.url()).pathname})`);
+        to = to.replaceAll("{project}", id);
+        const moved = await page.evaluate(u => { const r = (window as any).next?.router; if (!r) return false; r.push(u); return true; }, to);
+        if (moved) { await page.waitForURL(u => u.pathname === to.split("?")[0], { timeout: FIND_TIMEOUT }); break; }
+      }
+      const url = /^https?:/.test(to) ? to : ctx.baseUrl + (to.startsWith("/") ? to : "/" + to);
       await page.goto(url, { waitUntil: "domcontentloaded" });
       break;
     }

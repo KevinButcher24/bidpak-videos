@@ -33,10 +33,11 @@ export function introHtml(w: number, h: number, title: string, logoSrc: string |
   </div>`;
 }
 
-export function outroHtml(w: number, h: number, cta: string, logoSrc: string | null) {
+export function outroHtml(w: number, h: number, cta: string, logoSrc: string | null, series?: string) {
   const s = Math.min(w, h) / 1080;
   return `<div style="width:${w}px;height:${h}px;${glows};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${56 * s}px;text-align:center;padding:0 ${80 * s}px">
     ${logo(logoSrc, 300 * s)}
+    ${series ? `<div style="font-size:${60 * s}px;font-weight:800;color:#fff;line-height:1.1">${esc(series)}</div>` : ""}
     <div style="font-size:${76 * s}px;font-weight:800;color:#fff;line-height:1.15">${esc(cta).replace(/bidpak\.com/i, `<span style="color:${B.yellow}">bidpak.com</span>`)}</div>
   </div>`;
 }
