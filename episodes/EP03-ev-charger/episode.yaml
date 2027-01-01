@@ -168,6 +168,9 @@ segments:
       y: 16
       w: 968
       h: 800
+  - hover:
+      text: My Assemblies
+      timeout: 25
   - fill:
       role: textbox
       within:
@@ -196,6 +199,9 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
+  - hover:
+      text: My Assemblies
+      timeout: 25
   - fill:
       role: textbox
       within:
@@ -218,6 +224,9 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
+  - hover:
+      text: My Assemblies
+      timeout: 25
   - fill:
       role: textbox
       within:
@@ -348,6 +357,9 @@ segments:
       name: Add Assembly
       nth: 0
   - zoom: *id002
+  - hover:
+      text: My Assemblies
+      timeout: 25
   - fill:
       role: textbox
       within:
