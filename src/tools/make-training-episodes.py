@@ -156,6 +156,21 @@ def with_cutaway(segs, sid, file):
             sg["cutaway"] = {"file": file, "align": "end"}
     return segs
 
+def with_graphics(segs, graphics):
+    # Branded full-screen graphics for talking scenes with nothing new on screen; items appear on their cue words.
+    for sg in segs:
+        if sg["id"] in graphics:
+            sg["graphic"] = graphics[sg["id"]]
+            sg["focus"] = {"x": 90, "y": 60, "w": 1500, "h": 880}   # vertical cut: zoom onto the graphic's text
+    return segs
+
+def g(title, items, layout="list", kicker=None):
+    d = {"layout": layout, "title": title, "items": [dict(zip(("text", "sub", "cue"), it)) for it in items]}
+    for it in d["items"]:
+        for k in [k for k, v in it.items() if v is None]: del it[k]
+    if kicker: d["kicker"] = kicker
+    return d
+
 def timing(segs):
     t, out = 0.0, []
     for s in segs:
@@ -197,6 +212,38 @@ s06 = []
 for pkg, asm, n in PKGS:
     s06 += [{"scroll_to": row(asm)}, plus(asm) if n == 1 else count(asm, n), option(pkg)]
 s06 += [{"scroll_to": {"text": "Sales Price", "exact": False}}, {"highlight": {"text": "Sales Price", "exact": False, "ms": 2000}}]
+V2_GRAPHICS = {
+    "s01": g("The Two-Visit Service Call", [
+        ("Visit 1: The Service Call", "Fix the problem · offer upgrades at a flat price · get paid", "In part one"),
+        ("Visit 2: The Enhancement Project", "Everything else you noticed, booked for the next visit", "Now we'll take"),
+        ("Priced from your built-in price book", "Your labor rates and live material prices, already in it", "And it's all priced"),
+    ], kicker="Part 2 of 2"),
+    "s02": g("The Pivot Line", [
+        ("“I've got the immediate problem fixed.", None, "I've got the"),
+        ("But the rest of your outlets are the original builder-grade devices, and that's why this one failed.", None, "But the rest"),
+        ("I don't have time to replace all forty-five today, so I built you a project proposal.", None, "I don't have"),
+        ("Let's look at the numbers and get you on the schedule for next Thursday.”", None, "Let's look"),
+    ], layout="quote", kicker="Say this before you leave"),
+    "s03": g("What to Suggest, by Age of Home", [
+        ("Under 10 years", "Lifestyle: EV chargers, smart lighting", "Under ten"),
+        ("10 to 30 years", "Reliability: worn outlets and switches", "Ten to thirty"),
+        ("Over 30 years", "Safety: panels, flickering lights", "Over thirty"),
+    ], layout="columns", kicker="Know the house"),
+    "s05": g("Five Packages for This Home", [
+        ("Panel & Service Equipment", "Replace the aging panel", "Panel and Service"),
+        ("Wiring & Devices", "Replace the worn-out outlets", "Wiring and Devices"),
+        ("Surge & Arc Protection", "Protect the home and everything plugged in", "Surge and Arc"),
+        ("Life Safety Detection", "Smoke and CO alarms", "Life Safety"),
+        ("Portable & Manual Backup", "Power when the grid goes down", "And Portable"),
+    ], kicker="Every one is optional"),
+    "s11": g("The Enhancement Project", [
+        ("Turn what you saw into optional packages", None, "Turn what"),
+        ("Let the homeowner choose", None, "let the homeowner"),
+        ("Leave with the job approved", None, "leave with"),
+        ("On the calendar", None, "on the calendar"),
+        ("Deposit collected", None, "the deposit"),
+    ], layout="checklist", kicker="Recap"),
+}
 V2_ACTIONS = {
     "s04": new_project("Residential", "Residential Enhancements", "Enh", "Whole-Home Enhancements"),
     "s06": s06,
@@ -217,4 +264,4 @@ V2_ACTIONS = {
 }
 write("TRAINING-2-enhancement-project", HEAD + "# Scene 9 approves, books the return visit next Thursday (crew = Smart Schedule's first plan, customer email unticked) and submits the 33.3% deposit invoice (demo account: Kevin's OK, Dec 11).\n",
       {"title": "The Enhancement Project: Schedule the Next Visit", "short_title": "The Enhancement Project", "project_type": "Residential"},
-      with_cutaway(build(v2, {9}, V2_ACTIONS), "s07", "ots-options-kitchen.mp4"))
+      with_graphics(with_cutaway(build(v2, {9}, V2_ACTIONS), "s07", "ots-options-kitchen.mp4"), V2_GRAPHICS))

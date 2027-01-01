@@ -14,6 +14,15 @@ export interface Segment {
   protect?: Rect[];          // extra areas the bubble must not cover in this segment
   cutaway?: { file: string; align?: "start" | "end" };  // a clip (path in the episode folder) shown instead of the screen
                                                          // at the start or end of this segment, e.g. an over-the-shoulder shot
+  graphic?: Graphic;         // a branded full-screen graphic shown instead of the screen for the whole segment
+}
+
+/** Full-screen graphic for a talking segment. Each item appears when its cue words are spoken. */
+export interface Graphic {
+  layout?: "list" | "columns" | "quote" | "checklist";
+  kicker?: string;           // small line above the title
+  title: string;
+  items: { text: string; sub?: string; cue?: string }[];  // cue: words from the narration (default: on at the start)
 }
 
 export interface Episode {

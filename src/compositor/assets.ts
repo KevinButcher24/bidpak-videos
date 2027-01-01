@@ -105,3 +105,35 @@ export function standInScreenHtml() {
       <div>Material ........ $0,000</div><div>Labor ............ $0,000</div><div style="font-weight:800;margin-top:14px">Total ............ $0,000</div>
     </div></div>`;
 }
+
+/** Full-frame 1920x1080 graphic. shown = how many items are visible; the newest fades in with fresh (0..1). */
+export function graphicHtml(g: { layout?: string; kicker?: string; title: string; items: { text: string; sub?: string }[] }, shown: number, fresh: number) {
+  const layout = g.layout ?? "list";
+  const op = (i: number) => (i < shown - 1 ? 1 : i === shown - 1 ? fresh : 0);
+  const lift = (i: number) => (i === shown - 1 ? (1 - fresh) * 24 : 0);
+  const newest = (i: number) => i === shown - 1;
+  const head = `${g.kicker ? `<div style="font-size:34px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:${B.yellow};margin-bottom:14px">${esc(g.kicker)}</div>` : ""}
+    <div style="font-size:${layout === "quote" ? 50 : 70}px;font-weight:800;line-height:1.08;color:#fff">${esc(g.title)}</div>
+    <div style="width:150px;height:8px;border-radius:4px;background:${B.red};margin:28px 0 ${layout === "quote" ? 30 : 44}px"></div>`;
+  let body = "";
+  if (layout === "columns") {
+    body = `<div style="display:flex;gap:34px">${g.items.map((it, i) => `
+      <div style="flex:1;opacity:${op(i)};transform:translateY(${lift(i)}px);background:rgba(255,255,255,.08);border:3px solid ${newest(i) ? B.yellow : "rgba(255,255,255,.18)"};border-radius:26px;padding:40px 36px;min-height:330px">
+        <div style="font-size:50px;font-weight:800;color:${B.yellow};line-height:1.1">${esc(it.text)}</div>
+        ${it.sub ? `<div style="font-size:36px;font-weight:600;color:#fff;line-height:1.3;margin-top:22px">${esc(it.sub)}</div>` : ""}
+      </div>`).join("")}</div>`;
+  } else if (layout === "quote") {
+    body = `<div style="position:relative;padding-left:44px;border-left:10px solid ${B.yellow}">${g.items.map((it, i) => `
+      <span style="opacity:${Math.max(op(i), 0.0)};font-size:46px;font-weight:${newest(i) ? 800 : 600};line-height:1.42;color:${newest(i) ? "#fff" : "rgba(255,255,255,.82)"}">${esc(it.text)} </span>`).join("")}</div>`;
+  } else {
+    const check = layout === "checklist";
+    body = `<div style="display:flex;flex-direction:column;gap:${g.items.length > 4 ? 18 : 26}px">${g.items.map((it, i) => `
+      <div style="display:flex;align-items:center;gap:30px;opacity:${op(i)};transform:translateX(${lift(i)}px)">
+        <div style="flex:none;width:${g.items.length > 4 ? 74 : 86}px;height:${g.items.length > 4 ? 74 : 86}px;border-radius:50%;background:${newest(i) ? B.yellow : "rgba(255,255,255,.14)"};color:${newest(i) ? B.navy : "#fff"};display:flex;align-items:center;justify-content:center;font-size:${check ? 46 : 40}px;font-weight:800">${check ? "&#10003;" : i + 1}</div>
+        <div><div style="font-size:${g.items.length > 4 ? 44 : 50}px;font-weight:800;line-height:1.12;color:#fff">${esc(it.text)}</div>
+        ${it.sub ? `<div style="font-size:${g.items.length > 4 ? 31 : 34}px;font-weight:500;line-height:1.25;color:rgba(255,255,255,.78);margin-top:6px">${esc(it.sub)}</div>` : ""}</div>
+      </div>`).join("")}</div>`;
+  }
+  // Bottom 190 px stay clear for captions; content keeps left of the bubble corner.
+  return `<div style="width:1920px;height:1080px;${glows};padding:${g.items.length > 4 ? 64 : 92}px 330px 190px 130px;display:flex;flex-direction:column;justify-content:center">${head}${body}</div>`;
+}

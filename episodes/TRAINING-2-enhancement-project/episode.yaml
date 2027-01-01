@@ -22,6 +22,25 @@ segments:
     turn it into an Enhancement Project, booked for the next visit. And it's all priced from BidPak's built-in flat-rate
     price book, with your labor rates and live material prices already in it. Nothing to look up, nothing to build.
   actions: []
+  graphic:
+    layout: list
+    title: The Two-Visit Service Call
+    items:
+    - text: 'Visit 1: The Service Call'
+      sub: Fix the problem · offer upgrades at a flat price · get paid
+      cue: In part one
+    - text: 'Visit 2: The Enhancement Project'
+      sub: Everything else you noticed, booked for the next visit
+      cue: Now we'll take
+    - text: Priced from your built-in price book
+      sub: Your labor rates and live material prices, already in it
+      cue: And it's all priced
+    kicker: Part 2 of 2
+  focus:
+    x: 90
+    y: 60
+    w: 1500
+    h: 880
 - id: s02
   narration: 'While you were working, you saw more. Builder-grade outlets throughout, and a panel that''s past its
     prime. Here''s the line that turns that into phase two: "I''ve got the immediate problem fixed. But the rest
@@ -29,12 +48,49 @@ segments:
     to replace all forty-five today, so I built you a project proposal. Let''s look at the numbers and get you on
     the schedule for next Thursday."'
   actions: []
+  graphic:
+    layout: quote
+    title: The Pivot Line
+    items:
+    - text: “I've got the immediate problem fixed.
+      cue: I've got the
+    - text: But the rest of your outlets are the original builder-grade devices, and that's why this one failed.
+      cue: But the rest
+    - text: I don't have time to replace all forty-five today, so I built you a project proposal.
+      cue: I don't have
+    - text: Let's look at the numbers and get you on the schedule for next Thursday.”
+      cue: Let's look
+    kicker: Say this before you leave
+  focus:
+    x: 90
+    y: 60
+    w: 1500
+    h: 880
 - id: s03
   narration: 'What you suggest depends on the age of the home. Under ten years: lifestyle, like EV chargers and
     smart lighting. Ten to thirty years: reliability, like refreshing worn outlets and switches. Over thirty years:
     safety, like panels and flickering lights. In an older home, it''s your duty to warn the homeowner about those
     risks, so they can make an informed choice.'
   actions: []
+  graphic:
+    layout: columns
+    title: What to Suggest, by Age of Home
+    items:
+    - text: Under 10 years
+      sub: 'Lifestyle: EV chargers, smart lighting'
+      cue: Under ten
+    - text: 10 to 30 years
+      sub: 'Reliability: worn outlets and switches'
+      cue: Ten to thirty
+    - text: Over 30 years
+      sub: 'Safety: panels, flickering lights'
+      cue: Over thirty
+    kicker: Know the house
+  focus:
+    x: 90
+    y: 60
+    w: 1500
+    h: 880
 - id: s04
   narration: 'Back in BidPak, start a second project for the same customer: Residential, and the Residential Enhancements
     template. A lot of software crams a five-thousand-dollar job onto a three-hundred-dollar service ticket. BidPak
@@ -87,6 +143,31 @@ segments:
     early. And Portable and Manual Backup, for power when the grid goes down. And every one of them is an option.
     Don't decide what the customer can afford. Let them decide.
   actions: []
+  graphic:
+    layout: list
+    title: Five Packages for This Home
+    items:
+    - text: Panel & Service Equipment
+      sub: Replace the aging panel
+      cue: Panel and Service
+    - text: Wiring & Devices
+      sub: Replace the worn-out outlets
+      cue: Wiring and Devices
+    - text: Surge & Arc Protection
+      sub: Protect the home and everything plugged in
+      cue: Surge and Arc
+    - text: Life Safety Detection
+      sub: Smoke and CO alarms
+      cue: Life Safety
+    - text: Portable & Manual Backup
+      sub: Power when the grid goes down
+      cue: And Portable
+    kicker: Every one is optional
+  focus:
+    x: 90
+    y: 60
+    w: 1500
+    h: 880
 - id: s06
   narration: From the template, I select just the five packages I need and mark each one optional. Everything I
     don't select stays off the proposal, so it's short and clean. A two-hundred-amp panel replacement in Panel and
@@ -287,7 +368,7 @@ segments:
   - wait: 2
   - fill:
       css: '[role=dialog] input[type=date]'
-      value: '2026-12-17'
+      value: '2027-01-07'
       instant: true
   - wait: 1
 - id: s09b
@@ -340,7 +421,7 @@ segments:
   - fill:
       role: textbox
       name: Due Date *
-      value: '2026-12-10'
+      value: '2026-12-31'
   - press: Enter
   - click:
       role: button
@@ -378,3 +459,23 @@ segments:
     your price book already built. To get started, open the Residential Enhancements template in BidPak, and practice
     the pivot line with your techs. See you on the next one.
   actions: []
+  graphic:
+    layout: checklist
+    title: The Enhancement Project
+    items:
+    - text: Turn what you saw into optional packages
+      cue: Turn what
+    - text: Let the homeowner choose
+      cue: let the homeowner
+    - text: Leave with the job approved
+      cue: leave with
+    - text: On the calendar
+      cue: on the calendar
+    - text: Deposit collected
+      cue: the deposit
+    kicker: Recap
+  focus:
+    x: 90
+    y: 60
+    w: 1500
+    h: 880

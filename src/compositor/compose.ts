@@ -59,10 +59,15 @@ function screenToVoice(t: number, st: ScreenTiming, timing: Seg[]) {
 
 interface Cut { seg: number; input: number; dur: number; align: "start" | "end" }
 
-/** Cutaway clips in episode.yaml, as extra ffmpeg inputs numbered from firstInput. */
-function cutaways(ep: Episode, p: Paths, firstInput: number): { cuts: Cut[]; args: string[] } {
+/** Cutaway clips in episode.yaml (and rendered graphics), as extra ffmpeg inputs numbered from firstInput. */
+function cutaways(ep: Episode, p: Paths, firstInput: number, graphics: Record<number, string> = {}): { cuts: Cut[]; args: string[] } {
   const cuts: Cut[] = [], args: string[] = [];
   ep.segments.forEach((s, i) => {
+    if (graphics[i]) {
+      cuts.push({ seg: i, input: firstInput + cuts.length, dur: duration(graphics[i]), align: "start" });
+      args.push("-i", graphics[i]);
+      return;
+    }
     if (!s.cutaway) return;
     const file = path.join(p.dir, s.cutaway.file);
     if (!fs.existsSync(file)) throw new Error(`Cutaway clip ${s.cutaway.file} (segment ${s.id}) not found in ${path.relative(p.root, p.dir)}`);
@@ -96,6 +101,11 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[], cu
     } else if (sd < vd) {
       chain += `,tpad=stop_mode=clone:stop_duration=${f3(vd - sd + 0.1)}`;
     }
+    if (cut && vd < 0.05) {   // the graphic or clip covers the whole segment
+      parts.push(`[s${i}]trim=duration=0.04,nullsink`);
+      parts.push(`[${cut.input}:v]${base},tpad=stop_mode=clone:stop_duration=1,trim=duration=${f3(segVd)},setpts=PTS-STARTPTS[r${i}]`);
+      return;
+    }
     if (!cut) {
       chain += `,fps=${FPS},trim=duration=${f3(vd)},setpts=PTS-STARTPTS[r${i}]`;
       parts.push(chain);
@@ -109,6 +119,61 @@ function screenFilter(p: Paths, timing: Seg[], D: number, warnings: string[], cu
   });
   parts.push(`${timing.map((_, i) => `[r${i}]`).join("")}concat=n=${n}:v=1:a=0,trim=duration=${f3(D)},setpts=PTS-STARTPTS[scr]`);
   return { filter: parts.join(";"), st };
+}
+
+/** Each segment's graphic as a clip as long as the segment, items appearing on their cue words. */
+async function buildGraphics(ep: Episode, p: Paths, timing: Seg[], words: ScriptWord[]): Promise<Record<number, string>> {
+  const out: Record<number, string> = {};
+  const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
+  for (const [i, s] of ep.segments.entries()) {
+    const g = s.graphic;
+    if (!g) continue;
+    const t0 = timing[i].start, segVd = timing[i].end - t0;
+    const sw = words.filter(w => (w as any).seg === s.id);
+    let from = 0;
+    const at = g.items.map(it => {
+      if (!it.cue) return 0;
+      const cue = it.cue.split(/\s+/).map(norm).filter(Boolean);
+      for (let k = from; k <= sw.length - cue.length; k++)
+        if (cue.every((c, j) => norm(sw[k + j].text) === c)) { from = k + cue.length; return Math.max(0, sw[k].start - t0); }
+      console.log(`  warning: graphic cue "${it.cue}" not found in ${s.id}; shown at the start`);
+      return 0;
+    });
+    const dir = path.join(p.work, "graphics", s.id);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const jobs: RenderJob[] = [], list: string[] = ["ffconcat version 1.0"];
+    const frames: { file: string; t: number }[] = [];
+    const add = (shown: number, fresh: number, t: number) => {
+      const file = path.join(dir, `g${String(frames.length).padStart(3, "0")}.png`);
+      jobs.push({ html: A.graphicHtml(g, shown, fresh), width: 1920, height: 1080, out: file });
+      frames.push({ file, t });
+    };
+    // Items cued at the same moment (or at 0) come in together.
+    let shown = 0;
+    add(0, 1, 0);
+    while (shown < g.items.length) {
+      const t = at[shown];
+      let n = shown + 1;
+      while (n < g.items.length && at[n] <= t + 0.05) n++;
+      for (const [k, fr] of [0.3, 0.65, 1].entries()) add(n, fr, t + k * 0.1);
+      // when several land together, render them all fully visible except a fade on the last
+      shown = n;
+    }
+    await renderPngs(jobs);
+    frames.forEach((f, k) => {
+      const end = k + 1 < frames.length ? frames[k + 1].t : segVd;
+      const d = Math.max(end - f.t, 1 / FPS);
+      if (d >= 1 / FPS) list.push(`file '${f.file}'`, `duration ${f3(d)}`);
+    });
+    list.push(`file '${frames[frames.length - 1].file}'`);
+    const lst = path.join(dir, "list.ffconcat"), mp4 = path.join(p.work, `graphic_${s.id}.mp4`);
+    fs.writeFileSync(lst, list.join("\n") + "\n");
+    ffmpeg(["-f", "concat", "-safe", "0", "-i", lst, "-vf", `fps=${FPS},format=yuv420p`, "-t", f3(segVd), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", mp4]);
+    out[i] = mp4;
+    console.log(`  graphic for ${s.id}: ${g.items.length} item(s) at ${at.map(a => a.toFixed(1)).join(", ")} s`);
+  }
+  return out;
 }
 
 /** Normalized voice with intro/outro silence: -14 LUFS, -1 dBTP (two-pass loudnorm). */
@@ -238,6 +303,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   const capV = captionTrack(path.join(assets, "cap_v"), caps, D, jobs, 1080, 1920, { fontSize: V.capFont, centerY: V.capCenter });
   console.log(`Rendering ${jobs.length} graphics…`);
   await renderPngs(jobs);
+  const graphics = await buildGraphics(ep, p, timing, words);
 
   console.log("Normalizing voice to -14 LUFS…");
   const audio = buildAudio(p, TOTAL);
@@ -246,7 +312,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   // ----- Landscape -----
   if (opts.only !== "9x16") {
     const out = path.join(p.out, `${p.epNum}_16x9.mp4`);
-    const cutL = cutaways(ep, p, 8);
+    const cutL = cutaways(ep, p, 8, graphics);
     const scr = screenFilter(p, timing, D, warnings, cutL.cuts);
     const bx = L.w - L.margin - L.bubble, by = L.h - L.margin - L.bubble, leftX = L.margin;
     const bubbleBox: Rect = { x: bx - 20, y: by - 20, w: L.bubble + 40, h: L.bubble + 40 };
@@ -297,7 +363,7 @@ export async function compose(id: string, opts: { only?: "16x9" | "9x16" } = {})
   // ----- Vertical -----
   if (opts.only !== "16x9") {
     const out = path.join(p.out, `${p.epNum}_9x16.mp4`);
-    const cutV = cutaways(ep, p, 9);
+    const cutV = cutaways(ep, p, 9, graphics);
     const scr = screenFilter(p, timing, D, opts.only ? warnings : [], cutV.cuts);
     // Screen padded to the screen-window aspect so zoompan never distorts.
     const aspect = V.w / V.screenH, PW = 1920, PH = Math.round(PW / aspect), off = Math.round((PH - 1080) / 2);
